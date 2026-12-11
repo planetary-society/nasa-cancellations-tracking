@@ -100,8 +100,10 @@ POP_CHANGE_COLUMNS = [
     "total_potential_value",
     "original_end_date",
     "max_end_date",
+    "window_peak_end_date",
     "current_end_date",
     "days_shortened",
+    "last_shortened_date",
     "last_action_date",
     "transaction_count",
 ]
@@ -145,8 +147,10 @@ def a_pop_change(**overrides):
         "recipient_name": "ACME AEROSPACE",
         "original_end_date": date(2027, 12, 31),
         "max_end_date": date(2028, 6, 30),
+        "window_peak_end_date": date(2028, 6, 30),
         "current_end_date": date(2025, 9, 30),
         "days_shortened": 1004,
+        "last_shortened_date": date(2025, 4, 1),
         "last_action_date": date(2025, 6, 1),
         "transaction_count": 12,
     }
@@ -253,3 +257,14 @@ def test_empty_rows_reads_back_empty(tmp_path):
 
 def test_missing_file_reads_back_empty(tmp_path):
     assert read_csv(tmp_path / "absent.csv", TerminationRow) == []
+
+
+def test_read_old_pop_snapshot_without_window_evidence(tmp_path):
+    path = tmp_path / "pop.csv"
+    new_columns = {"window_peak_end_date", "last_shortened_date"}
+    columns = [c for c in POP_CHANGE_COLUMNS if c not in new_columns]
+    values = {"award_id": "X", "award_type": "grant", "days_shortened": "101"}
+    path.write_text(",".join(columns) + "\n" + ",".join(values.get(c, "") for c in columns) + "\n")
+    (row,) = read_csv(path, PopChangeRow)
+    assert row.days_shortened == 101
+    assert row.last_shortened_date is None and row.window_peak_end_date is None

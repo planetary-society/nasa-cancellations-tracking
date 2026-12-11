@@ -2,12 +2,16 @@
 
 from datetime import date
 
+import pytest
+
 from nasatrack.criteria import (
     Txn,
     accept_award,
     detected_by,
+    exclusion_reason,
     is_explicit_termination,
     mod_sort_key,
+    termination_evidence,
 )
 from tests.test_descope import DESCOPE_NOTICE
 
@@ -20,6 +24,7 @@ def txn(
     sort_key="",
     award_type="contract",
     award_id="80NSSC25C0001",
+    source="mirror",
 ):
     return Txn(
         award_key=f"CONT_AWD_{award_id}",
@@ -30,7 +35,7 @@ def txn(
         action_date=date.fromisoformat(day),
         action_type=action_type,
         description=description,
-        source="mirror",
+        source=source,
         sort_key=sort_key,
     )
 
@@ -76,6 +81,78 @@ def test_a_bare_n_code_is_not_a_termination():
 def test_cause_is_rejected_even_with_an_f_code():
     row = txn("2025-06-01", action_type="F", description="TERMINATED FOR CAUSE")
     assert accept_award([row]) is None
+    assert exclusion_reason(row) == "code_conflict"
+
+
+@pytest.mark.parametrize("action_type", ["E", "X"])
+def test_cause_code_clears_prior_stop_work_even_with_convenience_prose(action_type):
+    notice = txn("2025-03-01", description="STOP WORK NOTICE ISSUED")
+    conflict = txn("2025-04-08", action_type=action_type, description="TERMINATION FOR CONVENIENCE")
+    assert not is_explicit_termination(conflict)
+    assert exclusion_reason(conflict) == "code_conflict"
+    assert termination_evidence([conflict, notice]) == (None, conflict)
+
+    reissued = txn("2025-07-01", action_type="F", description="TERMINATE FOR CONVENIENCE")
+    assert termination_evidence([reissued, conflict, notice]) == (reissued, conflict)
+    grant = txn("2025-06-01", award_type="grant", action_type=action_type, description="T4C")
+    assert termination_evidence([grant]) == (grant, None)
+
+
+def test_default_converted_to_convenience_is_a_convenience_termination():
+    # FAR 49.401(g): the conversion is the convenience termination itself.
+    row = txn(
+        "2025-06-01",
+        action_type="F",
+        description="CONVERT TERMINATION FOR DEFAULT TO A TERMINATION FOR CONVENIENCE",
+    )
+    assert exclusion_reason(row) == ""
+    assert accept_award([row]) is row
+
+
+def test_consistent_cause_evidence_is_not_a_code_conflict():
+    cause = txn("2025-04-08", action_type="X", description="TERMINATION NOTICE ISSUED FOR CAUSE")
+    assert exclusion_reason(cause) == "cause_default"
+    assert termination_evidence([cause]) == (None, cause)
+
+
+@pytest.mark.parametrize(
+    "description",
+    [
+        "FINAL SETTLEMENT BETWEEN THE PARTIES RESULTING FROM THE TERMINATION FOR CONVENIENCE "
+        "OF CONTRACT NO. 80MSFC21CA001 ISSUED ON AUGUST 8, 2024.",
+        "FINALIZE THE PARTIAL TERMINATION SETTLEMENT AND REDUCE THE CONTRACT VALUE ACCORDINGLY",
+        "T4C SETTLEMENT (MOD 41)",
+        "PROVIDE A SETTLEMENT FOR THE TERMINATION FOR CONVENIENCE OF THE TASK ORDER",
+    ],
+)
+def test_settlement_does_not_create_or_redate_a_termination(description):
+    settlement = txn("2026-04-03", action_type="F", description=description)
+    assert accept_award([settlement]) is None
+    notice = txn("2025-03-01", description="TERMINATION NOTICE ISSUED")
+    assert accept_award([settlement, notice]) is notice
+    pre_window = txn("2024-08-08", action_type="F", description="TERMINATE FOR CONVENIENCE")
+    assert accept_award([pre_window, settlement]) is None
+    assert accept_award([pre_window, settlement], window_start=date(2009, 10, 1)) is pre_window
+
+
+def test_instrument_that_terminates_and_settles_the_award_is_operative():
+    both = txn(
+        "2025-05-01",
+        action_type="F",
+        description="THIS MODIFICATION HEREBY TERMINATES THE CONTRACT WITH A FINAL SETTLEMENT",
+    )
+    assert accept_award([both]) is both
+
+
+def test_partial_termination_is_dated_to_its_operative_descope():
+    descope = txn(
+        "2025-04-09",
+        description="THIS UNILATERAL MODIFICATION DE-SCOPES AND TERMINATES THE DEI WORK",
+    )
+    settlement = txn(
+        "2026-08-03", action_type="F", description="FINALIZE THE PARTIAL TERMINATION SETTLEMENT"
+    )
+    assert accept_award([descope, settlement]) is descope
 
 
 def test_terminate_then_rescind_drops_out():
@@ -91,6 +168,7 @@ def test_terminate_rescind_terminate_keeps_the_second_termination():
     rescind = txn("2025-07-01", description="RESCISSION OF THE STOP WORK ORDER")
     second = txn("2025-09-15", action_type="F", description="TERMINATION FOR CONVENIENCE")
     assert accept_award([second, rescind, first]) is second
+    assert termination_evidence([second, rescind, first]) == (second, rescind)
 
 
 def test_repeated_terminations_without_a_reversal_report_the_first():

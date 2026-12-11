@@ -113,7 +113,9 @@ def test_mirror_door_writes_its_three_outputs(monkeypatch, tmp_path, capsys):
 
     monkeypatch.setattr(mirror, "is_configured", lambda: True)
     monkeypatch.setattr(
-        mirror, "fetch_terminated_awards", lambda: [txn("2025-06-01", action_type="F")]
+        mirror,
+        "fetch_termination_verdicts",
+        lambda **kw: ([txn("2025-06-01", action_type="F")], []),
     )
     monkeypatch.setattr(mirror, "fetch_pop_changes", lambda: [a_pop_change()])
     # The FY report's history fetch: capture its bounds, serve one termination.
@@ -142,12 +144,47 @@ def test_mirror_door_writes_its_three_outputs(monkeypatch, tmp_path, capsys):
     ]
 
 
-def test_an_empty_api_door_refuses_to_publish(monkeypatch):
+def test_an_empty_api_door_refuses_to_publish(monkeypatch, tmp_path):
     # ~170 awards stand in the window, so zero is never real news - it is a
     # broken sweep. Nothing is written and nothing is merged.
-    monkeypatch.setattr(api, "fetch_terminations", lambda *a, **k: [])
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(api, "fetch_termination_verdicts", lambda *a, **k: ([], []))
     with pytest.raises(SystemExit, match="0 awards"):
         run_api(Namespace(lookback_days=120))
+
+
+def test_api_refresh_removes_a_rescinded_mirror_award(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    write_csv(cli.MIRROR_PART, [row("CONT_AWD_A", award_id="A", source="mirror")])
+    active = txn("2025-07-01", action_type="F", award_id="B", source="api")
+    rescinded = txn(
+        "2025-08-01", description="Rescission of the stop-work order", award_id="A", source="api"
+    )
+
+    def refresh(client, *, lookback_days, tracked_awards):
+        assert [r.award_id for r in tracked_awards] == ["A"]
+        return [active], [rescinded]
+
+    monkeypatch.setattr(api, "fetch_termination_verdicts", refresh)
+    run_api(Namespace(lookback_days=120))
+    assert [(r.award_id, r.detected_by) for r in read_csv(cli.API_PART, TerminationRow)] == [
+        ("A", "reversal"),
+        ("B", "action_code"),
+    ]
+    assert [r.award_id for r in read_csv(cli.TERMINATIONS_CSV, TerminationRow)] == ["B"]
+
+
+def test_empty_mirror_preserves_part_and_timestamp(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    write_csv(cli.MIRROR_PART, [row("A", source="mirror")])
+    cli.MIRROR_RUN.write_text("previous run")
+    before = cli.MIRROR_PART.read_bytes()
+    monkeypatch.setattr(mirror, "is_configured", lambda: True)
+    monkeypatch.setattr(mirror, "fetch_termination_verdicts", lambda **kw: ([], []))
+    with pytest.raises(SystemExit, match="mirror returned 0 awards"):
+        cli.run_mirror(Namespace())
+    assert cli.MIRROR_PART.read_bytes() == before
+    assert cli.MIRROR_RUN.read_text() == "previous run"
 
 
 def test_an_empty_doge_fetch_refuses_to_publish(monkeypatch):

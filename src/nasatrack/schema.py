@@ -15,7 +15,7 @@ from pathlib import Path
 
 @dataclass(frozen=True, slots=True)
 class TerminationRow:
-    """One accepted termination (output/terminations.csv, and the part files)."""
+    """One award transaction. Source parts also carry dated exclusion evidence."""
 
     award_key: str
     award_id: str
@@ -43,7 +43,7 @@ class TerminationRow:
     pop_district: str = ""
     total_obligated: Decimal | None = None
     total_potential_value: Decimal | None = None  # base-and-all-options; blank for grants
-    detected_by: str = ""  # action_code | description | both
+    detected_by: str = ""  # active evidence, or an exclusion reason in a source part
     sources: str = ""  # api | mirror | api;mirror
     override_status: str = ""
 
@@ -116,8 +116,10 @@ class PopChangeRow:
     total_potential_value: Decimal | None = None
     original_end_date: date | None = None
     max_end_date: date | None = None
+    window_peak_end_date: date | None = None
     current_end_date: date | None = None
     days_shortened: int = 0
+    last_shortened_date: date | None = None
     last_action_date: date | None = None
     transaction_count: int = 0
 
@@ -193,6 +195,14 @@ def read_csv(path, row_type) -> list:
     declared = {f.name: f.type for f in fields(row_type)}
     with path.open(encoding="utf-8", newline="") as handle:
         return [
-            row_type(**{name: _parse(record[name], hint) for name, hint in declared.items()})
+            # Older snapshots predate some optional columns. Leave absent
+            # fields to the dataclass defaults; required columns still fail.
+            row_type(
+                **{
+                    name: _parse(record[name], hint)
+                    for name, hint in declared.items()
+                    if name in record
+                }
+            )
             for record in csv.DictReader(handle)
         ]

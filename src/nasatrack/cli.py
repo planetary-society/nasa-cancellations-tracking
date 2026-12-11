@@ -25,9 +25,7 @@ import sys
 from datetime import UTC, date, datetime
 from pathlib import Path
 
-from usaspending import USASpendingClient
-
-from nasatrack import api, doge, mirror, terminations
+from nasatrack import api, criteria, doge, mirror, terminations
 from nasatrack.schema import DogeClaimRow, TerminationRow, read_csv, write_csv
 
 OUTPUT_DIR = Path("output")
@@ -92,11 +90,23 @@ def merge_step(
 
     for warning in warnings:
         print(warning, file=sys.stderr)
+    conflicts = {
+        (r.award_id, r.action_date, r.modification_number)
+        for r in [*api_rows, *mirror_rows]
+        if r.detected_by == "code_conflict"
+    }
+    for award_id, action_date, modification in sorted(conflicts):
+        print(
+            f"review FPDS code and description for {award_id}, {action_date}, mod {modification}",
+            file=sys.stderr,
+        )
     print(_mirror_staleness(mirror_run), file=sys.stderr)
     both = sum(1 for row in rows if terminations.source_count(row) > 1)
+    api_anchors = sum(r.detected_by not in terminations.EXCLUSION_REASONS for r in api_rows)
+    mirror_anchors = sum(r.detected_by not in terminations.EXCLUSION_REASONS for r in mirror_rows)
     print(
         f"{Path(output).name}: {len(rows)} rows "
-        f"(api {len(api_rows)}, mirror {len(mirror_rows)}, both {both})"
+        f"(api {api_anchors}, mirror {mirror_anchors}, both {both})"
     )
     print(f"{Path(descoped_output).name}: {len(descoped)} rows")
 
@@ -114,9 +124,16 @@ def _write(path, rows, *, order=False) -> int:
     return len(rows)
 
 
-def _part_rows(txns):
-    """One door's accepted terminations as published rows."""
-    return [terminations.txn_to_row(txn) for txn in txns]
+def _part_rows(accepted, exclusions):
+    """Keep anchors and dated exclusions together so the merge sees both from the same run."""
+    return [terminations.txn_to_row(txn) for txn in accepted] + [
+        terminations.txn_to_row(txn, detected_by=criteria.exclusion_reason(txn))
+        for txn in exclusions
+    ]
+
+
+def _tracked_awards():
+    return read_csv(API_PART, TerminationRow) + read_csv(MIRROR_PART, TerminationRow)
 
 
 # ---------------------------------------------------------------------------
@@ -133,13 +150,15 @@ def run_api(args, client=None) -> None:
     stopped filtering. The old pipeline's FPDS source died in exactly this
     shape, quietly publishing nothing.
     """
-    txns = api.fetch_terminations(client, lookback_days=args.lookback_days)
-    if not txns:
+    accepted, exclusions = api.fetch_termination_verdicts(
+        client, lookback_days=args.lookback_days, tracked_awards=_tracked_awards()
+    )
+    if not accepted:
         raise SystemExit(
             "API door returned 0 awards - refusing to publish an empty part; "
             "a field rename or filter break upstream looks exactly like this"
         )
-    _write(API_PART, _part_rows(txns), order=True)
+    _write(API_PART, _part_rows(accepted, exclusions), order=True)
     merge_step()
 
 
@@ -159,12 +178,14 @@ def run_mirror(args) -> None:
     # sync with the part it claims to come from. A failure here leaves the
     # tree exactly as it was.
     try:
-        terminated = _part_rows(mirror.fetch_terminated_awards())
+        accepted, exclusions = mirror.fetch_termination_verdicts(tracked_awards=_tracked_awards())
+        if not accepted:
+            raise SystemExit("mirror returned 0 awards - preserving the previous mirror run")
         pop_changes = mirror.fetch_pop_changes()
     except mirror.LocalMirrorUnavailableError as exc:
         print(f"mirror unavailable, skipping: {exc}", file=sys.stderr)
         return
-    count = _write(MIRROR_PART, terminated, order=True)
+    count = _write(MIRROR_PART, _part_rows(accepted, exclusions), order=True)
     MIRROR_RUN.write_text(
         json.dumps({"ran_at": datetime.now(UTC).isoformat(), "rows": count}) + "\n",
         encoding="utf-8",
@@ -225,7 +246,7 @@ def run_daily(args) -> None:
     Both steps talk to the same host, so they share one client - and with it one
     connection pool, one rate limiter and one retry budget for the whole run.
     """
-    with USASpendingClient() as client:
+    with api.TrackerClient() as client:
         run_doge(args, client)
         run_api(args, client)
 

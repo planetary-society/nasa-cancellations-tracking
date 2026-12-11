@@ -9,8 +9,10 @@ the I/O, and everything here can be tested with rows built in memory.
 """
 
 import csv
+import re
+from collections import defaultdict
 from dataclasses import replace
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from nasatrack import criteria
@@ -22,8 +24,8 @@ from nasatrack.schema import CancellationAwardsByFiscalYearRow, TerminationRow
 # ---------------------------------------------------------------------------
 
 
-def txn_to_row(txn: Txn) -> TerminationRow:
-    """The accepted termination transaction as its published row."""
+def txn_to_row(txn: Txn, *, detected_by: str | None = None) -> TerminationRow:
+    """An anchor or dated exclusion as a source-part row."""
     return TerminationRow(
         award_key=txn.award_key,
         award_id=txn.award_id,
@@ -49,7 +51,7 @@ def txn_to_row(txn: Txn) -> TerminationRow:
         pop_district=txn.pop_location.district,
         total_obligated=txn.total_obligated,
         total_potential_value=txn.total_potential_value,
-        detected_by=criteria.detected_by(txn),
+        detected_by=detected_by or criteria.detected_by(txn),
         # A part file names its own door; the merge is what ever writes
         # "api;mirror".
         sources=txn.source,
@@ -60,11 +62,6 @@ def txn_to_row(txn: Txn) -> TerminationRow:
 # ---------------------------------------------------------------------------
 # The merge
 # ---------------------------------------------------------------------------
-
-
-def _union_sources(left: str, right: str) -> str:
-    """The doors behind a merged row, sorted and ";"-joined."""
-    return ";".join(sorted({part for value in (left, right) for part in value.split(";") if part}))
 
 
 def _has_mirror(row: TerminationRow) -> bool:
@@ -88,62 +85,54 @@ def order(rows) -> list[TerminationRow]:
     return ordered
 
 
-def _collapse_piid_keys(rows: dict[str, TerminationRow]) -> None:
-    """Fold a `PIID:<id>`-keyed row into the generated-id row for the same award.
+EXCLUSION_REASONS = frozenset({"reversal", "cause_default", "code_conflict"})
 
-    Mutates `rows` in place.
 
-    Some IDV transactions carry no generated award id, so both doors fall back
-    to the namespaced PIID key. When the OTHER door reported that same award
-    with its generated id, the two keys are one award and the union by key
-    cannot see it. Award type has to match too: a PIID and a FAIN can be the
-    same string on unrelated awards, which is why the fallback is namespaced in
-    the first place.
-
-    The surviving row keeps the generated-id row's IDENTITY (its key and
-    generated award id, which is what the fallback row lacks) but `merge`'s
-    field precedence: the mirror's values win wherever the two doors disagree.
-    Keeping the API's fields on a row stamped `api;mirror` would invert that
-    rule for exactly the awards - the ones with no generated id - where the
-    doors are most likely to disagree.
-    """
-    by_identity = {
-        (row.award_id, row.award_type): key
-        for key, row in rows.items()
-        if not criteria.is_fallback_key(key)
-    }
-    for key, row in list(rows.items()):
-        if not criteria.is_fallback_key(key):
-            continue
-        target = by_identity.get((row.award_id, row.award_type))
-        if target is None:
-            continue
-        kept = rows[target]
-        if _has_mirror(row) and not _has_mirror(kept):
-            kept = replace(
-                row, award_key=kept.award_key, generated_award_id=kept.generated_award_id
-            )
-        rows[target] = replace(kept, sources=_union_sources(rows[target].sources, row.sources))
-        del rows[key]
+def _action_order(row: TerminationRow) -> tuple[date, str]:
+    return row.action_date or date.min, criteria.mod_sort_key(row.modification_number)
 
 
 def merge(api_rows, mirror_rows) -> list[TerminationRow]:
-    """The two part files as one deduped, deterministically ordered row set.
+    """Publish surviving anchors, giving the mirror precedence among eligible rows."""
+    rows = [*api_rows, *mirror_rows]
+    generated = defaultdict(set)
+    for row in rows:
+        if row.generated_award_id and row.award_id:
+            generated[row.award_id, row.award_type].add(row.generated_award_id)
 
-    Union by award_key. Where both doors report the same award the mirror wins
-    every shared field - it is the authoritative published record, where the
-    API door is the recency one - and `sources` records both.
-    """
-    merged: dict[str, TerminationRow] = {row.award_key: row for row in api_rows}
-    for row in mirror_rows:
-        existing = merged.get(row.award_key)
-        merged[row.award_key] = (
-            row
-            if existing is None
-            else replace(row, sources=_union_sources(existing.sources, row.sources))
+    groups = defaultdict(list)
+    for row in rows:
+        key = row.award_key
+        if criteria.is_fallback_key(key):
+            matches = generated[row.award_id, row.award_type]
+            if len(matches) == 1:
+                key = next(iter(matches))
+        groups[key, row.award_type if criteria.is_fallback_key(key) else ""].append(row)
+
+    merged = []
+    for (key, _), evidence in groups.items():
+        cutoff = max(
+            (_action_order(r) for r in evidence if r.detected_by in EXCLUSION_REASONS),
+            default=None,
         )
-    _collapse_piid_keys(merged)
-    return order(merged.values())
+        active = [
+            r
+            for r in evidence
+            if r.detected_by not in EXCLUSION_REASONS
+            and (cutoff is None or _action_order(r) > cutoff)
+        ]
+        if active:
+            kept = max(active, key=_has_mirror)
+            sources = ";".join(sorted({s for r in active for s in r.sources.split(";") if s}))
+            merged.append(
+                replace(
+                    kept,
+                    award_key=key,
+                    sources=sources,
+                    generated_award_id="" if criteria.is_fallback_key(key) else key,
+                )
+            )
+    return order(merged)
 
 
 # ---------------------------------------------------------------------------
@@ -264,32 +253,80 @@ def partition_descoped(rows) -> tuple[list[TerminationRow], list[TerminationRow]
 # ---------------------------------------------------------------------------
 
 
+_CITED_TERMINATION = re.compile(
+    r"\btermination for convenience of (?:contract|award|order)\s+"
+    r"(?:(?:no\.?|number)\s+)?(?P<award>[\w-]+)\s*,?\s+(?:was\s+)?issued on\s+"
+    r"(?P<day>[a-z]+ \d{1,2}, \d{4}|\d{4}-\d{2}-\d{2})\b",
+    re.IGNORECASE,
+)
+
+
+def _cited_termination(history, cutoff: Txn | None, start: date) -> tuple[Txn, date] | None:
+    """Recover an original issue date explicitly attributed to this award by a settlement."""
+    cited = {}
+    for txn in history:
+        if not criteria.SETTLEMENT_TEXT.search(txn.description) or criteria.exclusion_reason(txn):
+            continue
+        for match in _CITED_TERMINATION.finditer(txn.description):
+            if match["award"].upper() != txn.award_id.upper():
+                continue
+            text = match["day"]
+            try:
+                day = (
+                    date.fromisoformat(text)
+                    if text[0].isdigit()
+                    else datetime.strptime(text.title(), "%B %d, %Y").date()
+                )
+            except ValueError:
+                continue
+            if day <= txn.action_date and (cutoff is None or day > cutoff.action_date):
+                cited[day] = txn
+    if len(cited) == 1:
+        day, settlement = next(iter(cited.items()))
+        if day >= start:
+            return settlement, day
+    return None
+
+
 def count_by_fiscal_year(
     txns, overrides: dict[str, str] | None = None, *, start_fiscal_year: int, today: date
 ) -> list[CancellationAwardsByFiscalYearRow]:
     """Distinct terminated awards per fiscal year, adjudicated as terminations.csv is.
 
-    The same pipeline the published list goes through - `accept_award` with the
+    The same pipeline the published list goes through - `termination_evidence` with the
     window widened to the report's start, the human overrides, the de-scope
-    routing - with each award counted once, in the fiscal year of its anchor
-    transaction. `txns`, `overrides` and `today` all come from the caller:
-    this module reads no network, no files and no clock.
+    routing - with each award counted once. An operative transaction supplies
+    its fiscal year. If the original transaction is missing, a settlement can
+    supply its explicitly cited issue date for this same award. Conflicting
+    dates and citations superseded by a later exclusion cannot establish a
+    year. The source transaction keeps its own date and modification number.
 
     Zero-filled through `today`'s fiscal year, whose count is a partial-year
     figure by construction.
     """
     window_start = date(start_fiscal_year - 1, 10, 1)
-    anchors = (
-        criteria.accept_award(group, window_start=window_start)
-        for group in criteria.group_by_award(txns).values()
-    )
-    rows = [txn_to_row(anchor) for anchor in anchors if anchor is not None]
+    rows = []
+    event_dates = {}
+    dated = (txn for txn in txns if txn.action_date and txn.action_date <= today)
+    for key, group in criteria.group_by_award(dated).items():
+        anchor, cutoff = criteria.termination_evidence(group, window_start=date.min)
+        if anchor:
+            if anchor.action_date < window_start:
+                continue
+            source, event_date = anchor, anchor.action_date
+        else:
+            cited = _cited_termination(group, cutoff, window_start)
+            if cited is None:
+                continue
+            source, event_date = cited
+        rows.append(txn_to_row(source))
+        event_dates[key] = event_date
     rows, _ = apply_overrides(rows, overrides or {})
     rows, _ = partition_descoped(rows)
 
     counts: dict[int | None, int] = {}
     for row in rows:
-        fy = criteria.fiscal_year(row.action_date)
+        fy = criteria.fiscal_year(event_dates[row.award_key])
         counts[fy] = counts.get(fy, 0) + 1
 
     return [

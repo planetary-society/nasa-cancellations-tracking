@@ -1,18 +1,21 @@
 """USASpending API door: keyword sweep over contracts/idvs/grants plus a bounded code sweep.
 
-Two sweeps feed one judge. Neither subsumes the other: a formal F/N modification
-often carries only a project name in its description, while stop-work language
-usually arrives on a mod with no distinguishing action code at all. Both
-normalise their rows into `criteria.Txn` and hand them to `criteria.accept_award`,
-which is the only place a verdict is reached.
+The code and keyword sweeps identify candidates. Exact-ID searches retrieve
+the histories of those candidates and previously tracked awards, including
+modifications that clear a termination. The shared criteria adjudicate them.
 
 Nothing here writes files or prints; `cli.py` owns both.
 """
 
 import contextlib
+import logging
+import time
+from collections import defaultdict
 from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from decimal import Decimal
+from email.utils import parsedate_to_datetime
+from itertools import chain
 
 from usaspending import USASpendingClient
 from usaspending.models import get_award_group
@@ -24,26 +27,71 @@ from .criteria import (
     WINDOW_START,
     Location,
     Txn,
-    accept_award,
     as_date,
     award_key,
     award_type,
-    group_by_award,
+    exclusion_reason,
     has_termination_code,
+    is_explicit_termination,
     mod_sort_key,
+    termination_evidence,
 )
 from .criteria import (
     code as criteria_code,
 )
 
 PAGE_SIZE = 100
+# Keep exact-ID filters small on both count and paginated search requests.
+AWARD_ID_BATCH_SIZE = 50
+
+
+def _award_id_batches(ids):
+    ordered = sorted(set(ids))
+    for start in range(0, len(ordered), AWARD_ID_BATCH_SIZE):
+        yield ordered[start : start + AWARD_ID_BATCH_SIZE]
 
 
 class IncompleteSweepError(RuntimeError):
     """A paginated sweep returned fewer rows than the server says exist."""
 
 
-def _all_rows(query, expected: int | None = None):
+class TrackerClient(USASpendingClient):
+    """Pace requests across the run and retry a transiently forbidden search page once."""
+
+    def __init__(self):
+        super().__init__()
+        # The ORM's default sliding window allows an initial burst of 1,000 requests.
+        # Space attempts out while respecting a stricter configured average.
+        limiter = self.rate_limiter
+        limiter.period = max(0.5, limiter.period / limiter.max_calls)
+        limiter.max_calls = 1
+
+    def _send_request(self, method, url, **kwargs):
+        response = super()._send_request(method, url, **kwargs)
+        transaction_search = url.endswith(
+            ("/search/spending_by_transaction_count/", "/search/spending_by_transaction/")
+        )
+        if response.status_code != 403 or method.upper() != "POST" or not transaction_search:
+            return response
+        delay = 30
+        hint = response.headers.get("Retry-After", "").strip()
+        if hint.isdecimal():
+            delay = max(delay, int(hint))
+        elif hint:
+            with contextlib.suppress(ValueError, OverflowError):
+                delay = max(delay, parsedate_to_datetime(hint).timestamp() - time.time())
+        # Leave a longer server-requested cooldown for the next run.
+        if delay > 120:
+            return response
+        response.close()
+        logging.getLogger(__name__).warning(
+            "HTTP 403 on %s. Retrying the same request once in %.0fs.", url, delay
+        )
+        time.sleep(delay)
+        return super()._send_request(method, url, **kwargs)
+
+
+def _all_rows(query, expected: int):
     """Every row of a query, sorted for stable pagination and count-checked.
 
     Both guards exist because a multi-hundred-page crawl once silently lost
@@ -53,9 +101,7 @@ def _all_rows(query, expected: int | None = None):
     count check turns any remaining loss into a failed run instead of a
     silently short publication.
 
-    `expected` lets a caller that has already paid for the server's count hand
-    it over rather than asking twice; a count is order-independent, so the one
-    taken before the sort was applied is the same number.
+    `expected` is the server's count for the same filters before sorting.
     """
     # The sort key must be HIGH-CARDINALITY: rows sharing a sort value form one
     # tie block whose internal order the backend's replicas do not agree on, so
@@ -66,8 +112,6 @@ def _all_rows(query, expected: int | None = None):
     # back complete and stable.
     ordered = query.order_by("award_id", "asc")
     rows = ordered.all()
-    if expected is None:
-        expected = ordered.count()
     if len(rows) != expected:
         raise IncompleteSweepError(f"sweep returned {len(rows)} rows, server reports {expected}")
     return rows
@@ -124,10 +168,10 @@ def _award_type(row, generated_award_id: str, default: str) -> str:
     CONT_IDV_ rule, and the award-description search files IDVs under a
     different category than contracts.
     """
-    is_grant = (
-        get_award_group(row.type or "") or get_award_group(row.award_type or "") or default
-    ) == "grant"
-    return award_type(generated_id=generated_award_id, is_fpds=not is_grant)
+    category = get_award_group(row.type or "") or get_award_group(row.award_type or "") or default
+    if category == "idv" and not generated_award_id:
+        return "idv"
+    return award_type(generated_id=generated_award_id, is_fpds=category != "grant")
 
 
 def orm_txn(
@@ -257,40 +301,69 @@ def _code_sweep(client, start: date, end: date) -> list[Txn]:
     ]
 
 
-def _follow_up(client, anchors: list[Txn], end: str) -> list[Txn]:
-    """The anchored awards' own later transactions, in two searches for all of them.
+def _follow_up(client, candidates, end: date) -> list[Txn]:
+    """Read the candidates' histories from the earliest dated evidence through `end`.
 
-    The sweeps see a transaction only if it matched a keyword or carried a
-    termination code, so an award can surface through its termination while the
-    rescission that undid it - which may match neither - stays invisible. This
-    re-reads the anchored awards' histories so `accept_award` gets to see it.
-
-    `award_ids` is an exact-list filter keyed on the NATIVE award id (PIID or
-    FAIN), which buys two things over the per-award /transactions/ endpoint: the
-    whole set of anchors is covered by one procurement request and one
-    assistance request instead of one request per award, and the awards whose
-    rows carry no generated award id at all - some IDV transactions - now get a
-    follow-up too, where the generated-id endpoint could never reach them.
-
-    The window runs from the EARLIEST anchor's action date, so every anchor's
-    own later history falls inside it.
-
-    Failures propagate: a partial history could resurrect a reversed award, and
-    a wrong publication is worse than a failed run.
+    The API accepts an exact list of native PIIDs/FAINs. Batch them into
+    procurement and assistance searches and split date ranges when the result
+    count would exceed the search endpoint's pagination limit.
     """
-    ids = sorted({anchor.award_id for anchor in anchors if anchor.award_id})
-    if not ids:
+    if not candidates:
         return []
-    earliest = min(anchor.action_date for anchor in anchors if anchor.action_date)
-    start = max(WINDOW_START, earliest).isoformat()
-    return [
-        _from_search(row, default_type)
-        for query, default_type in (
-            (_procurement(client, start, end), "contract"),
-            (_assistance(client, start, end), "grant"),
-        )
-        for row in _all_rows(query.award_ids(*ids))
-    ]
+    start = max(WINDOW_START, min(row.action_date or WINDOW_START for row in candidates))
+    histories = []
+    scopes = ((_procurement, ("contract", "idv")), (_assistance, ("grant",)))
+    for search, award_types in scopes:
+        ids = (row.award_id for row in candidates if row.award_id and row.award_type in award_types)
+        for batch in _award_id_batches(ids):
+            rows = _chunked_rows(
+                lambda s, e, search=search, batch=batch: search(client, s, e).award_ids(*batch),
+                start,
+                end,
+            )
+            histories.extend(_from_search(row, award_types[0]) for row in rows)
+    return histories
+
+
+def _candidate_histories(candidates, transactions) -> list[list[Txn]]:
+    """Collect API evidence for each requested award, resolving missing generated IDs.
+
+    The API searches by PIID/FAIN, so a response can contain other awards with
+    that identifier. Include those identities when checking uniqueness, even
+    when the corresponding award did not appear in the original sweep.
+    """
+    generated = defaultdict(set)
+    for row in chain(candidates, transactions):
+        if row.award_id and row.generated_award_id:
+            generated[row.award_id, row.award_type == "grant"].add(row.generated_award_id)
+
+    def resolve(row):
+        if row.generated_award_id:
+            return row.generated_award_id
+        matching = generated[row.award_id, row.award_type == "grant"]
+        if len(matching) > 1 or not row.award_id:
+            return None
+        return next(iter(matching), award_key("", row.award_id))
+
+    histories = {
+        (row.award_type == "grant", key): []
+        for row in candidates
+        if (key := resolve(row)) is not None
+    }
+    for txn in transactions:
+        key = resolve(txn)
+        identity = txn.award_type == "grant", key
+        if identity not in histories:
+            continue
+        if key != txn.award_key:
+            txn = replace(
+                txn,
+                award_key=key,
+                generated_award_id=key,
+                award_type=award_type(generated_id=key, is_fpds=txn.award_type != "grant"),
+            )
+        histories[identity].append(txn)
+    return list(histories.values())
 
 
 # ---------------------------------------------------------------------------
@@ -363,48 +436,54 @@ def award_details_from_award(award) -> AwardDetails:
     )
 
 
-def _award_details(client, txns) -> dict[str, AwardDetails]:
+def _award_details(client, txns) -> dict[tuple[str, str], AwardDetails]:
     """Award-level description and locations for these transactions' awards.
 
     A transaction row only ever carries its own fields; the award's current
     summary and locations live on the award record, and the award search
-    returns them as standard search fields. `award_ids` batches the whole set
-    into one request per award-type category (the endpoint takes one category
-    at a time), where lazy per-award fetches would cost one request each. The
-    agency filter guards the native-id lookup: a PIID is only unique per
-    agency.
-
-    Each result is filed under both its generated and native id, because which
-    of the two a transaction row carries is not consistent. The raw search
-    fields are used rather than the ORM's accessors, which title-case the text
-    away from what the mirror door publishes for the same award.
+    returns them as standard search fields. `award_ids` batches the native IDs
+    within each award-type category. The agency filter scopes the results to
+    NASA. Orders under different parent
+    awards can still share a PIID. Match generated IDs when present, and allow
+    a missing ID to resolve by PIID only when both sides identify one award.
 
     This is enrichment, never detection: an award the search fails to return is
     a blank, visible cell that heals on a later run, so unlike the sweeps there
     is no completeness guard to fail the run over.
     """
-    details: dict[str, AwardDetails] = {}
+    details: dict[tuple[str, str], AwardDetails] = {}
     for category, scope in _AWARD_SEARCH_SCOPE.items():
-        ids = sorted({txn.award_id for txn in txns if txn.award_id and txn.award_type == category})
-        if not ids:
-            continue
-        query = (
-            getattr(client.awards.search(), scope)()
-            .agency(NASA_TOPTIER)
-            .award_ids(*ids)
-            .page_size(PAGE_SIZE)
-            # The same pagination-drift guard as _all_rows, in this endpoint's
-            # field naming.
-            .order_by("Award ID", "asc")
-        )
-        for award in query.all():
-            found = award_details_from_award(award)
-            for key in (
-                award.get_value(["generated_unique_award_id", "generated_internal_id"]),
-                award.get_value(["Award ID"]),
-            ):
-                if key:
-                    details[str(key)] = found
+        requested = defaultdict(list)
+        for txn in txns:
+            if txn.award_id and txn.award_type == category:
+                requested[txn.award_id].append(txn)
+        by_generated = {}
+        by_native = defaultdict(list)
+        for batch in _award_id_batches(requested):
+            query = (
+                getattr(client.awards.search(), scope)()
+                .agency(NASA_TOPTIER)
+                .award_ids(*batch)
+                .page_size(PAGE_SIZE)
+                .order_by("Award ID", "asc")
+            )
+            for award in query.all():
+                native = award.get_value(["Award ID"])
+                generated = award.get_value(["generated_unique_award_id", "generated_internal_id"])
+                if generated:
+                    by_generated[generated] = award
+                by_native[native].append((generated, award))
+        for native, awards in requested.items():
+            matches = by_native[native]
+            for txn in awards:
+                award = by_generated.get(txn.generated_award_id)
+                # One award may contribute several rows (an anchor and its exclusion).
+                if award is None and len({t.award_key for t in awards}) == len(matches) == 1:
+                    key, candidate = matches[0]
+                    if not key or not txn.generated_award_id:
+                        award = candidate
+                if award is not None:
+                    details[category, txn.award_key] = award_details_from_award(award)
     return details
 
 
@@ -413,7 +492,7 @@ def _with_award_details(client, txns) -> list[Txn]:
     details = _award_details(client, txns)
 
     def enriched(txn: Txn) -> Txn:
-        found = details.get(txn.generated_award_id) or details.get(txn.award_id) or AwardDetails()
+        found = details.get((txn.award_type, txn.award_key), AwardDetails())
         return replace(
             txn,
             award_description=found.award_description,
@@ -432,53 +511,52 @@ def _with_award_details(client, txns) -> list[Txn]:
 # ---------------------------------------------------------------------------
 
 
-def fetch_terminations(client=None, *, lookback_days: int = 120, today=None) -> list[Txn]:
-    """Accepted terminations from the USAspending API, one `Txn` per award.
+def fetch_termination_verdicts(
+    client=None, *, lookback_days: int = 120, today=None, tracked_awards=()
+) -> tuple[list[Txn], list[Txn]]:
+    """Return accepted terminations and the latest clearing action for each award.
 
     Args:
         client: an ORM client, or None to build one. Passing one keeps tests offline.
         lookback_days: how far back the action-code sweep reads.
         today: the window's end, defaulting to the current date.
+        tracked_awards: published part rows whose histories should also be checked.
+            Their identities select API transactions. Only records returned by the API
+            supply evidence for this door.
     """
     today = as_date(today) or date.today()
-    end = today.isoformat()
-
     with contextlib.ExitStack() as stack:
         # The ORM client brings its own retry handler and rate limiter (3
         # retries, 10s base delay, exponential backoff) and leaves response
-        # caching off by default, so a daily run always sees fresh data. No
-        # backoff belongs here. A client this function opens, it closes; a
-        # caller-supplied one is left alone.
-        client = client or stack.enter_context(USASpendingClient())
+        # caching off by default, so a daily run always sees fresh data.
+        client = client or stack.enter_context(TrackerClient())
 
         rows = _keyword_sweep(client, WINDOW_START, today)
         # The bounded sweep never reaches back before the window opened.
         code_start = max(WINDOW_START, today - timedelta(days=lookback_days))
         rows += _code_sweep(client, code_start, today)
 
-        groups = group_by_award(rows)
-        anchored = {
-            key: anchor
-            for key, group in groups.items()
-            if (anchor := accept_award(group)) is not None
-        }
-        if not anchored:
-            return []
+        candidates = list(tracked_awards)
+        candidates.extend(
+            txn for txn in rows if is_explicit_termination(txn) or exclusion_reason(txn)
+        )
+        rows.extend(_follow_up(client, candidates, today))
 
-        # Re-judge with the awards' own later history in hand; a reversal the
-        # sweeps could not see drops the award here.
-        #
-        # A follow-up row is filed under the ANCHOR's group, not under its own
-        # key. The two can differ: `award_key` falls back to `PIID:<id>` for a
-        # row carrying no generated award id, and whether a given transaction of
-        # one award carries one is not consistent across that award's history.
-        # Keyed on itself, a rescission would land in a group of its own and the
-        # re-judge below would re-read the anchor's group unchanged - silently
-        # doing nothing for exactly the awards the follow-up exists to protect.
-        anchor_keys = {anchor.award_id: key for key, anchor in anchored.items() if anchor.award_id}
-        for txn in _follow_up(client, list(anchored.values()), end):
-            groups.setdefault(anchor_keys.get(txn.award_id, txn.award_key), []).append(txn)
+        accepted = []
+        cleared = []
+        for history in _candidate_histories(candidates, rows):
+            anchor, clearing_action = termination_evidence(history)
+            if anchor is not None:
+                accepted.append(anchor)
+            if clearing_action is not None:
+                cleared.append(clearing_action)
+        # Exclusions are published in the part file too, so enrich them in the
+        # same batched award search as the anchors.
+        enriched = _with_award_details(client, accepted + cleared)
+        return enriched[: len(accepted)], enriched[len(accepted) :]
 
-        rejudged = (accept_award(groups[key]) for key in anchored)
-        accepted = [txn for txn in rejudged if txn is not None]
-        return _with_award_details(client, accepted)
+
+def fetch_terminations(client=None, *, lookback_days: int = 120, today=None) -> list[Txn]:
+    """Accepted terminations from the USAspending API, one transaction per award."""
+    accepted, _ = fetch_termination_verdicts(client, lookback_days=lookback_days, today=today)
+    return accepted

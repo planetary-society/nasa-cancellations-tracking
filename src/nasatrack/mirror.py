@@ -15,6 +15,7 @@ never interpolated into the SQL text.
 
 import os
 from contextlib import contextmanager
+from datetime import date
 from decimal import Decimal
 
 from dotenv import load_dotenv
@@ -23,19 +24,14 @@ from nasatrack import criteria
 from nasatrack.criteria import Txn
 from nasatrack.schema import PopChangeRow
 
-# Primary form: one full postgresql:// string.
-DSN_ENV_VAR = "DATABASE_URI"
-
-# Fallback form, kept because the operator's .env predates DATABASE_URI. The
-# host variable is DB_HOST; it used to be DB_URI (a bare hostname sitting next
-# to DATABASE_URI, which holds a real URI). The legacy spelling is still read so
-# an unmigrated .env keeps working - .env is gitignored, so nobody but the local
-# operator can migrate it.
-HOST_ENV_VAR = "DB_HOST"
-LEGACY_HOST_ENV_VAR = "DB_URI"
-# Names the component form in the "unavailable" message; the lookups themselves
-# are spelled out in `is_configured` and `_dsn`.
-COMPONENT_ENV_VARS = ("DB_USER", "DB_PASS", HOST_ENV_VAR, "DB_PORT", "DB_NAME")
+# Map the settings in .env.example to psycopg connection parameters.
+POSTGRES_ENV = {
+    "user": "POSTGRES_USER",
+    "password": "POSTGRES_PASSWORD",
+    "dbname": "POSTGRES_DB",
+    "host": "POSTGRES_HOST",
+    "port": "POSTGRES_PORT",
+}
 
 # Keeps a sleeping or unplugged mirror host from hanging the run before any
 # statement_timeout gets a chance.
@@ -53,41 +49,27 @@ class LocalMirrorUnavailableError(RuntimeError):
     """The optional local mirror could not be reached for this run."""
 
 
-def _host() -> str:
-    """The mirror host, from either the current or the legacy variable."""
-    return os.environ.get(HOST_ENV_VAR) or os.environ.get(LEGACY_HOST_ENV_VAR) or ""
+def _connection_settings() -> dict[str, str]:
+    """Resolve one complete configuration without mixing credentials from different hosts."""
+    load_dotenv()
+    postgres = {param: os.environ.get(name, "") for param, name in POSTGRES_ENV.items()}
+    if all(postgres.values()):
+        return postgres
+    if dsn := os.environ.get("DATABASE_URI"):
+        return {"conninfo": dsn}
+    legacy = {
+        "user": os.environ.get("DB_USER", ""),
+        "password": os.environ.get("DB_PASS", ""),
+        "dbname": os.environ.get("DB_NAME", ""),
+        "host": os.environ.get("DB_HOST") or os.environ.get("DB_URI", ""),
+        "port": os.environ.get("DB_PORT", ""),
+    }
+    return legacy if all(legacy.values()) else {}
 
 
 def is_configured() -> bool:
-    """True when this machine holds credentials for the mirror.
-
-    Every entry point into this module reaches the environment through here, so
-    loading .env at this point (rather than on import) keeps the side effect off
-    a CI run that never touches the mirror. `load_dotenv` is idempotent.
-    """
-    # The DB credentials live in .env, never in the repo.
-    load_dotenv()
-    if os.environ.get(DSN_ENV_VAR):
-        return True
-    return bool(
-        os.environ.get("DB_USER")
-        and os.environ.get("DB_PASS")
-        and _host()
-        and os.environ.get("DB_PORT")
-        and os.environ.get("DB_NAME")
-    )
-
-
-def _dsn() -> str:
-    """The connection string, from either supported .env shape."""
-    dsn = os.environ.get(DSN_ENV_VAR)
-    if dsn:
-        return dsn
-    user = os.environ.get("DB_USER", "")
-    password = os.environ.get("DB_PASS", "")
-    port = os.environ.get("DB_PORT", "")
-    name = os.environ.get("DB_NAME", "")
-    return f"postgresql://{user}:{password}@{_host()}:{port}/{name}"
+    """Whether this machine supplies a complete mirror connection."""
+    return bool(_connection_settings())
 
 
 @contextmanager
@@ -107,9 +89,12 @@ def _cursor(statement_timeout_s: int):
     which accepts exactly one statement per call, so the guard cannot ride along
     in the query string. The interval is our own int constant, never input.
     """
-    if not is_configured():
+    settings = _connection_settings()
+    if not settings:
+        missing = ", ".join(name for name in POSTGRES_ENV.values() if not os.environ.get(name))
         raise LocalMirrorUnavailableError(
-            f"no database credentials ({DSN_ENV_VAR} or {'/'.join(COMPONENT_ENV_VARS)})"
+            f"missing database settings (see .env.example): {missing}; "
+            "or set DATABASE_URI, or all of DB_USER/DB_PASS/DB_HOST/DB_PORT/DB_NAME"
         )
 
     # Imported here, not at module scope, so a CI run that never touches the
@@ -118,7 +103,7 @@ def _cursor(statement_timeout_s: int):
     from psycopg.rows import dict_row
 
     try:
-        conn = psycopg.connect(_dsn(), connect_timeout=CONNECT_TIMEOUT_S)
+        conn = psycopg.connect(**settings, connect_timeout=CONNECT_TIMEOUT_S)
     except psycopg.OperationalError as exc:
         raise LocalMirrorUnavailableError("local USAspending mirror is not accessible") from exc
 
@@ -144,7 +129,7 @@ def _cursor(statement_timeout_s: int):
 #
 # The rejoin is what makes reversal filtering possible in one round trip: an
 # award flagged by any single transaction comes back with every in-window
-# transaction it has, so `accept_award` can see the rescission that followed
+# transaction it has, so `termination_evidence` can see the rescission that followed
 # the stop-work order.
 #
 # `award_search` is the award-level rollup table (PK award_id, same id space as
@@ -190,10 +175,24 @@ WITH nasa AS (
       AND ts.action_date >= %(window_start)s
 ),
 candidates AS (
-    SELECT DISTINCT award_id
+    SELECT award_id
     FROM nasa
     WHERE (is_fpds AND action_type = ANY(%(codes)s))
        OR description ~* %(pattern)s
+       OR generated_unique_award_id = ANY(%(tracked_ids)s)
+    UNION
+    -- An API part can have only a PIID/FAIN. Resolve it within the same
+    -- award type, and only where a single mirror award owns that identity.
+    SELECT min(n.award_id)
+    FROM nasa n
+    JOIN unnest(%(native_ids)s::text[], %(native_types)s::text[]) AS tracked(id, kind)
+      ON n.native_award_id = tracked.id
+     AND tracked.kind = CASE
+         WHEN starts_with(n.generated_unique_award_id, 'CONT_IDV_')
+           OR starts_with(n.award_type_code, 'IDV_') THEN 'idv'
+         WHEN n.is_fpds THEN 'contract' ELSE 'grant' END
+    GROUP BY tracked.id, tracked.kind
+    HAVING count(DISTINCT n.award_id) = 1
 )
 SELECT nasa.*,
        {AWARD_ROLLUP_COLUMNS_SQL}
@@ -252,7 +251,9 @@ def txn_from_row(row) -> Txn:
         total_potential_value=_decimal(row["total_potential_value"]),
         amount=_decimal(amount),
         source="mirror",
-        sort_key=str(row["sort_key"] or ""),
+        # SQL broke equal-date ties by transaction ID. The stable Python sort
+        # first orders the mods numerically, as it does for the API.
+        sort_key=criteria.mod_sort_key(row["modification_number"]),
     )
 
 
@@ -260,15 +261,26 @@ def fetch_termination_txns(
     *,
     window_start: str = criteria.WINDOW_START_ISO,
     timeout_s: int = TERMINATIONS_TIMEOUT_S,
+    tracked_awards=(),
 ) -> list[Txn]:
     """Every since-`window_start` transaction of every candidate award, oldest first.
 
     Candidates only - this is the SQL prefilter's output, not a verdict. The
-    caller runs `criteria.accept_award` over each award's transactions. The
+    caller runs `criteria.termination_evidence` over each award's transactions. The
     defaults are the tracking-window door's; the historical fiscal-year report
     passes its own earlier bound and a longer timeout, since the candidate scan
-    grows with the window.
+    grows with the window. A previously tracked award is also a candidate so
+    its later clearing action can be seen even if no transaction matches the
+    signal vocabulary in this snapshot.
     """
+    generated_ids = set()
+    native_only = set()
+    for row in tracked_awards:
+        if row.generated_award_id:
+            generated_ids.add(row.generated_award_id)
+        elif row.award_id:
+            native_only.add((row.award_id, row.award_type))
+    native_keys = sorted(native_only)
     with _cursor(timeout_s) as cur:
         cur.execute(
             SQL_TERMINATION_CANDIDATES,
@@ -276,16 +288,30 @@ def fetch_termination_txns(
                 "window_start": window_start,
                 "codes": list(criteria.TERMINATION_ACTION_CODES),
                 "pattern": criteria.TERMINATION_TEXT_SQL,
+                "tracked_ids": sorted(generated_ids),
+                "native_ids": [award_id for award_id, _ in native_keys],
+                "native_types": [kind for _, kind in native_keys],
             },
         )
         return [txn_from_row(row) for row in cur.fetchall()]
 
 
+def fetch_termination_verdicts(*, tracked_awards=()) -> tuple[list[Txn], list[Txn]]:
+    """Return operative terminations and the latest dated exclusions from the mirror."""
+    by_award = criteria.group_by_award(fetch_termination_txns(tracked_awards=tracked_awards))
+    accepted, excluded = [], []
+    for txns in by_award.values():
+        anchor, exclusion = criteria.termination_evidence(txns)
+        if anchor:
+            accepted.append(anchor)
+        if exclusion:
+            excluded.append(exclusion)
+    return accepted, excluded
+
+
 def fetch_terminated_awards() -> list[Txn]:
     """The operative termination of every award this door accepts, one per award."""
-    by_award = criteria.group_by_award(fetch_termination_txns())
-    accepted = (criteria.accept_award(txns) for txns in by_award.values())
-    return [txn for txn in accepted if txn is not None]
+    return fetch_termination_verdicts()[0]
 
 
 # ---------------------------------------------------------------------------
@@ -293,39 +319,21 @@ def fetch_terminated_awards() -> list[Txn]:
 # never merged into terminations.csv.
 # ---------------------------------------------------------------------------
 
-# Three end dates per award answer "was this award's runway cut short?" without
-# any per-transaction heuristic: the first one ever reported, the longest one
-# ever reported, and the one standing now.
-#
-# `txns` scans NASA's whole history back to 2007-10-01, because the end date an
-# award STARTED with predates the window by years for a long-running award.
-# Restricting that to awards NASA touched inside the window is `agg`'s HAVING
-# rather than a second pass over the table: max(action_date) is taken over ALL
-# of an award's transactions, which is exactly what the separate "active"
-# prepass used to compute - same semantics, one scan instead of two.
-#
-# `ends` is the award's reported end dates in transaction order, the undated
-# ones filtered out so a transaction that simply omits the field cannot be read
-# as the award's first or current end date. First element and last element are
-# the original and the current, so one ordered aggregate answers both and the
-# second, descending sort is gone. An award with no dated transaction at all
-# gets a NULL array; the outer WHERE drops it, because NULL arithmetic is never
-# greater than min_days.
-#
-# The end-date expression's cast is load-bearing: USAspending publishes no
-# period of performance for an IDV, so the ordering-period boundary is its only
-# end date - and in transaction_search that column is TEXT (blank, not null,
-# when unset) while period_of_performance_current_end_date is DATE.
+# First discard awards that could not have had a qualifying reduction, then
+# return the dated history of the remaining awards. The SQL date range is a
+# coarse bound. Python checks chronology with the same modification ordering
+# as the termination queries. Undated transactions still count toward history
+# depth and the last-action date.
 SQL_POP_CHANGES = f"""
 WITH txns AS (
     SELECT ts.award_id,
            COALESCE(ts.piid, ts.fain, ts.uri) AS native_award_id,
            ts.generated_unique_award_id,
-           ts.transaction_unique_id AS sort_key,
+           ts.modification_number,
+           ts.transaction_unique_id,
            ts.is_fpds,
            ts.type AS award_type_code,
            ts.action_date,
-           ts.recipient_name,
            COALESCE(
                ts.period_of_performance_current_end_date,
                NULLIF(TRIM(ts.ordering_period_end_date), '')::date
@@ -334,46 +342,61 @@ WITH txns AS (
     WHERE ts.awarding_agency_id = {criteria.NASA_AGENCY_ID}
       AND ts.action_date >= '2007-10-01'
 ),
-agg AS (
+candidates AS (
     SELECT award_id,
            max(native_award_id) AS native_award_id,
            max(generated_unique_award_id) AS generated_unique_award_id,
            max(award_type_code) AS award_type_code,
            bool_or(is_fpds) AS is_fpds,
-           max(recipient_name) AS recipient_name,
-           array_agg(end_date ORDER BY action_date, sort_key)
-               FILTER (WHERE end_date IS NOT NULL) AS ends,
            max(end_date) AS max_end_date,
            max(action_date) AS last_action_date,
-           -- Every transaction, dated end date or not: the honest history depth.
            count(*) AS transaction_count
     FROM txns
     GROUP BY award_id
-    HAVING max(action_date) >= %(window_start)s
+    HAVING max(end_date) - min(end_date) FILTER (
+        WHERE action_date >= %(window_start)s AND end_date >= %(window_start)s
+    ) > %(min_days)s
+),
+histories AS (
+    SELECT t.award_id,
+           json_agg(json_build_array(t.action_date, t.modification_number,
+                                     t.transaction_unique_id, t.end_date)) AS dated_history
+    FROM txns t
+    JOIN candidates USING (award_id)
+    WHERE t.end_date IS NOT NULL
+    GROUP BY t.award_id
 )
--- Every agg column is agg-qualified: the joined award_search table carries
--- some of the same column names (generated_unique_award_id at least), and an
--- unqualified reference is an AmbiguousColumn error.
-SELECT agg.native_award_id,
-       agg.generated_unique_award_id,
-       agg.award_type_code,
-       agg.is_fpds,
-       agg.recipient_name,
+SELECT candidates.*,
+       COALESCE(aws.recipient_name, '') AS recipient_name,
        {AWARD_ROLLUP_COLUMNS_SQL},
-       agg.ends[1] AS original_end_date,
-       agg.max_end_date,
-       agg.ends[array_upper(agg.ends, 1)] AS current_end_date,
-       (agg.max_end_date - agg.ends[array_upper(agg.ends, 1)]) AS days_shortened,
-       agg.last_action_date,
-       agg.transaction_count
-FROM agg
-LEFT JOIN rpt.award_search aws ON aws.award_id = agg.award_id
-WHERE agg.max_end_date - agg.ends[array_upper(agg.ends, 1)] > %(min_days)s
-  -- The award has to have been pulled back TO a date inside the window; an
-  -- award that finished in 2019 is not a lead.
-  AND agg.ends[array_upper(agg.ends, 1)] >= %(window_start)s
-ORDER BY days_shortened DESC
+       histories.dated_history
+FROM candidates
+JOIN histories USING (award_id)
+LEFT JOIN rpt.award_search aws ON aws.award_id = candidates.award_id
 """
+
+
+def _pop_reduction(history):
+    """The standing net reduction since the window opened, with the action that cut it."""
+    ordered = sorted(
+        (date.fromisoformat(day), criteria.mod_sort_key(mod), key or "", date.fromisoformat(end))
+        for day, mod, key, end in history
+    )
+    original = current = peak = ordered[0][-1]
+    last_shortened = None
+    for day, _, _, end in ordered:
+        if day < criteria.WINDOW_START:
+            # The last known date before the window is the opening baseline.
+            peak = end
+        else:
+            peak = max(peak, end)
+            if end < current:
+                last_shortened = day
+        current = end
+    days_shortened = (peak - current).days
+    if current < criteria.WINDOW_START or days_shortened <= criteria.SHORTENING_MIN_DAYS:
+        return None
+    return original, peak, current, days_shortened, last_shortened
 
 
 def fetch_pop_changes() -> list[PopChangeRow]:
@@ -386,36 +409,44 @@ def fetch_pop_changes() -> list[PopChangeRow]:
                 "min_days": criteria.SHORTENING_MIN_DAYS,
             },
         )
-        return [
-            PopChangeRow(
-                award_id=str(row["native_award_id"] or "").strip(),
-                generated_award_id=str(row["generated_unique_award_id"] or "").strip(),
-                award_type=criteria.award_type(
-                    type_code=row["award_type_code"],
-                    generated_id=row["generated_unique_award_id"],
-                    is_fpds=row["is_fpds"],
-                ),
-                recipient_name=row["recipient_name"] or "",
-                award_type_code=criteria.code(row["award_type_code"]),
-                award_description=row["award_description"] or "",
-                recipient_address1=row["recipient_address1"] or "",
-                recipient_address2=row["recipient_address2"] or "",
-                recipient_city=row["recipient_city"] or "",
-                recipient_state=row["recipient_state"] or "",
-                recipient_zip=row["recipient_zip"] or "",
-                recipient_district=row["recipient_district"] or "",
-                pop_city=row["pop_city"] or "",
-                pop_state=row["pop_state"] or "",
-                pop_zip=row["pop_zip"] or "",
-                pop_district=row["pop_district"] or "",
-                total_obligated=_decimal(row["total_obligated"]),
-                total_potential_value=_decimal(row["total_potential_value"]),
-                original_end_date=criteria.as_date(row["original_end_date"]),
-                max_end_date=criteria.as_date(row["max_end_date"]),
-                current_end_date=criteria.as_date(row["current_end_date"]),
-                days_shortened=int(row["days_shortened"]),
-                last_action_date=criteria.as_date(row["last_action_date"]),
-                transaction_count=int(row["transaction_count"]),
+        leads = []
+        for row in cur:
+            reduction = _pop_reduction(row["dated_history"])
+            if reduction is None:
+                continue
+            original, peak, current, days_shortened, last_shortened = reduction
+            leads.append(
+                PopChangeRow(
+                    award_id=str(row["native_award_id"] or "").strip(),
+                    generated_award_id=str(row["generated_unique_award_id"] or "").strip(),
+                    award_type=criteria.award_type(
+                        type_code=row["award_type_code"],
+                        generated_id=row["generated_unique_award_id"],
+                        is_fpds=row["is_fpds"],
+                    ),
+                    recipient_name=row["recipient_name"] or "",
+                    award_type_code=criteria.code(row["award_type_code"]),
+                    award_description=row["award_description"] or "",
+                    recipient_address1=row["recipient_address1"] or "",
+                    recipient_address2=row["recipient_address2"] or "",
+                    recipient_city=row["recipient_city"] or "",
+                    recipient_state=row["recipient_state"] or "",
+                    recipient_zip=row["recipient_zip"] or "",
+                    recipient_district=row["recipient_district"] or "",
+                    pop_city=row["pop_city"] or "",
+                    pop_state=row["pop_state"] or "",
+                    pop_zip=row["pop_zip"] or "",
+                    pop_district=row["pop_district"] or "",
+                    total_obligated=_decimal(row["total_obligated"]),
+                    total_potential_value=_decimal(row["total_potential_value"]),
+                    original_end_date=original,
+                    max_end_date=criteria.as_date(row["max_end_date"]),
+                    window_peak_end_date=peak,
+                    current_end_date=current,
+                    days_shortened=days_shortened,
+                    last_shortened_date=last_shortened,
+                    last_action_date=criteria.as_date(row["last_action_date"]),
+                    transaction_count=int(row["transaction_count"]),
+                )
             )
-            for row in cur.fetchall()
-        ]
+        return sorted(leads, key=lambda r: (-r.days_shortened, r.generated_award_id, r.award_id))

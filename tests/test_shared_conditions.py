@@ -206,4 +206,18 @@ def test_rows_are_normalised_with_the_mirror_as_their_source():
     assert txn.source == "mirror"
     assert txn.action_type == "F"
     assert txn.action_date == date(2025, 6, 1)
-    assert txn.sort_key == "80NSSC25C0001_0"
+    assert txn.sort_key == criteria.mod_sort_key("P00003")
+
+
+def test_mirror_same_day_rescission_follows_the_earlier_modification():
+    base = row("STOP WORK")
+    stop = mirror.txn_from_row({**base, "modification_number": "9", "sort_key": "grant_9"})
+    rescind = mirror.txn_from_row(
+        {
+            **base,
+            "description": "RESCIND THE STOP WORK ORDER",
+            "modification_number": "10",
+            "sort_key": "grant_10",
+        }
+    )
+    assert criteria.accept_award([rescind, stop]) is None

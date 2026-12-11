@@ -169,6 +169,29 @@ def test_an_empty_part_passes_the_other_through():
     assert merge([], []) == []
 
 
+def test_new_reversal_suppresses_the_lagging_source_until_reterminated():
+    old = row("A", source="mirror", modification_number="8")
+    reversal = row("A", source="api", modification_number="9", detected_by="reversal")
+    new = row("A", source="api", modification_number="10")
+    assert merge([reversal], [old]) == []
+    assert merge([new, reversal], [old]) == [new]
+    assert merge([old], [reversal]) == []
+
+
+def test_ambiguous_native_reversal_does_not_clear_either_parent():
+    a = row("CONT_AWD_A", source="mirror", award_id="ORDER1")
+    b = row("CONT_AWD_B", source="mirror", award_id="ORDER1")
+    reversed_order = row(
+        "PIID:ORDER1",
+        source="api",
+        award_id="ORDER1",
+        day="2026-01-01",
+        detected_by="reversal",
+    )
+    assert merge([reversed_order], [a, b]) == [a, b]
+    assert merge([reversed_order], [a]) == []
+
+
 def test_ordering_is_newest_first_then_award_key():
     rows = [
         row("CONT_AWD_B", source="api", day="2025-06-01"),

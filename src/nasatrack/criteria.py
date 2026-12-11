@@ -1,9 +1,8 @@
 """The shared brain: tracking window, termination vocabulary, Txn dataclass, acceptance rules.
 
 Two detection doors feed this module: the local Postgres mirror (SQL) and the
-USAspending API (ORM keyword/code sweeps). Both normalise whatever their
-upstream hands over into a `Txn` and then call `accept_award()`. That is the
-only place a termination-for-convenience verdict is reached.
+USAspending API (ORM keyword/code sweeps). Both normalise their results into
+`Txn` records. `termination_evidence` adjudicates the history of each award.
 
 The SQL WHERE clause and the ORM filters are coarse PREFILTERS, never deciders:
 each must return a SUPERSET of what the Python predicates accept (the mirror's
@@ -97,11 +96,12 @@ def in_window(value, *, start: date = WINDOW_START) -> bool:
 
 # FPDS reason-for-modification codes: "F" = TERMINATE FOR CONVENIENCE (COMPLETE
 # OR PARTIAL), "N" = LEGAL CONTRACT CANCELLATION. Codes "E"/"X" (terminate for
-# cause / for default) are excluded by methodology - contractor failure, not a
+# default / for cause) are excluded by methodology - contractor failure, not a
 # policy cancellation. FABS (grants) has no equivalent field at all, so grant
 # terminations are language-only.
 CANCELLATION_FOR_CONVENIENCE_ACTION_CODE = "F"
 TERMINATION_ACTION_CODES: tuple[str, ...] = (CANCELLATION_FOR_CONVENIENCE_ACTION_CODE, "N")
+CAUSE_ACTION_CODES = ("E", "X")
 
 # Only "F" is trusted on its own. NASA applies "N" to routine administrative
 # actions too - 80JSC026F0015 ("implement the ax-5 mission specific option") and
@@ -170,7 +170,7 @@ def award_type(*, type_code="", generated_id="", is_fpds=False) -> str:
 
 # Asserts a termination/stop-work happened. Narrow on purpose: every
 # alternative carries a qualifier, so a bare "terminated" does not match.
-TERM_TEXT = re.compile(
+CONVENIENCE_TEXT = re.compile(
     # NASA misspells "convenience", and not rarely: across 7,518 archived source
     # descriptions the corpus holds `terminate for convience` (345 rows),
     # `forconvenience` (36, no separator at all), `termination for connivence`
@@ -185,11 +185,17 @@ TERM_TEXT = re.compile(
     # flight termination receiver/decoder). "Flight termination system" is the
     # range-safety device that destroys a launch vehicle in flight - hardware,
     # not a contract action.
-    r"terminat(?:e|ed|ion)[\s-]*for[\s-]*con[vn]\w*|\bt4c\b|stop[\s-]?work|"
+    r"terminat(?:e|ed|ion)[\s-]*for[\s-]*con[vn]\w*|\bt4c\b",
+    re.IGNORECASE,
+)
+TERM_TEXT = re.compile(
+    CONVENIENCE_TEXT.pattern + r"|stop[\s-]?work|"
     r"termination\s+settlement|notice\s+of\s+termination|"
     # Both orders. "notice of termination" alone missed 80JSC022CA012,
     # "TERMINATION NOTICE ISSUED: IN SPACE PRODUCTION APPLICATIONS".
     r"terminat(?:ion|ed)\s+notice|"
+    # NNG09FA40C's operative partial termination predates its settlement.
+    r"\bde[\s-]?scop(?:e|es|ed)\s+and\s+terminat(?:e|es|ed)\b|"
     # The prose an N-coded cancellation carries. Detection is now this
     # vocabulary's only job, so it belongs in the main pattern.
     r"legal\s+contract\s+cancellation",
@@ -199,6 +205,32 @@ TERM_TEXT = re.compile(
 # Termination for cause or default: contractor failure, excluded by
 # methodology (commit 08a52cf) rather than counted as a policy cancellation.
 CAUSE_TEXT = re.compile(r"terminat\w*\s+for\s+(?:cause|default)", re.IGNORECASE)
+# FAR 49.401(g): a default termination found improper is converted to one for
+# convenience. The text names "termination for default", but the action is the
+# convenience termination, so it is not cause evidence.
+CONVERTED_TO_CONVENIENCE_TEXT = re.compile(
+    r"conver(?:t|ts|ted|ting|sion)\b[^.;\n]*?terminat\w*\s+for\s+(?:cause|default)"
+    r"[^.;\n]*?\b(?:to|into)\s+(?:a\s+|the\s+)?terminat\w*[\s-]*for[\s-]*con[vn]",
+    re.IGNORECASE,
+)
+
+# A settlement can be the only F-coded modification in the window. Its date is
+# evidence of when the parties settled, even if the original notice is missing.
+SETTLEMENT_TEXT = re.compile(
+    r"\b(?:termination|t4c|final|no[\s-]cost)\s+settlement\b|"
+    r"\bsettlement\s+(?:agreement|proposal|expenses|costs?)\b|"
+    r"\bsettlement\s+(?:for|of|following)\s+(?:the\s+)?(?:termination|t4c)\b|"
+    r"\bsettlement\b[^.;\n]*?\b(?:resulting from|as a result of)\s+(?:the\s+)?termination\b",
+    re.IGNORECASE,
+)
+# A single modification can issue a termination and settle it at the same
+# time. In that case there is direct evidence that the action takes effect now.
+ISSUES_TERMINATION = re.compile(
+    r"\b(?:hereby|this (?:modification|agreement|notice)(?: is to)?)\s+"
+    r"(?:terminate[sd]?|cancel[s]?)\b|"
+    r"\b(?:is|are)\s+(?:hereby\s+)?terminated\s+(?:effective\b|for\s+con[vn])",
+    re.IGNORECASE,
+)
 
 # A partial de-scope, not a full termination: NASA pulls work out of an award
 # ("STOP WORK NOTICE ISSUED WITH NOTIFICATION OF INTENT TO DESCOPE") and the
@@ -210,8 +242,9 @@ CAUSE_TEXT = re.compile(r"terminat\w*\s+for\s+(?:cause|default)", re.IGNORECASE)
 # out: without it every "TELESCOPE OPERATIONS" row reads as a de-scope.
 DESCOPE_TEXT = re.compile(r"\bde[\s-]?scop\w*|partial\s+termination|reduce\s+scope", re.IGNORECASE)
 
-# A court vacated the termination - a legal fact that outranks later activity.
-VACATUR_TEXT = re.compile(r"\bvacat\w*", re.IGNORECASE)
+# A court vacated the termination. The inflections exclude "vacation" and
+# "vacationing", which can appear in ordinary compensation modifications.
+VACATUR_TEXT = re.compile(r"\bvacat(?:e[ds]?|ing|urs?)\b", re.IGNORECASE)
 
 # "set aside" is a vacatur only in context: on its own it is a procurement
 # category ("100% small business set aside"), so it needs a termination
@@ -243,8 +276,12 @@ def is_termination(text) -> bool:
 
 
 def is_cause(text) -> bool:
-    """True when this text describes a termination for cause or default."""
-    return bool(CAUSE_TEXT.search(text or ""))
+    """True when this text describes a termination for cause or default.
+
+    A conversion of a default termination into one for convenience is not.
+    """
+    text = text or ""
+    return bool(CAUSE_TEXT.search(text)) and not CONVERTED_TO_CONVENIENCE_TEXT.search(text)
 
 
 def is_descope(text) -> bool:
@@ -265,7 +302,7 @@ def is_reversal(text) -> bool:
 def is_vacatur(text) -> bool:
     """True when this text says a termination was vacated or set aside.
 
-    A "vacat*" word stands on its own; "set aside" additionally requires a
+    A form of "vacate" or "vacatur" stands on its own; "set aside" additionally requires a
     termination subject, so a small-business set-aside designation is not read
     as a court vacating a termination.
     """
@@ -332,6 +369,7 @@ API_KEYWORDS: tuple[str, ...] = (
     "notice of termination",
     "termination notice",
     "legal contract cancellation",
+    "de-scopes and terminates",
 )
 
 
@@ -435,6 +473,23 @@ def has_standalone_termination_code(award_type: str, action_type: str) -> bool:
     return award_type in FPDS_AWARD_TYPES and action_type.upper() in STANDALONE_TERMINATION_CODES
 
 
+def _cause_reason(txn: Txn) -> str:
+    if txn.award_type in FPDS_AWARD_TYPES and txn.action_type.upper() in CAUSE_ACTION_CODES:
+        return "code_conflict" if CONVENIENCE_TEXT.search(txn.description) else "cause_default"
+    if is_cause(txn.description):
+        if has_standalone_termination_code(txn.award_type, txn.action_type):
+            return "code_conflict"
+        return "cause_default"
+    return ""
+
+
+def exclusion_reason(txn: Txn) -> str:
+    """The dated evidence that clears an earlier convenience termination."""
+    if is_reversal(txn.description) or is_vacatur(txn.description):
+        return "reversal"
+    return _cause_reason(txn)
+
+
 def is_explicit_termination(txn: Txn, *, window_start: date = WINDOW_START) -> bool:
     """True when this transaction explicitly terminates the award for convenience.
 
@@ -449,7 +504,9 @@ def is_explicit_termination(txn: Txn, *, window_start: date = WINDOW_START) -> b
     """
     if not in_window(txn.action_date, start=window_start):
         return False
-    if is_cause(txn.description):
+    if _cause_reason(txn):
+        return False
+    if SETTLEMENT_TEXT.search(txn.description) and not ISSUES_TERMINATION.search(txn.description):
         return False
     if has_standalone_termination_code(txn.award_type, txn.action_type):
         return True
@@ -466,7 +523,7 @@ def detected_by(txn: Txn) -> str:
 
 
 def group_by_award(txns) -> dict[str, list[Txn]]:
-    """An award's transactions gathered under its key, ready for `accept_award`.
+    """An award's transactions gathered under its key, ready for `termination_evidence`.
 
     Both doors collect transactions award-blind - the mirror in one flat result
     set, the API across several sweeps - and both need them grouped before a
@@ -492,11 +549,17 @@ def _anchor_rank(txn: Txn) -> int:
     return 0 if is_descope(txn.description) else 1
 
 
-def accept_award(txns: Sequence[Txn], *, window_start: date = WINDOW_START) -> Txn | None:
-    """The award's operative termination, or None if it has none.
+def termination_evidence(
+    txns: Sequence[Txn], *, window_start: date = WINDOW_START
+) -> tuple[Txn | None, Txn | None]:
+    """Return the operative termination and the most recent dated exclusion.
+
+    Retain the exclusion even if the other source was the only one to see
+    the earlier termination. A subsequent supported termination can then be
+    published alongside the exclusion in the same part file.
 
     Scans the award's history chronologically: the FIRST explicit termination
-    sets the anchor, a later reversal or vacatur clears it, and a later
+    sets the anchor, a later reversal, vacatur or cause/default finding clears it, and a later
     termination supersedes the anchor only when `_anchor_rank` puts it strictly
     above - the reason-for-modification code is the unambiguous signal, where
     stop-work language can precede the formal act, and de-scope language is the
@@ -525,13 +588,23 @@ def accept_award(txns: Sequence[Txn], *, window_start: date = WINDOW_START) -> T
     rescission before the bound still means the termination it undid is gone.
     """
     anchor: Txn | None = None
+    cleared_by: Txn | None = None
     for txn in sorted(txns, key=lambda t: (t.action_date or date.min, t.sort_key)):
-        if is_reversal(txn.description) or is_vacatur(txn.description):
+        if txn.action_date is None:
+            continue
+        if exclusion_reason(txn):
             anchor = None
+            cleared_by = txn
         elif is_explicit_termination(txn, window_start=window_start) and (
             anchor is None or _anchor_rank(txn) > _anchor_rank(anchor)
         ):
             anchor = txn
+    return anchor, cleared_by
+
+
+def accept_award(txns: Sequence[Txn], *, window_start: date = WINDOW_START) -> Txn | None:
+    """The award's operative convenience termination, if the history supports one."""
+    anchor, _ = termination_evidence(txns, window_start=window_start)
     return anchor
 
 

@@ -45,6 +45,7 @@ def test_reversal_needs_a_termination_subject(text):
     "text",
     [
         "the court vacated the termination",
+        "court order vacating the termination",
         "VACATUR ORDER ENTERED",
         "termination set aside by the board",
     ],
@@ -63,3 +64,7 @@ def test_vacatur_language(text):
 )
 def test_set_aside_alone_is_a_procurement_category(text):
     assert not is_vacatur(text)
+
+
+def test_vacation_pay_is_not_a_vacatur():
+    assert not is_vacatur("Pay accrued vacation and sick leave following termination")

@@ -10,14 +10,25 @@ The fake honours keyword matching (naive substring, as the API does), the
 (`es_window`) - the last two are what the chunking tests exercise.
 """
 
+import json
 from datetime import date, timedelta
 from decimal import Decimal
 from types import SimpleNamespace
 
 import pytest
+import responses
+from usaspending import config
+from usaspending.exceptions import HTTPError
 
-from nasatrack.api import PAGE_SIZE, IncompleteSweepError, fetch_terminations
+from nasatrack.api import (
+    PAGE_SIZE,
+    IncompleteSweepError,
+    TrackerClient,
+    fetch_termination_verdicts,
+    fetch_terminations,
+)
 from nasatrack.criteria import API_KEYWORDS, NASA_TOPTIER, WINDOW_START, WINDOW_START_ISO
+from nasatrack.schema import TerminationRow
 
 TODAY = date(2026, 8, 20)
 
@@ -100,6 +111,7 @@ class FakeSearch:
     def count(self):
         # The completeness guard compares all() against this; losing rows
         # between the two is simulated via client.count_overshoot.
+        self.client.count_searches.append(self)
         return len(self._rows()) + self.client.count_overshoot
 
     @property
@@ -135,7 +147,7 @@ class FakeSearch:
             r
             for award_id in self.ids
             for r in history.get(award_id, [])
-            if r.action_date.isoformat() >= self.start
+            if self.start <= r.action_date.isoformat() <= self.end
         ]
 
 
@@ -262,6 +274,7 @@ class FakeClient:
         # Native award id -> extra search fields ("Recipient Location", ...).
         self.award_locations = award_locations or {}
         self.searches = []
+        self.count_searches = []
         self.award_searches = []
         self.transactions = FakeTransactions(self)
         self.awards = FakeAwards(self)
@@ -348,7 +361,9 @@ def test_award_without_generated_id_uses_namespaced_key_and_is_still_followed_up
     results = fetch_terminations(client, today=TODAY)
     assert keys(results) == ["PIID:80LARC25F0003"]
     _, _, follow_up = requests(client)
-    assert {s.ids for s in follow_up} == {("80LARC25F0003",)}
+    assert [(s.categories, s.ids) for s in follow_up] == [
+        (["contracts", "idvs"], ("80LARC25F0003",))
+    ]
 
 
 def test_pre_window_transaction_never_surfaces():
@@ -418,6 +433,158 @@ def test_follow_up_reaches_an_anchor_keyed_by_its_piid_fallback():
     assert fetch_terminations(client, today=TODAY) == []
 
 
+def test_follow_up_keeps_distinct_orders_with_the_same_piid_separate():
+    first = row("ORDER", action_date="2026-06-01", action_type="F", generated="ORDER_PARENT_A")
+    second = row("ORDER", action_date="2026-06-02", action_type="F", generated="ORDER_PARENT_B")
+    rescinded = row(
+        "ORDER",
+        action_date="2026-07-01",
+        description="Rescission of the termination notice",
+        generated="ORDER_PARENT_B",
+    )
+    client = FakeClient(contract_rows=[first, second], history={"ORDER": [rescinded]})
+    accepted, cleared = fetch_termination_verdicts(client, today=TODAY)
+    assert keys(accepted) == ["ORDER_PARENT_A"]
+    assert keys(cleared) == ["ORDER_PARENT_B"]
+    assert cleared[0].action_date == date(2026, 7, 1)
+
+
+def test_history_of_unrequested_order_cannot_clear_a_different_parent():
+    first = row("ORDER", action_date="2026-06-01", action_type="F", generated="ORDER_PARENT_A")
+    foreign = row(
+        "ORDER",
+        action_date="2026-07-01",
+        description="Rescission of the termination notice",
+        generated="ORDER_PARENT_B",
+    )
+    ambiguous = row(
+        "ORDER",
+        action_date="2026-07-02",
+        description="Rescission of the termination notice",
+        generated="",
+    )
+    client = FakeClient(contract_rows=[first], history={"ORDER": [foreign, ambiguous]})
+    accepted, cleared = fetch_termination_verdicts(client, today=TODAY)
+    assert keys(accepted) == ["ORDER_PARENT_A"]
+    assert cleared == []
+
+
+def test_native_only_grant_and_contract_have_separate_histories_and_enrichment(monkeypatch):
+    contract = row("SHARED", action_date="2026-06-01", action_type="F", generated="")
+    grant = row(
+        "SHARED",
+        action_date="2026-06-02",
+        description="Termination for convenience",
+        generated="",
+        award_type="Cooperative Agreement",
+    )
+    client = FakeClient(contract_rows=[contract], grant_rows=[grant])
+    monkeypatch.setattr(
+        FakeAwardSearch,
+        "all",
+        lambda query: [FakeAward({"Award ID": "SHARED", "Description": query.categories[0]})],
+    )
+    accepted, cleared = fetch_termination_verdicts(client, today=TODAY)
+    assert {(t.award_type, t.award_description) for t in accepted} == {
+        ("contract", "contracts"),
+        ("grant", "grants"),
+    }
+    assert cleared == []
+    client.grant_history["SHARED"] = [
+        row(
+            "SHARED",
+            action_date="2026-07-01",
+            description="The termination is vacated",
+            generated="",
+            award_type="Cooperative Agreement",
+        )
+    ]
+    accepted, cleared = fetch_termination_verdicts(client, today=TODAY)
+    assert [t.award_type for t in accepted] == ["contract"]
+    assert [t.award_type for t in cleared] == ["grant"]
+
+
+def test_mirror_only_award_is_checked_for_clearing_actions_and_retermination():
+    tracked = TerminationRow(
+        award_id="OLDER",
+        award_key="CONT_AWD_OLDER",
+        generated_award_id="CONT_AWD_OLDER",
+        award_type="contract",
+        action_date=date(2025, 6, 1),
+        sources="mirror",
+    )
+    client = FakeClient(
+        history={
+            "OLDER": [
+                row(
+                    "OLDER",
+                    action_date="2026-04-03",
+                    description="The termination has been vacated",
+                ),
+            ]
+        }
+    )
+    accepted, cleared = fetch_termination_verdicts(client, today=TODAY, tracked_awards=[tracked])
+    assert accepted == []
+    assert [(txn.award_id, txn.action_date) for txn in cleared] == [("OLDER", date(2026, 4, 3))]
+    client.history["OLDER"].append(row("OLDER", action_date="2026-06-01", action_type="F"))
+    accepted, cleared = fetch_termination_verdicts(client, today=TODAY, tracked_awards=[tracked])
+    assert [txn.action_date for txn in accepted] == [date(2026, 6, 1)]
+    assert [txn.action_date for txn in cleared] == [date(2026, 4, 3)]
+
+
+def test_follow_up_splits_large_histories_and_returns_the_last_reversal(monkeypatch):
+    monkeypatch.setattr("nasatrack.api.ES_RESULT_WINDOW_SAFE", 2)
+    first = row("ORDER", action_date="2026-05-01", action_type="F")
+    client = FakeClient(
+        contract_rows=[first],
+        history={
+            "ORDER": [
+                first,
+                row("ORDER", action_date="2026-06-02"),
+                row("ORDER", action_date="2026-07-01"),
+                row(
+                    "ORDER",
+                    action_date="2026-08-01",
+                    description="Rescission of the termination notice",
+                ),
+            ]
+        },
+        es_window=2,
+    )
+    accepted, cleared = fetch_termination_verdicts(client, today=TODAY)
+    assert accepted == []
+    assert [txn.action_date for txn in cleared] == [date(2026, 8, 1)]
+
+
+def test_foreign_order_cannot_supply_award_details():
+    first = row("ORDER", action_date="2026-06-01", action_type="F", generated="ORDER_PARENT_A")
+    client = FakeClient(
+        contract_rows=[first],
+        award_descriptions={"ORDER": "Other parent"},
+        award_locations={"ORDER": {"generated_internal_id": "ORDER_PARENT_B"}},
+    )
+    (accepted,) = fetch_terminations(client, today=TODAY)
+    assert accepted.award_description == ""
+
+
+def test_idv_without_generated_id_keeps_its_recognized_category():
+    client = FakeClient(
+        contract_rows=[
+            row(
+                "VEHICLE",
+                action_date="2026-06-01",
+                action_type="F",
+                award_type="BPA Blanket Purchase Agreement",
+                generated="",
+            )
+        ]
+    )
+    (accepted,) = fetch_terminations(client, today=TODAY)
+    assert (accepted.award_key, accepted.award_type) == ("PIID:VEHICLE", "idv")
+    assert [query.categories for query in client.award_searches] == [["idvs"]]
+
+
 def test_history_before_the_earliest_anchor_is_not_fetched():
     # A rescission that PRECEDES every anchor reversed an earlier termination,
     # not this one, so the follow-up window opens at the earliest anchor's date.
@@ -451,21 +618,51 @@ def test_follow_up_window_opens_at_the_earliest_anchor():
     assert {s.end for s in follow_up} == {TODAY.isoformat()}
 
 
-def test_follow_up_is_two_requests_however_many_awards_are_anchored():
-    # The whole anchor set rides in one procurement request and one assistance
-    # request, rather than one paginated history fetch per award.
+def test_follow_up_count_pages_and_enrichment_use_bounded_award_id_batches(monkeypatch):
+    monkeypatch.setattr("nasatrack.api.AWARD_ID_BATCH_SIZE", 2)
     client = FakeClient(
         contract_rows=[
-            row(f"80NSSC25C00{n}", action_date="2026-06-01", action_type="F") for n in range(10, 15)
-        ]
+            row(award_id, action_date="2026-06-01", action_type="F", description="Stop work")
+            for award_id in ("A", "B", "C")
+        ],
+        grant_rows=[
+            row(
+                "G",
+                action_date="2026-06-01",
+                description="Stop work",
+                award_type="Cooperative Agreement",
+                generated="ASST_NON_G",
+            )
+        ],
+        history={
+            "C": [
+                row(
+                    "C",
+                    action_date="2026-07-01",
+                    description="Rescission of the termination notice",
+                )
+            ]
+        },
+        award_descriptions={k: k for k in ("A", "B", "C", "G")},
     )
-    results = fetch_terminations(client, today=TODAY)
-    assert len(results) == 5
+    accepted, cleared = fetch_termination_verdicts(client, today=TODAY)
+    assert {r.award_id for r in accepted} == {"A", "B", "G"}
+    assert [r.award_id for r in cleared] == ["C"]
+    assert all(r.award_description == r.award_id for r in [*accepted, *cleared])
+
+    expected = [
+        (["contracts", "idvs"], ("A", "B")),
+        (["contracts", "idvs"], ("C",)),
+        (["grants"], ("G",)),
+    ]
     _, _, follow_up = requests(client)
-    assert len(follow_up) == 2
-    assert [s.categories for s in follow_up] == [["contracts", "idvs"], ["grants"]]
-    expected = tuple(f"80NSSC25C00{n}" for n in range(10, 15))
-    assert {s.ids for s in follow_up} == {expected}
+    assert sorted((s.categories, s.ids) for s in client.count_searches if s.ids) == expected
+    assert sorted((s.categories, s.ids) for s in follow_up) == expected
+    assert sorted((s.categories, s.ids) for s in client.award_searches) == [
+        (["contracts"], ("A", "B")),
+        (["contracts"], ("C",)),
+        (["grants"], ("G",)),
+    ]
 
 
 def test_same_day_mod_10_rescinds_mod_9():
@@ -511,6 +708,67 @@ def test_follow_up_failure_propagates():
     )
     with pytest.raises(RuntimeError, match="award history unavailable"):
         fetch_terminations(client, today=TODAY)
+
+
+_TRANSACTION_URL = "https://api.usaspending.gov/api/v2/search/spending_by_transaction"
+
+
+@pytest.mark.parametrize(("calls", "seconds", "interval"), [(1000, 300, 0.5), (2, 10, 5)])
+def test_tracker_client_spaces_requests_and_honors_stricter_limits(
+    monkeypatch, calls, seconds, interval
+):
+    monkeypatch.setattr(config, "rate_limit_calls", calls)
+    monkeypatch.setattr(config, "rate_limit_period", seconds)
+    with TrackerClient() as client:
+        assert client.rate_limiter.max_calls == 1
+        assert client.rate_limiter.period == interval
+
+
+@responses.activate
+def test_transient_403_retries_only_the_failed_count_or_page(monkeypatch):
+    count_url, page_url = _TRANSACTION_URL + "_count/", _TRANSACTION_URL + "/"
+    responses.post(count_url, status=403, headers={"Retry-After": "45"})
+    responses.post(count_url, json={"results": {"contracts": 2}})
+    responses.post(
+        page_url, json={"results": [{"Award ID": "A"}], "page_metadata": {"hasNext": True}}
+    )
+    responses.post(page_url, status=403)
+    responses.post(
+        page_url, json={"results": [{"Award ID": "B"}], "page_metadata": {"hasNext": False}}
+    )
+    delays = []
+    monkeypatch.setattr("nasatrack.api.time.sleep", delays.append)
+    with TrackerClient() as client:
+        monkeypatch.setattr(client.rate_limiter, "wait_if_needed", lambda: None)
+        query = client.transactions.search().contracts().award_ids("A", "B").page_size(1)
+        assert query.count() == 2
+        assert [r.award_identifier for r in query.all()] == ["A", "B"]
+    calls = [call.request for call in responses.calls]
+    assert [json.loads(req.body)["page"] for req in calls if req.url == page_url] == [1, 2, 2]
+    assert calls[0].body == calls[1].body and calls[3].body == calls[4].body
+    assert delays == [45, 30]
+
+
+@pytest.mark.parametrize(
+    ("status", "retry_after", "sleeps"),
+    [(403, "", [30]), (403, "600", []), (401, "", [])],
+)
+@responses.activate
+def test_retry_respects_server_delay_and_propagates_terminal_errors(
+    monkeypatch, status, retry_after, sleeps
+):
+    responses.post(
+        _TRANSACTION_URL + "_count/", status=status, headers={"Retry-After": retry_after}
+    )
+    delays = []
+    monkeypatch.setattr("nasatrack.api.time.sleep", delays.append)
+    with TrackerClient() as client:
+        monkeypatch.setattr(client.rate_limiter, "wait_if_needed", lambda: None)
+        with pytest.raises(HTTPError) as caught:
+            client.transactions.search().contracts().count()
+    assert caught.value.status_code == status
+    assert delays == sleeps
+    assert len(responses.calls) == len(sleeps) + 1
 
 
 # ---------------------------------------------------------------------------

@@ -2,6 +2,8 @@
 
 from datetime import date
 
+import pytest
+
 from nasatrack.criteria import fiscal_year
 from nasatrack.schema import CancellationAwardsByFiscalYearRow
 from nasatrack.terminations import count_by_fiscal_year
@@ -91,3 +93,57 @@ def test_empty_history_still_zero_fills():
         CancellationAwardsByFiscalYearRow(fiscal_year=2025, terminated_awards=0),
         CancellationAwardsByFiscalYearRow(fiscal_year=2026, terminated_awards=0),
     ]
+
+
+SETTLED_AWARD = "80MSFC21CA001"
+
+
+def settled(day="August 8, 2024", cited_award=SETTLED_AWARD):
+    return txn(
+        "2026-04-03",
+        award_id=SETTLED_AWARD,
+        action_type="F",
+        description=(
+            "ESTABLISH THE FINAL SETTLEMENT BETWEEN THE GOVERNMENT AND CONTRACTOR RESULTING "
+            f"FROM THE TERMINATION FOR CONVENIENCE OF CONTRACT NO. {cited_award} ISSUED ON {day}."
+        ),
+    )
+
+
+def counts(history, **kwargs):
+    report = count_by_fiscal_year(history, start_fiscal_year=2024, today=TODAY, **kwargs)
+    return {r.fiscal_year: r.terminated_awards for r in report if r.terminated_awards}
+
+
+def test_missing_original_can_be_dated_from_its_own_awards_settlement():
+    source = settled()
+    assert counts([source, source]) == {2024: 1}
+    assert source.action_date == date(2026, 4, 3)
+    assert counts([source], overrides={SETTLED_AWARD: "descoped"}) == {}
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        settled(day="September 30, 2023"),  # Outside the report window
+        settled(day="October 1, 2026"),  # After the source transaction
+        settled(day="February 30, 2024"),
+        settled(cited_award="80MSFC21CA002"),
+    ],
+)
+def test_undatable_citation_does_not_count(source):
+    assert counts([source]) == {}
+
+
+def test_competing_citations_and_intervening_rescissions():
+    assert counts([settled(), settled(day="October 1, 2024")]) == {}
+    rescind = txn(
+        "2025-02-02", award_id=SETTLED_AWARD, description="RESCISSION OF THE TERMINATION ORDER"
+    )
+    assert counts([settled(), rescind]) == {}
+    assert counts([settled(day="March 1, 2025"), rescind]) == {2025: 1}
+
+
+def test_an_observed_original_retains_precedence_over_a_settlement_citation():
+    original = txn("2024-10-11", award_id=SETTLED_AWARD, action_type="F")
+    assert counts([settled(), original]) == {2025: 1}
