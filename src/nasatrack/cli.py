@@ -1,4 +1,4 @@
-"""Command-line entry point: api | mirror | doge | merge | daily subcommands.
+"""NASA award tracking and geographic enrichment.
 
 Each subcommand is one door plus the deterministic merge that publishes:
 
@@ -8,7 +8,8 @@ Each subcommand is one door plus the deterministic merge that publishes:
     doge   fetch -> doge_claims.csv                          (independent)
     merge  parts + human overrides -> terminations.csv       (no network)
            (also writes descoped.csv, the awards pulled back but not ended)
-    daily  doge, then api (which ends in merge)              (what CI runs)
+    daily  doge, then api, merge and geocode               (what CI runs)
+    geocode  enrich published rows from cached points and TIGER maps
 
 `daily` never touches the mirror: CI has no route to the mirror host, and the
 committed mirror part is what keeps mirror-only awards from vanishing on a CI
@@ -25,7 +26,7 @@ import sys
 from datetime import UTC, date, datetime
 from pathlib import Path
 
-from nasatrack import api, criteria, doge, mirror, terminations
+from nasatrack import api, criteria, doge, geography, mirror, terminations
 from nasatrack.schema import DogeClaimRow, TerminationRow, read_csv, write_csv
 
 OUTPUT_DIR = Path("output")
@@ -162,7 +163,7 @@ def run_api(args, client=None) -> None:
     merge_step()
 
 
-def run_mirror(args) -> None:
+def run_mirror(args) -> bool:
     """Local Postgres mirror door, then publish. A missing mirror is not a failure.
 
     The mirror is LAN-only and optional, so a machine without it exits clean:
@@ -170,7 +171,7 @@ def run_mirror(args) -> None:
     """
     if not mirror.is_configured():
         print("mirror not configured on this machine; skipping", file=sys.stderr)
-        return
+        return False
     # Every query the published merge depends on runs before ANY file is
     # written. The POP query takes minutes and can time out; writing the part
     # first would leave a rewritten part file, a fresh sidecar and a
@@ -184,7 +185,7 @@ def run_mirror(args) -> None:
         pop_changes = mirror.fetch_pop_changes()
     except mirror.LocalMirrorUnavailableError as exc:
         print(f"mirror unavailable, skipping: {exc}", file=sys.stderr)
-        return
+        return False
     count = _write(MIRROR_PART, _part_rows(accepted, exclusions), order=True)
     MIRROR_RUN.write_text(
         json.dumps({"ran_at": datetime.now(UTC).isoformat(), "rows": count}) + "\n",
@@ -196,7 +197,7 @@ def run_mirror(args) -> None:
     # after the sync block. This is a SECOND full candidate scan - a strict
     # superset of the door's own, back to FY2010 - deliberately sequenced so
     # its failure, or its runtime, can never cost the part file or the POP
-    # result. No empty tripwire: the report zero-fills every year itself.
+    # result in the source part. The CLI restores public exports on failure.
     history = mirror.fetch_termination_txns(
         window_start=date(FISCAL_YEAR_START - 1, 10, 1).isoformat(),
         timeout_s=mirror.FY_HISTORY_TIMEOUT_S,
@@ -211,6 +212,8 @@ def run_mirror(args) -> None:
         ),
     )
 
+    return True
+
 
 def run_doge(args, client=None) -> None:
     """DOGE's wall of receipts plus factual USASpending status. Never merged.
@@ -223,7 +226,7 @@ def run_doge(args, client=None) -> None:
     shape or its agency spelling changed under us. Writing it would blank the
     committed file - and with it the cache the next run reads.
     """
-    existing = read_csv(DOGE_CSV, DogeClaimRow)
+    existing = read_csv(DOGE_CSV, DogeClaimRow, source_districts=True)
     rows = doge.enrich(
         doge.fetch_claims(), client, refresh_days=args.refresh_days, existing=existing
     )
@@ -284,13 +287,40 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     sub.add_parser(
-        "daily", parents=[lookback, refresh], help="doge, then api (which ends in merge)"
+        "daily", parents=[lookback, refresh], help="doge, api, merge, then geocode"
     ).set_defaults(func=run_daily)
 
+    geo = sub.add_parser("geocode", help="update geographic columns without fetching awards")
+    geo.add_argument("--congress", type=int, help="override the sitting Congress")
+    mode = geo.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--offline", action="store_true", help="use facilities and cached points only"
+    )
+    mode.add_argument("--retry-unresolved", action="store_true", help="retry cached misses")
+    mode.add_argument("--award-id", help="refresh one native or generated award ID")
     return parser
 
 
 def main(argv=None) -> int:
     args = build_parser().parse_args(argv)
-    args.func(args)
+    if args.command == "geocode":
+        geography.publish(
+            offline=args.offline,
+            retry=args.retry_unresolved,
+            target=args.award_id,
+            congress=args.congress,
+            output=OUTPUT_DIR,
+        )
+        return 0
+
+    # Fetch steps write plain rows. Never leave a partially enriched release behind.
+    previous = {p: p.read_bytes() for p in OUTPUT_DIR.glob("*.csv")}
+    try:
+        if args.func(args) is not False:
+            geography.publish(offline=args.command == "merge", output=OUTPUT_DIR)
+    except BaseException:
+        for path, data in previous.items():
+            if not path.exists() or path.read_bytes() != data:
+                path.write_bytes(data)
+        raise
     return 0

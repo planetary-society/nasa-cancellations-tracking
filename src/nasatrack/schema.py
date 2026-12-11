@@ -1,8 +1,9 @@
-"""Output row dataclasses, column order, and CSV read/write helpers.
+"""Source row dataclasses, column order, and CSV read/write helpers.
 
 Field order IS column order: there is no separate header list to drift out of
 sync with the dataclass. Every value renders to text the same way whichever row
 type it sits in, so `git diff` on an output file shows real changes only.
+The final geography pass appends dynamic Congress columns to the public files.
 """
 
 import csv
@@ -36,7 +37,7 @@ class TerminationRow:
     recipient_city: str = ""
     recipient_state: str = ""
     recipient_zip: str = ""
-    recipient_district: str = ""  # congressional district code; current-vintage via the mirror
+    recipient_district: str = ""  # USAspending in source parts, selected Congress in exports
     pop_city: str = ""
     pop_state: str = ""
     pop_zip: str = ""
@@ -46,6 +47,8 @@ class TerminationRow:
     detected_by: str = ""  # active evidence, or an exclusion reason in a source part
     sources: str = ""  # api | mirror | api;mirror
     override_status: str = ""
+    recipient_zip4: str = ""
+    pop_zip4: str = ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -89,6 +92,8 @@ class DogeClaimRow:
     # only the potential value is added here rather than a duplicate column.
     total_potential_value: Decimal | None = None
     checked_date: date | None = None
+    recipient_zip4: str = ""
+    pop_zip4: str = ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -122,6 +127,8 @@ class PopChangeRow:
     last_shortened_date: date | None = None
     last_action_date: date | None = None
     transaction_count: int = 0
+    recipient_zip4: str = ""
+    pop_zip4: str = ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -181,7 +188,7 @@ def write_csv(path, rows) -> None:
             writer.writerow([_render(getattr(row, column)) for column in columns])
 
 
-def read_csv(path, row_type) -> list:
+def read_csv(path, row_type, *, source_districts=False) -> list:
     """Read rows written by `write_csv` back into `row_type` instances.
 
     Field order and field types both come from `dataclasses.fields`, the same
@@ -199,7 +206,14 @@ def read_csv(path, row_type) -> list:
             # fields to the dataclass defaults; required columns still fail.
             row_type(
                 **{
-                    name: _parse(record[name], hint)
+                    # DOGE reuses published rows as its source cache. Preserve the
+                    # original comparison values across repeated enrichment.
+                    name: _parse(
+                        record.get("usaspending_" + name, record[name])
+                        if source_districts
+                        else record[name],
+                        hint,
+                    )
                     for name, hint in declared.items()
                     if name in record
                 }

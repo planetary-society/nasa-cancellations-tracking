@@ -35,6 +35,7 @@ from .criteria import (
     is_explicit_termination,
     mod_sort_key,
     termination_evidence,
+    zip_extension,
 )
 from .criteria import (
     code as criteria_code,
@@ -391,6 +392,7 @@ def location_from_payload(data) -> Location:
         city=str(data.get("city_name") or ""),
         state=str(data.get("state_code") or ""),
         zip=str(data.get("zip5") or ""),
+        zip4=zip_extension(str(data.get("zip5") or ""), data.get("zip4")),
         # The public API's only district field is the as-reported code; the
         # current (post-redistricting) code exists only in the mirror's tables.
         district=str(data.get("congressional_code") or ""),

@@ -415,6 +415,15 @@ class Location:
     # public API exposes only the as-reported code, so that is what the API
     # door can supply - the mirror-wins merge upgrades shared rows.
     district: str = ""
+    zip4: str = ""
+
+
+def zip_extension(zip5, raw):
+    """USAspending returns either four digits or the entire ZIP+4."""
+    digits = str(raw or "").strip().replace("-", "")
+    if len(digits) == 9 and digits[:5] == zip5:
+        digits = digits[5:]
+    return digits if len(digits) == 4 and digits.isdigit() else ""
 
 
 # Immutable, so one instance is a safe default for every Txn.

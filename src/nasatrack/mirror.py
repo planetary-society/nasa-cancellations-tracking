@@ -146,11 +146,13 @@ AWARD_ROLLUP_COLUMNS_SQL = """COALESCE(aws.description, '') AS award_description
        COALESCE(aws.recipient_location_city_name, '') AS recipient_city,
        COALESCE(aws.recipient_location_state_code, '') AS recipient_state,
        COALESCE(aws.recipient_location_zip5, '') AS recipient_zip,
+       aws.recipient_location_zip4 AS recipient_zip4,
        COALESCE(aws.recipient_location_congressional_code_current,
                 aws.recipient_location_congressional_code, '') AS recipient_district,
        COALESCE(aws.pop_city_name, '') AS pop_city,
        COALESCE(aws.pop_state_code, '') AS pop_state,
        COALESCE(aws.pop_zip5, '') AS pop_zip,
+       aws.pop_zip4 AS pop_zip4,
        COALESCE(aws.pop_congressional_code_current,
                 aws.pop_congressional_code, '') AS pop_district,
        aws.total_obligation AS total_obligated,
@@ -215,6 +217,7 @@ def _location(row, prefix: str) -> criteria.Location:
         city=row[f"{prefix}_city"] or "",
         state=row[f"{prefix}_state"] or "",
         zip=row[f"{prefix}_zip"] or "",
+        zip4=criteria.zip_extension(row[f"{prefix}_zip"], row.get(f"{prefix}_zip4")),
         district=row[f"{prefix}_district"] or "",
     )
 
@@ -432,10 +435,14 @@ def fetch_pop_changes() -> list[PopChangeRow]:
                     recipient_city=row["recipient_city"] or "",
                     recipient_state=row["recipient_state"] or "",
                     recipient_zip=row["recipient_zip"] or "",
+                    recipient_zip4=criteria.zip_extension(
+                        row["recipient_zip"], row.get("recipient_zip4")
+                    ),
                     recipient_district=row["recipient_district"] or "",
                     pop_city=row["pop_city"] or "",
                     pop_state=row["pop_state"] or "",
                     pop_zip=row["pop_zip"] or "",
+                    pop_zip4=criteria.zip_extension(row["pop_zip"], row.get("pop_zip4")),
                     pop_district=row["pop_district"] or "",
                     total_obligated=_decimal(row["total_obligated"]),
                     total_potential_value=_decimal(row["total_potential_value"]),

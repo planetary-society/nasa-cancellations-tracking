@@ -1,0 +1,6149 @@
+{
+  "addresses": {
+    "1 AEROSPACE BLVD, DAYTONA BEACH, FL, 32114": {
+      "date": "2026-12-11",
+      "lat": 29.192863,
+      "lon": -81.052921,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "1 BROOKINGS DR, SAINT LOUIS, MO, 63130": {
+      "date": "2026-12-11",
+      "lat": 38.648631,
+      "lon": -90.313569,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1 HAYDEN DR, PETERSBURG, VA, 23803": {
+      "date": "2026-12-11",
+      "lat": 37.235554,
+      "lon": -77.417734,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "1 MISSION DR, WINNEBAGO, NE, 68071": {
+      "date": "2026-12-11",
+      "lat": 42.241186,
+      "lon": -96.475697,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "1 NASSAU HALL, PRINCETON, NJ, 08544": {
+      "date": "2026-12-11",
+      "lat": 40.348847,
+      "lon": -74.663474,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "1 NEUMANN WAY, CINCINNATI, OH, 45215": {
+      "date": "2026-12-11",
+      "lat": 39.246716,
+      "lon": -84.446368,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1 NEW YORK PLZ, NEW YORK, NY, 10004": {
+      "date": "2026-12-11",
+      "lat": 40.707381,
+      "lon": -74.011639,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "1 PROSPECT ST, PROVIDENCE, RI, 02912": {
+      "date": "2026-12-11",
+      "lat": 41.826171,
+      "lon": -71.404528,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1 ROCKET RD, HAWTHORNE, CA, 90250": {
+      "date": "2026-12-11",
+      "lat": 33.920859,
+      "lon": -118.328001,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "1 SILBER WAY, BOSTON, MA, 02215": {
+      "date": "2026-12-11",
+      "lat": 42.349404,
+      "lon": -71.100465,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "10 ELM ST, NORTHAMPTON, MA, 01063": {
+      "date": "2026-12-11",
+      "lat": 42.320072,
+      "lon": -72.63909,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "10 TRIPLE CROWN CT, NORTH POTOMAC, MD, 20878": {
+      "date": "2026-12-11",
+      "lat": 39.096709,
+      "lon": -77.263331,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "10-40 NEILSON ST, FAR ROCKAWAY, NY, 11691": {
+      "date": "2026-12-11",
+      "lat": 40.603827,
+      "lon": -73.74776,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "100 FOUNDER ST, GRAMBLING, LA, 71245": {
+      "date": "2026-12-11",
+      "lat": 32.525101,
+      "lon": -92.713301,
+      "method": "impact_cache",
+      "quality": "APPROXIMATE",
+      "viewport": {
+        "ne": [
+          32.543469,
+          -92.6819249
+        ],
+        "sw": [
+          32.506136,
+          -92.738232
+        ]
+      }
+    },
+    "1000 ASP AVE, NORMAN, OK, 73019": {
+      "date": "2026-12-11",
+      "lat": 35.209209,
+      "lon": -97.444008,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "1000 HILLTOP CIR, BALTIMORE, MD, 21250": {
+      "date": "2026-12-11",
+      "lat": 39.256274,
+      "lon": -76.71632,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1000 TECHNOLOGY DR, FAIRMONT, WV, 26554": {
+      "date": "2026-12-11",
+      "lat": 39.431309,
+      "lon": -80.194085,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "1000 WILSON BLVD, ARLINGTON, VA, 22209": {
+      "date": "2026-12-11",
+      "lat": 38.893876,
+      "lon": -77.068403,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1002 EXPLORER BLVD, HUNTSVILLE, AL, 35806": {
+      "date": "2026-12-11",
+      "lat": 34.735586,
+      "lon": -86.685919,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "1005 N GLEBE RD, ARLINGTON, VA, 22201": {
+      "date": "2026-12-11",
+      "lat": 38.882208,
+      "lon": -77.115792,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "101 BROAD ST, PLATTSBURGH, NY, 12901": {
+      "date": "2026-12-11",
+      "lat": 44.69294,
+      "lon": -73.466732,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "101 LAKEFOREST BLVD, GAITHERSBURG, MD, 20877": {
+      "date": "2026-12-11",
+      "lat": 39.150133,
+      "lon": -77.208858,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "101 TOWNSEND STREET, SAN FRANCISCO, CA, 94107": {
+      "date": "2026-12-11",
+      "lat": 37.780526,
+      "lon": -122.390527,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1015 CAMPANILE AVENUE, BROOKINGS, SD, 57007": {
+      "date": "2026-12-11",
+      "method": "unresolved",
+      "quality": "No_Match"
+    },
+    "1016 N LINCOLN AVE, PITTSBURGH, PA, 15233": {
+      "date": "2026-12-11",
+      "lat": 40.450621,
+      "lon": -80.018807,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1020 COUNTY ROAD 6 W, ELKHART, IN, 46514": {
+      "date": "2026-12-11",
+      "lat": 41.724467,
+      "lon": -85.988528,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "10210 GREENBELT RD, LANHAM, MD, 20706": {
+      "date": "2026-12-11",
+      "lat": 38.991045,
+      "lon": -76.82864,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1026 OUTPOST DR, CONROE, TX, 77304": {
+      "date": "2026-12-11",
+      "method": "unresolved",
+      "quality": "No_Match"
+    },
+    "103 QUALITY CIR NW, HUNTSVILLE, AL, 35806": {
+      "date": "2026-12-11",
+      "lat": 34.712299,
+      "lon": -86.684841,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "104 CHURCH ST SE, LEESBURG, VA, 20175": {
+      "date": "2026-12-11",
+      "lat": 39.113721,
+      "lon": -77.563519,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "104 E UNIVERSITY AVE, LAFAYETTE, LA, 70503": {
+      "date": "2026-12-11",
+      "lat": 30.217181,
+      "lon": -92.018979,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "105 JESSUP HALL, IOWA CITY, IA, 52242": {
+      "date": "2026-12-11",
+      "lat": 41.661897,
+      "lon": -91.536492,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "1050 STEWART ST, LAS CRUCES, NM, 88003": {
+      "date": "2026-12-11",
+      "lat": 32.278844,
+      "lon": -106.753957,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "107 SAMFORD HALL, AUBURN UNIVERSITY, AL, 36849": {
+      "date": "2026-12-11",
+      "lat": 32.604705,
+      "lon": -85.482804,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "107 STRATFORD DR, WILLIAMSBURG, VA, 23185": {
+      "date": "2026-12-11",
+      "lat": 37.281417,
+      "lon": -76.71416,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "10810 SPRING CYPRESS RD, TOMBALL, TX, 77375": {
+      "date": "2026-12-11",
+      "lat": 30.015713,
+      "lon": -95.587001,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "10889 WILSHIRE BLVD, LOS ANGELES, CA, 90024": {
+      "date": "2026-12-11",
+      "lat": 34.059157,
+      "lon": -118.442675,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "10900 EUCLID AVE, CLEVELAND, OH, 44106": {
+      "date": "2026-12-11",
+      "lat": 41.505217,
+      "lon": -81.609706,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "10920 W ALAMEDA AVE, LAKEWOOD, CO, 80226": {
+      "date": "2026-12-11",
+      "lat": 39.71067,
+      "lon": -105.120557,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "110 21ST AVE S, NASHVILLE, TN, 37203": {
+      "date": "2026-12-11",
+      "lat": 36.149915,
+      "lon": -86.800692,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "110 21ST AVENUE S, NASHVILLE, TN, 37203": {
+      "date": "2026-12-11",
+      "lat": 36.149915,
+      "lon": -86.800692,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "110 INNER CAMPUS DR, AUSTIN, TX, 78712": {
+      "date": "2026-12-11",
+      "lat": 30.286507,
+      "lon": -97.73849,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "110 UR DR, RICHMOND, VA, 23173": {
+      "date": "2026-12-11",
+      "lat": 37.572734,
+      "lon": -77.539995,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1100 N GLEBE RD, ARLINGTON, VA, 22201": {
+      "date": "2026-12-11",
+      "lat": 38.883657,
+      "lon": -77.116664,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1100 NORTH GLEBE RD, ARLINGTON, VA, 22201": {
+      "date": "2026-12-11",
+      "lat": 38.883657,
+      "lon": -77.116664,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1100 W HOLLYVALE ST, AZUSA, CA, 91702": {
+      "date": "2026-12-11",
+      "lat": 34.127146,
+      "lon": -117.923042,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1101 17TH ST NW, WASHINGTON, DC, 20036": {
+      "date": "2026-12-11",
+      "lat": 38.903799,
+      "lon": -77.038435,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1109 GEDDES AVE, ANN ARBOR, MI, 48109": {
+      "date": "2026-12-11",
+      "lat": 42.277515,
+      "lon": -83.734231,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "11100 JOHNS HOPKINS RD, LAUREL, MD, 20723": {
+      "date": "2026-12-11",
+      "lat": 39.160969,
+      "lon": -76.89981,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "11107 SUNSET HILLS RD, RESTON, VA, 20190": {
+      "date": "2026-12-11",
+      "lat": 38.947079,
+      "lon": -77.329658,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1111 LOUISIANA STREET, HOUSTON, TX, 77002": {
+      "date": "2026-12-11",
+      "lat": 29.757626,
+      "lon": -95.368149,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "11190 SUNRISE VALLEY DRIVE, RESTON, VA, 20191": {
+      "date": "2026-12-11",
+      "lat": 38.942096,
+      "lon": -77.332212,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1155 UNION CIR, DENTON, TX, 76203": {
+      "date": "2026-12-11",
+      "lat": 33.210718,
+      "lon": -97.147262,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "11801 DOMAIN BLVD, AUSTIN, TX, 78758": {
+      "date": "2026-12-11",
+      "lat": 30.404256,
+      "lon": -97.721086,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1185 AVENUE OF THE AMERICAS, NEW YORK, NY, 10036": {
+      "date": "2026-12-11",
+      "lat": 40.757583,
+      "lon": -73.982199,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "119 CALIFORNIA HALL, BERKELEY, CA, 94720": {
+      "date": "2026-12-11",
+      "lat": 37.871886,
+      "lon": -122.26035,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "11985 MAGDALENA AVE, LOS ALTOS HILLS, CA, 94024": {
+      "date": "2026-12-11",
+      "lat": 37.353378,
+      "lon": -122.106613,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1199 N FAIRFAX ST, ALEXANDRIA, VA, 22314": {
+      "date": "2026-12-11",
+      "lat": 38.816929,
+      "lon": -77.039803,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1200 19TH ST NW, WASHINGTON, DC, 20036": {
+      "date": "2026-12-11",
+      "method": "unresolved",
+      "osm_checked": true,
+      "quality": "no unique street match"
+    },
+    "1200 E CALIFORNIA BLVD, PASADENA, CA, 91125": {
+      "date": "2026-12-11",
+      "lat": 34.138363,
+      "lon": -118.124814,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "1200 UNIVERSITY DR STOP 4984, PINE BLUFF, AR, 71601": {
+      "date": "2026-12-11",
+      "lat": 34.240634,
+      "lon": -92.018683,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1201 WEST UNIVERSITY DR, EDINBURG, TX, 78539": {
+      "date": "2026-12-11",
+      "lat": 26.302626,
+      "lon": -98.170143,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "12010 SUNSET HILLS ROAD, RESTON, VA, 20190": {
+      "date": "2026-12-11",
+      "lat": 38.955454,
+      "lon": -77.356424,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "12021 SUNSET HILLS RD, RESTON, VA, 20190": {
+      "date": "2026-12-11",
+      "lat": 38.955087,
+      "lon": -77.357267,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1211 N WEST SHORE BLVD, TAMPA, FL, 33607": {
+      "date": "2026-12-11",
+      "lat": 27.953795,
+      "lon": -82.52408,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "123 2ND AVE S, EDMONDS, WA, 98020": {
+      "date": "2026-12-11",
+      "lat": 47.811125,
+      "lon": -122.381236,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1234 5TH AVE, NEW YORK, NY, 10029": {
+      "date": "2026-12-11",
+      "lat": 40.79326,
+      "lon": -73.951771,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "12410 MILESTONE CENTER DR, GERMANTOWN, MD, 20876": {
+      "date": "2026-12-11",
+      "lat": 39.201901,
+      "lon": -77.260882,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "125 VISTA BLVD, SLINGERLANDS, NY, 12159": {
+      "date": "2026-12-11",
+      "lat": 42.640479,
+      "lon": -73.860437,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "12501 ARDENNES AVE, ROCKVILLE, MD, 20852": {
+      "date": "2026-12-11",
+      "lat": 39.064435,
+      "lon": -77.117605,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "12555 W 52ND AVE, ARVADA, CO, 80002": {
+      "date": "2026-12-11",
+      "lat": 39.790999,
+      "lon": -105.139803,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "12842 FARMINGTON RD, LIVONIA, MI, 48150": {
+      "date": "2026-12-11",
+      "lat": 42.379112,
+      "lon": -83.372692,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "130 E RANDOLPH STREET 3500, CHICAGO, IL, 60601": {
+      "date": "2026-12-11",
+      "lat": 41.884531,
+      "lon": -87.623846,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "13006 DISNEY LN, SILVER SPRING, MD, 20906": {
+      "date": "2026-12-11",
+      "lat": 39.0693,
+      "lon": -77.049493,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "13100 SPACE CENTER BLVD, HOUSTON, TX, 77059": {
+      "date": "2026-12-11",
+      "lat": 29.603628,
+      "lon": -95.144,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1313 L ST NW, WASHINGTON, DC, 20005": {
+      "date": "2026-12-11",
+      "lat": 38.903795,
+      "lon": -77.029967,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1320 ARROW POINT DR, CEDAR PARK, TX, 78613": {
+      "date": "2026-12-11",
+      "lat": 30.53415,
+      "lon": -97.801798,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "13221 WOODLAND PARK RD, HERNDON, VA, 20171": {
+      "date": "2026-12-11",
+      "lat": 38.953312,
+      "lon": -77.403316,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1324 SWIFT CREEK WAY, WINTER SPRINGS, FL, 32708": {
+      "date": "2026-12-11",
+      "lat": 28.689333,
+      "lon": -81.262173,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "1328 DICKEY DR, DAVIDSONVILLE, MD, 21035": {
+      "date": "2026-12-11",
+      "lat": 38.981796,
+      "lon": -76.629425,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "13350 US HIGHWAY 19 N, CLEARWATER, FL, 33764": {
+      "date": "2026-12-11",
+      "lat": 27.8918,
+      "lon": -82.721572,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "13467 COLUMBIA SHUTTLE ST, HOUSTON, TX, 77059": {
+      "date": "2026-12-11",
+      "lat": 29.604145,
+      "lon": -95.147224,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "13545 PROGRESS BLVD, ALACHUA, FL, 32615": {
+      "date": "2026-12-11",
+      "lat": 29.77918,
+      "lon": -82.47492,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1360 MEADOWBROOK RD NE, PALM BAY, FL, 32905": {
+      "date": "2026-12-11",
+      "lat": 28.014096,
+      "lon": -80.633102,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1400 CRYSTAL DR, ARLINGTON, VA, 22202": {
+      "date": "2026-12-11",
+      "lat": 38.861195,
+      "lon": -77.049364,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1400 W MARS HILL RD, FLAGSTAFF, AZ, 86001": {
+      "date": "2026-12-11",
+      "lat": 35.202155,
+      "lon": -111.662482,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "141 E COLLEGE AVE, DECATUR, GA, 30030": {
+      "date": "2026-12-11",
+      "lat": 33.770574,
+      "lon": -84.293824,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "14325 WILLARD RD, CHANTILLY, VA, 20151": {
+      "date": "2026-12-11",
+      "lat": 38.886421,
+      "lon": -77.440111,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "14420 ALBEMARLE POINT PL, CHANTILLY, VA, 20151": {
+      "date": "2026-12-11",
+      "lat": 38.890259,
+      "lon": -77.446926,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "1450 AMERICAN LN, SCHAUMBURG, IL, 60173": {
+      "date": "2026-12-11",
+      "lat": 42.045026,
+      "lon": -88.044131,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "14626 CROSSFIELD WAY, WOODBRIDGE, VA, 22191": {
+      "date": "2026-12-11",
+      "lat": 38.62944,
+      "lon": -77.279563,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "15 INVERNESS WAY E, ENGLEWOOD, CO, 80112": {
+      "date": "2026-12-11",
+      "lat": 39.565069,
+      "lon": -104.857319,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "15 WAYSIDE RD, BURLINGTON, MA, 01803": {
+      "date": "2026-12-11",
+      "lat": 42.485248,
+      "lon": -71.191961,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "150 MUNSON ST, NEW HAVEN, CT, 06511": {
+      "date": "2026-12-11",
+      "lat": 41.321469,
+      "lon": -72.929067,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "150 N MICHIGAN AVE, CHICAGO, IL, 60601": {
+      "date": "2026-12-11",
+      "lat": 41.884933,
+      "lon": -87.624553,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "150 W 30TH ST, NEW YORK, NY, 10001": {
+      "date": "2026-12-11",
+      "lat": 40.747834,
+      "lon": -73.991104,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1500 ILLINOIS ST, GOLDEN, CO, 80401": {
+      "date": "2026-12-11",
+      "lat": 39.751138,
+      "lon": -105.222282,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1500 POLCO ST, INDIANAPOLIS, IN, 46222": {
+      "date": "2026-12-11",
+      "lat": 39.784991,
+      "lon": -86.234908,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1500 SW JEFFERSON AVE, CORVALLIS, OR, 97331": {
+      "date": "2026-12-11",
+      "lat": 44.564537,
+      "lon": -123.273136,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "1510 HAWKWOOD RD, SHERWOOD, AR, 72120": {
+      "date": "2026-12-11",
+      "lat": 34.81531,
+      "lon": -92.210895,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1515 CHAFFEE DR, TITUSVILLE, FL, 32780": {
+      "date": "2026-12-11",
+      "lat": 28.526082,
+      "lon": -80.81985,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "15200 KUTZTOWN RD, KUTZTOWN, PA, 19530": {
+      "date": "2026-12-11",
+      "lat": 40.508664,
+      "lon": -75.783207,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "1523 UNION RD, GAINESVILLE, FL, 32611": {
+      "date": "2026-12-11",
+      "lat": 29.649225,
+      "lon": -82.341993,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "1525 PERIMETER PKWY NW, HUNTSVILLE, AL, 35806": {
+      "date": "2026-12-11",
+      "lat": 34.745251,
+      "lon": -86.673099,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1530 WILSON BLVD, ARLINGTON, VA, 22209": {
+      "date": "2026-12-11",
+      "lat": 38.894615,
+      "lon": -77.074752,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "15330 BARRANCA PKWY, IRVINE, CA, 92618": {
+      "date": "2026-12-11",
+      "lat": 33.65795,
+      "lon": -117.738489,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "15375 BARRANCA PKWY, IRVINE, CA, 92618": {
+      "date": "2026-12-11",
+      "lat": 33.657142,
+      "lon": -117.736207,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "155 S GRANT ST, WEST LAFAYETTE, IN, 47907": {
+      "date": "2026-12-11",
+      "lat": 40.422814,
+      "lon": -86.910672,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "1560 WILSON BLVD, ARLINGTON, VA, 22209": {
+      "date": "2026-12-11",
+      "lat": 38.894501,
+      "lon": -77.075589,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1585 E 13TH AVE, EUGENE, OR, 97403": {
+      "date": "2026-12-11",
+      "lat": 44.045566,
+      "lon": -123.069916,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1600 CAMPUS RD, LOS ANGELES, CA, 90041": {
+      "date": "2026-12-11",
+      "lat": 34.126158,
+      "lon": -118.214139,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1600 COMMERCE ST, BOULDER, CO, 80301": {
+      "date": "2026-12-11",
+      "lat": 40.016202,
+      "lon": -105.23153,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "1608 4TH ST, BERKELEY, CA, 94710": {
+      "date": "2026-12-11",
+      "lat": 37.873453,
+      "lon": -122.30185,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1635 KING ST, ALEXANDRIA, VA, 22314": {
+      "date": "2026-12-11",
+      "lat": 38.806475,
+      "lon": -77.057555,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "16361 SCIENTIFIC, IRVINE, CA, 92618": {
+      "date": "2026-12-11",
+      "lat": 33.632196,
+      "lon": -117.732592,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "166 N ROADRUNNER PKWY, LAS CRUCES, NM, 88011": {
+      "date": "2026-12-11",
+      "lat": 32.321885,
+      "lon": -106.732212,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1664 N VIRGINIA ST, RENO, NV, 89557": {
+      "date": "2026-12-11",
+      "lat": 39.546782,
+      "lon": -119.820635,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "16674 N 91ST ST, SCOTTSDALE, AZ, 85260": {
+      "date": "2026-12-11",
+      "lat": 33.637753,
+      "lon": -111.884988,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1676 INTERNATIONAL DR, MC LEAN, VA, 22102": {
+      "date": "2026-12-11",
+      "lat": 38.924602,
+      "lon": -77.227954,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "16890 CHURCH ST, MORGAN HILL, CA, 95037": {
+      "date": "2026-12-11",
+      "lat": 37.124771,
+      "lon": -121.647707,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "169 HOLLAND ST, SOMERVILLE, MA, 02144": {
+      "date": "2026-12-11",
+      "lat": 42.399557,
+      "lon": -71.124906,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "169 HONEYCOMB LN, MILFORD, CT, 06461": {
+      "date": "2026-12-11",
+      "lat": 41.262048,
+      "lon": -73.067489,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1694 CEDAR ST, ROCKLEDGE, FL, 32955": {
+      "date": "2026-12-11",
+      "lat": 28.328932,
+      "lon": -80.737881,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "17066 GOLDENTOP RD, SAN DIEGO, CA, 92127": {
+      "date": "2026-12-11",
+      "lat": 33.020537,
+      "lon": -117.104997,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1737 KING ST, ALEXANDRIA, VA, 22314": {
+      "date": "2026-12-11",
+      "lat": 38.806607,
+      "lon": -77.058572,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1750 KRAFT DR, BLACKSBURG, VA, 24060": {
+      "date": "2026-12-11",
+      "lat": 37.204043,
+      "lon": -80.410036,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1750 PRESIDENTS ST, RESTON, VA, 20190": {
+      "date": "2026-12-11",
+      "lat": 38.958937,
+      "lon": -77.355528,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1765 GREENSBORO STATION PL, MC LEAN, VA, 22102": {
+      "date": "2026-12-11",
+      "lat": 38.922252,
+      "lon": -77.233564,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "1775 TYSONS BLVD, TYSONS, VA, 22102": {
+      "date": "2026-12-11",
+      "lat": 38.922681,
+      "lon": -77.221859,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "17800 NORTH 85TH STREET, SCOTTSDALE, AZ, 85255": {
+      "date": "2026-12-11",
+      "lat": 33.648528,
+      "lon": -111.897596,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1804 VALE ST, CHAMPAIGN, IL, 61822": {
+      "date": "2026-12-11",
+      "lat": 40.093406,
+      "lon": -88.325327,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "18050 SATURN LN, HOUSTON, TX, 77058": {
+      "date": "2026-12-11",
+      "method": "unresolved",
+      "quality": "No_Match"
+    },
+    "1818 LIBRARY STREET, RESTON, VA, 20190": {
+      "date": "2026-12-11",
+      "lat": 38.958646,
+      "lon": -77.358688,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1820 LOUDON AVE NW, ROANOKE, VA, 24017": {
+      "date": "2026-12-11",
+      "lat": 37.281996,
+      "lon": -79.967613,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1830 LEFTHAND CIR, LONGMONT, CO, 80501": {
+      "date": "2026-12-11",
+      "lat": 40.143381,
+      "lon": -105.123695,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "18302 MORGANS MILL CT, CYPRESS, TX, 77433": {
+      "date": "2026-12-11",
+      "lat": 29.951345,
+      "lon": -95.725365,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1845 FAIRMOUNT ST, WICHITA, KS, 67260": {
+      "date": "2026-12-11",
+      "lat": 37.715749,
+      "lon": -97.296632,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "18481 W 10 MILE RD, SOUTHFIELD, MI, 48075": {
+      "date": "2026-12-11",
+      "lat": 42.473232,
+      "lon": -83.225332,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1850 RESEARCH PARK DR, DAVIS, CA, 95618": {
+      "date": "2026-12-11",
+      "lat": 38.542927,
+      "lon": -121.731111,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "190 NEOCITY WAY, KISSIMMEE, FL, 34744": {
+      "date": "2026-12-11",
+      "lat": 28.290731,
+      "lon": -81.371043,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1900 GARDEN OF THE GODS RD, COLORADO SPRINGS, CO, 80907": {
+      "date": "2026-12-11",
+      "lat": 38.896738,
+      "lon": -104.862647,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "1909 ARAPAHOE ST, GOLDEN, CO, 80401": {
+      "date": "2026-12-11",
+      "lat": 39.749019,
+      "lon": -105.21691,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1910 UNIVERSITY DR, BOISE, ID, 83725": {
+      "date": "2026-12-11",
+      "lat": 43.603023,
+      "lon": -116.204666,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "1918 F ST NW, WASHINGTON, DC, 20052": {
+      "date": "2026-12-11",
+      "lat": 38.897296,
+      "lon": -77.043779,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1919 N LYNN ST, ARLINGTON, VA, 22209": {
+      "date": "2026-12-11",
+      "lat": 38.897358,
+      "lon": -77.070756,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1940 AIR PRODUCTS BLVD, ALLENTOWN, PA, 18106": {
+      "date": "2026-12-11",
+      "lat": 40.560359,
+      "lon": -75.581205,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "19453 W CATAWBA AVE, CORNELIUS, NC, 28031": {
+      "date": "2026-12-11",
+      "lat": 35.478892,
+      "lon": -80.890627,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1950 OLD GALLOWS RD, VIENNA, VA, 22182": {
+      "date": "2026-12-11",
+      "lat": 38.911118,
+      "lon": -77.222417,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1960 KENNY RD, COLUMBUS, OH, 43210": {
+      "date": "2026-12-11",
+      "lat": 39.999752,
+      "lon": -83.034573,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "1990 K ST NW, WASHINGTON, DC, 20006": {
+      "date": "2026-12-11",
+      "lat": 38.902468,
+      "lon": -77.044718,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "200 HARRINGTON DR, KILLEN, AL, 35645": {
+      "date": "2026-12-11",
+      "lat": 34.849709,
+      "lon": -87.512679,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "200 OAK ST SE, MINNEAPOLIS, MN, 55455": {
+      "date": "2026-12-11",
+      "lat": 44.975127,
+      "lon": -93.226998,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "2000 FLORIDA AVE NW, WASHINGTON, DC, 20009": {
+      "date": "2026-12-11",
+      "lat": 38.915028,
+      "lon": -77.04493,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "2000 TAYLOR AVE, LOUISVILLE, CO, 80027": {
+      "date": "2026-12-11",
+      "lat": 39.970775,
+      "lon": -105.112624,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "201 DOWMAN DR NE, ATLANTA, GA, 30322": {
+      "date": "2026-12-11",
+      "lat": 33.789706,
+      "lon": -84.325489,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "201 N ORANGE GROVE BLVD, PASADENA, CA, 91103": {
+      "date": "2026-12-11",
+      "lat": 34.148865,
+      "lon": -118.161746,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "201 OLD MAIN, UNIVERSITY PARK, PA, 16802": {
+      "date": "2026-12-11",
+      "lat": 40.796548,
+      "lon": -77.862757,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "201 PRESIDENTS CIR, SALT LAKE CITY, UT, 84112": {
+      "date": "2026-12-11",
+      "lat": 40.764484,
+      "lon": -111.850364,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "201 S 1460 E, SALT LAKE CITY, UT, 84112": {
+      "date": "2026-12-11",
+      "lat": 40.76501,
+      "lon": -111.84803,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "201 SIKES HALL, CLEMSON, SC, 29634": {
+      "date": "2026-12-11",
+      "lat": 34.679374,
+      "lon": -82.835127,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "2010 MASSACHUSETTS AVE NW, WASHINGTON, DC, 20036": {
+      "date": "2026-12-11",
+      "lat": 38.910169,
+      "lon": -77.045149,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "202 LOW LIBRARY 535 W 116 ST MC 4309, NEW YORK, NY, 10027": {
+      "date": "2026-12-11",
+      "lat": 40.808091,
+      "lon": -73.961949,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "2050 WINNERS DR, FAIRMONT, WV, 26554": {
+      "date": "2026-12-11",
+      "lat": 39.446957,
+      "lon": -80.154092,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "20501 SENECA MEADOWS PKWY, GERMANTOWN, MD, 20876": {
+      "date": "2026-12-11",
+      "lat": 39.195454,
+      "lon": -77.258665,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "209 W 76TH ST, DAVENPORT, IA, 52806": {
+      "date": "2026-12-11",
+      "lat": 41.593947,
+      "lon": -90.575371,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "21 ENTERPRISE PKWY, HAMPTON, VA, 23666": {
+      "date": "2026-12-11",
+      "lat": 37.054319,
+      "lon": -76.408466,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "21 N PARK ST, MADISON, WI, 53715": {
+      "date": "2026-12-11",
+      "lat": 43.068691,
+      "lon": -89.400867,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "210 N 4TH ST, SAN JOSE, CA, 95112": {
+      "date": "2026-12-11",
+      "lat": 37.340821,
+      "lon": -121.889673,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "212 EGLIN PKWY SE, FORT WALTON BEACH, FL, 32548": {
+      "date": "2026-12-11",
+      "lat": 30.404728,
+      "lon": -86.607524,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "2120 E GRAND AVE, EL SEGUNDO, CA, 90245": {
+      "date": "2026-12-11",
+      "lat": 33.919401,
+      "lon": -118.390099,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "2121 EUCLID AVE, CLEVELAND, OH, 44115": {
+      "date": "2026-12-11",
+      "lat": 41.501695,
+      "lon": -81.675519,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "2145 N TANANA LOOP, FAIRBANKS, AK, 99775": {
+      "date": "2026-12-11",
+      "method": "unresolved",
+      "osm_checked": true,
+      "quality": "no unique street match"
+    },
+    "215 DEPOT CT 3RD FL, LEESBURG, VA, 20175": {
+      "date": "2026-12-11",
+      "lat": 39.110619,
+      "lon": -77.562932,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "2200 W MAIN ST, DURHAM, NC, 27705": {
+      "date": "2026-12-11",
+      "lat": 36.006797,
+      "lon": -78.924616,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "22021 BROOKPARK RD, CLEVELAND, OH, 44126": {
+      "date": "2026-12-11",
+      "lat": 41.421266,
+      "lon": -81.864841,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "2221 UNIVERSITY AVE SE, MINNEAPOLIS, MN, 55414": {
+      "date": "2026-12-11",
+      "lat": 44.974637,
+      "lon": -93.224258,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "2225 DRAKE AVENUE SW, HUNTSVILLE, AL, 35805": {
+      "date": "2026-12-11",
+      "lat": 34.701161,
+      "lon": -86.60145,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "224 OREGON ST, EL SEGUNDO, CA, 90245": {
+      "date": "2026-12-11",
+      "lat": 33.918304,
+      "lon": -118.40257,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "225 S AVIATION BLVD, EL SEGUNDO, CA, 90245": {
+      "date": "2026-12-11",
+      "lat": 33.91356,
+      "lon": -118.378748,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "225 SCHLUMBERGER DR, SUGAR LAND, TX, 77478": {
+      "date": "2026-12-11",
+      "lat": 29.626638,
+      "lon": -95.610614,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "23240 CHAGRIN BLVD, CLEVELAND, OH, 44122": {
+      "date": "2026-12-11",
+      "lat": 41.46442,
+      "lon": -81.515749,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "2349 S WW WHITE RD, SAN ANTONIO, TX, 78222": {
+      "date": "2026-12-11",
+      "lat": 29.388275,
+      "lon": -98.40462,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "235 HARRISON ST, SYRACUSE, NY, 13202": {
+      "date": "2026-12-11",
+      "lat": 43.044343,
+      "lon": -76.149657,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "238 LITTLETON RD, WESTFORD, MA, 01886": {
+      "date": "2026-12-11",
+      "lat": 42.559871,
+      "lon": -71.43285,
+      "method": "nominatim",
+      "osm_checked": true,
+      "quality": "house number"
+    },
+    "239 SOUTH ST, HOPKINTON, MA, 01748": {
+      "date": "2026-12-11",
+      "lat": 42.190283,
+      "lon": -71.539349,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "239 W GRIMES LN, BLOOMINGTON, IN, 47403": {
+      "date": "2026-12-11",
+      "lat": 39.153302,
+      "lon": -86.535336,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "240 FRENCH ADMINISTRATION BLDG, PULLMAN, WA, 99164": {
+      "date": "2026-12-11",
+      "lat": 46.730415,
+      "lon": -117.158193,
+      "method": "impact_cache",
+      "quality": "GEOMETRIC_CENTER",
+      "viewport": {
+        "ne": [
+          46.7320086302915,
+          -117.1568180697085
+        ],
+        "sw": [
+          46.7293106697085,
+          -117.1595160302915
+        ]
+      }
+    },
+    "2400 6TH ST NW, WASHINGTON, DC, 20059": {
+      "date": "2026-12-11",
+      "lat": 38.922493,
+      "lon": -77.021174,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "2405 NW 66TH CT, GAINESVILLE, FL, 32653": {
+      "date": "2026-12-11",
+      "lat": 29.717483,
+      "lon": -82.357057,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "2411 DULLES CORNER PARK, HERNDON, VA, 20171": {
+      "date": "2026-12-11",
+      "lat": 38.957826,
+      "lon": -77.423305,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "2437 BAY AREA BLVD, HOUSTON, TX, 77058": {
+      "date": "2026-12-11",
+      "lat": 29.574495,
+      "lon": -95.109723,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "245 BARR AVE MCARTHUR HALL, MISSISSIPPI STATE, MS, 39762": {
+      "date": "2026-12-11",
+      "lat": 33.458442,
+      "lon": -88.794625,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "245 BARR AVE, MISSISSIPPI STATE, MS, 39762": {
+      "date": "2026-12-11",
+      "lat": 33.458442,
+      "lon": -88.794625,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "25 SHATTUCK ST, BOSTON, MA, 02115": {
+      "date": "2026-12-11",
+      "lat": 42.33574,
+      "lon": -71.104922,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "250 CIRCUIT DR, NORTH KINGSTOWN, RI, 02852": {
+      "date": "2026-12-11",
+      "lat": 41.587827,
+      "lon": -71.428842,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "251 W 30TH ST, NEW YORK, NY, 10001": {
+      "date": "2026-12-11",
+      "lat": 40.749132,
+      "lon": -73.993872,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "2520 58TH ST, HAMPTON, VA, 23661": {
+      "date": "2026-12-11",
+      "lat": 37.011852,
+      "lon": -76.407625,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "2529 YOLANDA CT, PLEASANTON, CA, 94566": {
+      "date": "2026-12-11",
+      "lat": 37.665402,
+      "lon": -121.838383,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "2535 TECH DR, BETTENDORF, IA, 52722": {
+      "date": "2026-12-11",
+      "lat": 41.552296,
+      "lon": -90.496823,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "2550 NORTHWESTERN AVE, WEST LAFAYETTE, IN, 47906": {
+      "date": "2026-12-11",
+      "lat": 40.45887,
+      "lon": -86.931731,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "2553 DULLES VIEW DR, HERNDON, VA, 20171": {
+      "date": "2026-12-11",
+      "lat": 38.949245,
+      "lon": -77.42828,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "2600 TOWER OAKS BLVD, ROCKVILLE, MD, 20852": {
+      "date": "2026-12-11",
+      "lat": 39.066772,
+      "lon": -77.153869,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "2601 MISSION POINT BLVD, BEAVERCREEK, OH, 45431": {
+      "date": "2026-12-11",
+      "lat": 39.769968,
+      "lon": -84.097402,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "2617 BELL AVE, MANHATTAN BEACH, CA, 90266": {
+      "date": "2026-12-11",
+      "lat": 33.895523,
+      "lon": -118.410619,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "266 WOODS HOLE RD, WOODS HOLE, MA, 02543": {
+      "date": "2026-12-11",
+      "lat": 41.541625,
+      "lon": -70.646022,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "27501 SW 95TH AVE, WILSONVILLE, OR, 97070": {
+      "date": "2026-12-11",
+      "lat": 45.320952,
+      "lon": -122.772919,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "27903 MIDDLEWATER VIEW LN, KATY, TX, 77494": {
+      "date": "2026-12-11",
+      "lat": 29.768859,
+      "lon": -95.854231,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "289 GREAT RD, ACTON, MA, 01720": {
+      "date": "2026-12-11",
+      "lat": 42.495076,
+      "lon": -71.416417,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "2900 M ST NW, WASHINGTON, DC, 20007": {
+      "date": "2026-12-11",
+      "lat": 38.905177,
+      "lon": -77.058178,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "29176 AL HIGHWAY 53, ARDMORE, AL, 35739": {
+      "date": "2026-12-11",
+      "lat": 34.980079,
+      "lon": -86.807774,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "2931 E DUBLIN GRANVILLE RD, COLUMBUS, OH, 43231": {
+      "date": "2026-12-11",
+      "lat": 40.082812,
+      "lon": -82.940773,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "300 FENWAY, BOSTON, MA, 02115": {
+      "date": "2026-12-11",
+      "lat": 42.339083,
+      "lon": -71.099096,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "300 S GRAND AVE, LOS ANGELES, CA, 90071": {
+      "date": "2026-12-11",
+      "lat": 34.052942,
+      "lon": -118.251191,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "300 S MAHONEY DR, TELLURIDE, CO, 81435": {
+      "date": "2026-12-11",
+      "lat": 37.938172,
+      "lon": -107.821703,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "300 TURNER ST NW, BLACKSBURG, VA, 24060": {
+      "date": "2026-12-11",
+      "lat": 37.232777,
+      "lon": -80.420721,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "301 SPARKMAN DR NW, HUNTSVILLE, AL, 35805": {
+      "date": "2026-12-11",
+      "lat": 34.725161,
+      "lon": -86.640471,
+      "method": "impact_cache",
+      "quality": "GEOMETRIC_CENTER",
+      "viewport": {
+        "ne": [
+          34.7349952,
+          -86.63336869999999
+        ],
+        "sw": [
+          34.7162434,
+          -86.64835339999999
+        ]
+      }
+    },
+    "3010 SANTA FE CT, MISSOULA, MT, 59808": {
+      "date": "2026-12-11",
+      "lat": 46.885685,
+      "lon": -114.03531,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "303 CENTENIAL DR, NORTH SIOUX CITY, SD, 57049": {
+      "date": "2026-12-11",
+      "lat": 42.529636,
+      "lon": -96.491131,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "303 CENTENNIAL DR, NORTH SIOUX CITY, SD, 57049": {
+      "date": "2026-12-11",
+      "lat": 42.529636,
+      "lon": -96.491131,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "3033 CHIMNEY ROCK RD, HOUSTON, TX, 77056": {
+      "date": "2026-12-11",
+      "lat": 29.73391,
+      "lon": -95.476442,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "3033 WILSON BLVD, ARLINGTON, VA, 22201": {
+      "date": "2026-12-11",
+      "lat": 38.8876,
+      "lon": -77.094895,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "304 HARRY S TRUMAN PKWY, ANNAPOLIS, MD, 21401": {
+      "date": "2026-12-11",
+      "lat": 38.974463,
+      "lon": -76.554517,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "3040 CORNWALLIS RD, RESEARCH TRIANGLE PARK, NC, 27709": {
+      "date": "2026-12-11",
+      "lat": 35.901784,
+      "lon": -78.853084,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "305 INTERGRAPH WAY, MADISON, AL, 35758": {
+      "date": "2026-12-11",
+      "lat": 34.674168,
+      "lon": -86.743217,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "3090 CENTER GREEN DR, BOULDER, CO, 80301": {
+      "date": "2026-12-11",
+      "lat": 40.031123,
+      "lon": -105.246028,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "3100 CLARENDON BLVD, ARLINGTON, VA, 22201": {
+      "date": "2026-12-11",
+      "lat": 38.886918,
+      "lon": -77.094956,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "3100 MARINE ST STE 481 572 UCB, BOULDER, CO, 80309": {
+      "date": "2026-12-11",
+      "lat": 40.013257,
+      "lon": -105.251623,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "3100 MARINE ST, BOULDER, CO, 80303": {
+      "date": "2026-12-11",
+      "lat": 40.013544,
+      "lon": -105.253651,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "3100 MARINE ST, BOULDER, CO, 80309": {
+      "date": "2026-12-11",
+      "lat": 40.013257,
+      "lon": -105.251623,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "3112 LEE BLDG 7809 REGENTS DR, COLLEGE PARK, MD, 20742": {
+      "date": "2026-12-11",
+      "lat": 38.985394,
+      "lon": -76.939504,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "3112 LEE BUILDING, COLLEGE PARK, MD, 20742": {
+      "date": "2026-12-11",
+      "lat": 38.985394,
+      "lon": -76.939504,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "3124 TAMU, COLLEGE STATION, TX, 77843": {
+      "date": "2026-12-11",
+      "lat": 30.609645,
+      "lon": -96.339592,
+      "method": "impact_cache",
+      "quality": "APPROXIMATE",
+      "viewport": {
+        "ne": [
+          30.6109934802915,
+          -96.33824311970848
+        ],
+        "sw": [
+          30.6082955197085,
+          -96.34094108029149
+        ]
+      }
+    },
+    "3141 CHESTNUT ST, PHILADELPHIA, PA, 19104": {
+      "date": "2026-12-11",
+      "lat": 39.953771,
+      "lon": -75.186815,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "3171 JAY ST, SANTA CLARA, CA, 95054": {
+      "date": "2026-12-11",
+      "lat": 37.379701,
+      "lon": -121.961596,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "32 JACOB WAY, COLLEGEVILLE, PA, 19426": {
+      "date": "2026-12-11",
+      "lat": 40.19254,
+      "lon": -75.466685,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "320 GOLD AVE SW, ALBUQUERQUE, NM, 87102": {
+      "date": "2026-12-11",
+      "lat": 35.083385,
+      "lon": -106.650888,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "3200 PRESIDENTIAL DR, ATLANTA, GA, 30340": {
+      "date": "2026-12-11",
+      "lat": 33.886775,
+      "lon": -84.257709,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "321-A INGRAM HALL, AUBURN UNIVERSITY, AL, 36849": {
+      "date": "2026-12-11",
+      "lat": 32.605396,
+      "lon": -85.481424,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "3227 CHEADLE HALL, SANTA BARBARA, CA, 93106": {
+      "date": "2026-12-11",
+      "lat": 34.416282,
+      "lon": -119.846415,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "3251 HANOVER ST, PALO ALTO, CA, 94304": {
+      "date": "2026-12-11",
+      "lat": 37.411511,
+      "lon": -122.14504,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "3295 RIVER EXCHANGE DR, NORCROSS, GA, 30092": {
+      "date": "2026-12-11",
+      "lat": 33.969068,
+      "lon": -84.263485,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "3300 S PARKER RD, AURORA, CO, 80014": {
+      "date": "2026-12-11",
+      "lat": 39.657387,
+      "lon": -104.835338,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "3301 SEAWAY BLVD, EVERETT, WA, 98203": {
+      "date": "2026-12-11",
+      "lat": 47.939031,
+      "lon": -122.28213,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "3400 N CHARLES ST, BALTIMORE, MD, 21218": {
+      "date": "2026-12-11",
+      "lat": 39.329016,
+      "lon": -76.618029,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "341 PINE TREE RD, ITHACA, NY, 14850": {
+      "date": "2026-12-11",
+      "lat": 42.437689,
+      "lon": -76.462899,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "3451 WALNUT ST, PHILADELPHIA, PA, 19104": {
+      "date": "2026-12-11",
+      "lat": 39.952954,
+      "lon": -75.192801,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "350 N HALSTEAD ST, PASADENA, CA, 91107": {
+      "date": "2026-12-11",
+      "lat": 34.152476,
+      "lon": -118.07963,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "350 SPELMAN LN SW 589, ATLANTA, GA, 30314": {
+      "date": "2026-12-11",
+      "lat": 33.746664,
+      "lon": -84.409706,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "350 VOYAGER WAY, HUNTSVILLE, AL, 35806": {
+      "date": "2026-12-11",
+      "lat": 34.720638,
+      "lon": -86.677782,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "3507 S CORBETT AVE, PORTLAND, OR, 97239": {
+      "date": "2026-12-11",
+      "lat": 45.497843,
+      "lon": -122.675975,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "3516 6TH S ST, ARLINGTON, VA, 22204": {
+      "date": "2026-12-11",
+      "lat": 38.86626,
+      "lon": -77.094908,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "352 HENRY ADMINISTRATION BLDG, URBANA, IL, 61801": {
+      "date": "2026-12-11",
+      "lat": 40.108361,
+      "lon": -88.228213,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "358 TIMOTHY LN, ONTARIO, NY, 14519": {
+      "date": "2026-12-11",
+      "lat": 43.226989,
+      "lon": -77.362065,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "35961 HWY 54, VAN HORN, TX, 79855": {
+      "date": "2026-12-11",
+      "lat": 31.33463,
+      "lon": -104.822404,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "35961 STATE HWY 54, VAN HORN, TX, 79855": {
+      "date": "2026-12-11",
+      "lat": 31.33463,
+      "lon": -104.822404,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "360 HUNTINGTON AVE, BOSTON, MA, 02115": {
+      "date": "2026-12-11",
+      "lat": 42.339852,
+      "lon": -71.089722,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "3618 MCCORMICK ST SE, OLYMPIA, WA, 98501": {
+      "date": "2026-12-11",
+      "lat": 47.015537,
+      "lon": -122.876965,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "3655 RESEARCH DR BLDG A, LAS CRUCES, NM, 88003": {
+      "date": "2026-12-11",
+      "lat": 32.272732,
+      "lon": -106.746937,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "3860 W NORTHWEST HWY, DALLAS, TX, 75220": {
+      "date": "2026-12-11",
+      "lat": 32.861896,
+      "lon": -96.851484,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "387 HUGHES RD, COLUMBIANA, AL, 35051": {
+      "date": "2026-12-11",
+      "lat": 33.250176,
+      "lon": -86.579685,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "3901 N FIRST ST, SAN JOSE, CA, 95134": {
+      "date": "2026-12-11",
+      "lat": 37.412304,
+      "lon": -121.949462,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "3901 W 59TH ST, SIOUX FALLS, SD, 57108": {
+      "date": "2026-12-11",
+      "lat": 43.495732,
+      "lon": -96.777164,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "3904 IMMEL DR, FLOWER MOUND, TX, 75022": {
+      "date": "2026-12-11",
+      "lat": 33.039283,
+      "lon": -97.148304,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "3960 HOWARD HUGHES PKWY, LAS VEGAS, NV, 89169": {
+      "date": "2026-12-11",
+      "lat": 36.117152,
+      "lon": -115.15744,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "3975 E RAILROAD AVE, COCOA, FL, 32926": {
+      "date": "2026-12-11",
+      "lat": 28.430798,
+      "lon": -80.765565,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "40 MANNING RD, BILLERICA, MA, 01821": {
+      "date": "2026-12-11",
+      "lat": 42.527831,
+      "lon": -71.265081,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "400 A ST SE, WASHINGTON, DC, 20003": {
+      "date": "2026-12-11",
+      "lat": 38.888739,
+      "lon": -77.0005,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "400 HARVEY MITCHELL PKY S, COLLEGE STATION, TX, 77845": {
+      "date": "2026-12-11",
+      "lat": 30.610265,
+      "lon": -96.371882,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "4000 CENTRAL FLORIDA BLVD, ORLANDO, FL, 32816": {
+      "date": "2026-12-11",
+      "lat": 28.602332,
+      "lon": -81.203748,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "4000 LEGATO RD, FAIRFAX, VA, 22033": {
+      "date": "2026-12-11",
+      "lat": 38.865734,
+      "lon": -77.366522,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "4005 BUCHANAN ST, HYATTSVILLE, MD, 20781": {
+      "date": "2026-12-11",
+      "lat": 38.947849,
+      "lon": -76.948552,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "401 E 4TH ST, BRIDGEPORT, PA, 19405": {
+      "date": "2026-12-11",
+      "lat": 40.104754,
+      "lon": -75.33309,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "401 GULFSIDE ST, WAVELAND, MS, 39576": {
+      "date": "2026-12-11",
+      "lat": 30.29518,
+      "lon": -89.380359,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "401 WHITEHURST HALL, STILLWATER, OK, 74078": {
+      "date": "2026-12-11",
+      "lat": 36.121965,
+      "lon": -97.070683,
+      "method": "impact_cache",
+      "quality": "GEOMETRIC_CENTER",
+      "viewport": {
+        "ne": [
+          36.1231969302915,
+          -97.0694522197085
+        ],
+        "sw": [
+          36.1204989697085,
+          -97.0721501802915
+        ]
+      }
+    },
+    "410 E SANTA CLARA ST, SAN JOSE, CA, 95113": {
+      "date": "2026-12-11",
+      "lat": 37.34026,
+      "lon": -121.881806,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "417 SANTA BARBARA ST, SANTA BARBARA, CA, 93101": {
+      "date": "2026-12-11",
+      "lat": 34.418124,
+      "lon": -119.692211,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "425 3RD ST SW, WASHINGTON, DC, 20024": {
+      "date": "2026-12-11",
+      "lat": 38.883635,
+      "lon": -77.015259,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "425 HATHERLY RD, SCITUATE, MA, 02066": {
+      "date": "2026-12-11",
+      "lat": 42.224131,
+      "lon": -70.758466,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "426 AUDITORIUM RD, EAST LANSING, MI, 48824": {
+      "date": "2026-12-11",
+      "lat": 42.729791,
+      "lon": -84.479734,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "431 E AIRTEX DR, HOUSTON, TX, 77073": {
+      "date": "2026-12-11",
+      "lat": 29.98207,
+      "lon": -95.422399,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "4319 NORMANDY CT, ROYAL OAK, MI, 48073": {
+      "date": "2026-12-11",
+      "lat": 42.527215,
+      "lon": -83.181204,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "4333 BROOKLYN AVE NE, SEATTLE, WA, 98195": {
+      "date": "2026-12-11",
+      "lat": 47.660077,
+      "lon": -122.315064,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "4400 MASSACHUSETTS AVE NW, WASHINGTON, DC, 20016": {
+      "date": "2026-12-11",
+      "lat": 38.93905,
+      "lon": -77.087564,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "4400 UNIVERSITY DR, FAIRFAX, VA, 22030": {
+      "date": "2026-12-11",
+      "lat": 38.834399,
+      "lon": -77.304408,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "44330 MERCURE CIR, STERLING, VA, 20166": {
+      "date": "2026-12-11",
+      "lat": 38.985743,
+      "lon": -77.473231,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "450 JANE STANFORD WAY, STANFORD, CA, 94305": {
+      "date": "2026-12-11",
+      "lat": 37.428139,
+      "lon": -122.170081,
+      "method": "impact_cache",
+      "quality": "GEOMETRIC_CENTER",
+      "viewport": {
+        "ne": [
+          37.4290869302915,
+          -122.1691092697085
+        ],
+        "sw": [
+          37.4263889697085,
+          -122.1718072302915
+        ]
+      }
+    },
+    "450 SHOTWELL ST, SAN FRANCISCO, CA, 94110": {
+      "date": "2026-12-11",
+      "lat": 37.761214,
+      "lon": -122.416074,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "48 HILDRETH RD, HARPSWELL, ME, 04079": {
+      "date": "2026-12-11",
+      "lat": 43.821863,
+      "lon": -69.953545,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "4800 WESTFIELDS BLVD, CHANTILLY, VA, 20151": {
+      "date": "2026-12-11",
+      "lat": 38.876178,
+      "lon": -77.442226,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "4833 WHITE BEAR PARKWAY, WHITE BEAR LAKE, MN, 55110": {
+      "date": "2026-12-11",
+      "lat": 45.085511,
+      "lon": -93.048571,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "5000 FORBES AVE, PITTSBURGH, PA, 15213": {
+      "date": "2026-12-11",
+      "lat": 40.444568,
+      "lon": -79.943705,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "501 E SAINT JOSEPH ST, RAPID CITY, SD, 57701": {
+      "date": "2026-12-11",
+      "lat": 44.076435,
+      "lon": -103.208257,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "503 THOMPSON ST, ANN ARBOR, MI, 48109": {
+      "date": "2026-12-11",
+      "lat": 42.275639,
+      "lon": -83.743097,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "505 ODYSSEY WAY, MERRITT ISLAND, FL, 32953": {
+      "date": "2026-12-11",
+      "lat": 28.514851,
+      "lon": -80.669602,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "506 S WRIGHT ST, URBANA, IL, 61801": {
+      "date": "2026-12-11",
+      "lat": 40.116925,
+      "lon": -88.22872,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "515 S FLOWER STREET, LOS ANGELES, CA, 90071": {
+      "date": "2026-12-11",
+      "lat": 34.051363,
+      "lon": -118.256357,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "5252 BALBOA AVE, SAN DIEGO, CA, 92117": {
+      "date": "2026-12-11",
+      "lat": 32.81887,
+      "lon": -117.183303,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "5315 A1A S, SAINT AUGUSTINE, FL, 32080": {
+      "date": "2026-12-11",
+      "lat": 29.797307,
+      "lon": -81.263444,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "55 FRUIT ST, BOSTON, MA, 02114": {
+      "date": "2026-12-11",
+      "lat": 42.362487,
+      "lon": -71.069835,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "55 THIOKOL RD, ELKTON, MD, 21921": {
+      "date": "2026-12-11",
+      "lat": 39.610062,
+      "lon": -75.86502,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "550 WILLIAM NORTHERN BLVD, TULLAHOMA, TN, 37388": {
+      "date": "2026-12-11",
+      "lat": 35.379502,
+      "lon": -86.236501,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "56 TOP GALLANT RD, STAMFORD, CT, 06902": {
+      "date": "2026-12-11",
+      "lat": 41.031374,
+      "lon": -73.549881,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "5601 6TH AVE S, SEATTLE, WA, 98108": {
+      "date": "2026-12-11",
+      "lat": 47.552573,
+      "lon": -122.326929,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "561 E 36TH AVE, ANCHORAGE, AK, 99503": {
+      "date": "2026-12-11",
+      "lat": 61.188127,
+      "lon": -149.874051,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "5627 KENDALL CT, ARVADA, CO, 80002": {
+      "date": "2026-12-11",
+      "lat": 39.798733,
+      "lon": -105.066077,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "5645 KITTY HAWK DR, LOVELAND, CO, 80538": {
+      "date": "2026-12-11",
+      "lat": 40.446116,
+      "lon": -104.996345,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "5650 RIVERTECH CT, RIVERDALE, MD, 20737": {
+      "date": "2026-12-11",
+      "lat": 38.968837,
+      "lon": -76.929998,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "5717 CORBETT HALL, ORONO, ME, 04469": {
+      "date": "2026-12-11",
+      "lat": 44.902684,
+      "lon": -68.671052,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "5755 LONG PRAIRIE RD, TILLAMOOK, OR, 97141": {
+      "date": "2026-12-11",
+      "lat": 45.426856,
+      "lon": -123.806013,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "5775 MOREHOUSE DR, SAN DIEGO, CA, 92121": {
+      "date": "2026-12-11",
+      "lat": 32.897238,
+      "lon": -117.195686,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "5800 GRANITE PKWY, PLANO, TX, 75024": {
+      "date": "2026-12-11",
+      "lat": 33.087747,
+      "lon": -96.819644,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "5825 UNIVERSITY RESEARCH CT, COLLEGE PARK, MD, 20740": {
+      "date": "2026-12-11",
+      "method": "unresolved",
+      "quality": "No_Match"
+    },
+    "5880 PACIFIC CENTER BLVD, SAN DIEGO, CA, 92121": {
+      "date": "2026-12-11",
+      "lat": 32.904539,
+      "lon": -117.191792,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "5970 GREENWOOD PLAZA BLVD, GREENWOOD VILLAGE, CO, 80111": {
+      "date": "2026-12-11",
+      "lat": 39.606999,
+      "lon": -104.898139,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "600 14TH ST NW, WASHINGTON, DC, 20005": {
+      "date": "2026-12-11",
+      "lat": 38.897407,
+      "lon": -77.032036,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "600 5TH ST NW, WASHINGTON, DC, 20001": {
+      "date": "2026-12-11",
+      "lat": 38.897394,
+      "lon": -77.019002,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "600 N ROBINSON AVE, OKLAHOMA CITY, OK, 73102": {
+      "date": "2026-12-11",
+      "lat": 35.473041,
+      "lon": -97.516182,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "600 SUFFOLK ST, LOWELL, MA, 01854": {
+      "date": "2026-12-11",
+      "lat": 42.649163,
+      "lon": -71.31594,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "600 WILLIAM NORTHERN BLVD, TULLAHOMA, TN, 37388": {
+      "date": "2026-12-11",
+      "lat": 35.379502,
+      "lon": -86.237082,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "601 S KNOLES DR, FLAGSTAFF, AZ, 86011": {
+      "date": "2026-12-11",
+      "lat": 35.193348,
+      "lon": -111.656567,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "604 WILLIAM NORTHERN BLVD, TULLAHOMA, TN, 37388": {
+      "date": "2026-12-11",
+      "lat": 35.379502,
+      "lon": -86.237122,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "6100 219TH ST SW, MOUNTLAKE TERRACE, WA, 98043": {
+      "date": "2026-12-11",
+      "lat": 47.800729,
+      "lon": -122.316913,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "6100 MAIN ST, HOUSTON, TX, 77005": {
+      "date": "2026-12-11",
+      "lat": 29.720622,
+      "lon": -95.393747,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "611 WALKER ST 25TH FL, HOUSTON, TX, 77002": {
+      "date": "2026-12-11",
+      "lat": 29.759758,
+      "lon": -95.36762,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "6111 SW 29TH ST, TOPEKA, KS, 66614": {
+      "date": "2026-12-11",
+      "lat": 39.014523,
+      "lon": -95.764289,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "615 W 131ST ST, NEW YORK, NY, 10027": {
+      "date": "2026-12-11",
+      "lat": 40.817705,
+      "lon": -73.957151,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "620 8TH AVENUE, NEW YORK, NY, 10018": {
+      "date": "2026-12-11",
+      "lat": 40.755973,
+      "lon": -73.990623,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "620 MICHIGAN AVE NE, WASHINGTON, DC, 20064": {
+      "date": "2026-12-11",
+      "lat": 38.932943,
+      "lon": -76.996861,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "6230 CORPORATE DR, INDIANAPOLIS, IN, 46278": {
+      "date": "2026-12-11",
+      "lat": 39.86785,
+      "lon": -86.26594,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "630 W 168TH ST, NEW YORK, NY, 10032": {
+      "date": "2026-12-11",
+      "lat": 40.841368,
+      "lon": -73.940598,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "63066 OLD HIGHWAY 93, SAINT IGNATIUS, MT, 59865": {
+      "date": "2026-12-11",
+      "lat": 47.307879,
+      "lon": -114.116021,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "633 CLARK ST, EVANSTON, IL, 60208": {
+      "date": "2026-12-11",
+      "lat": 42.049839,
+      "lon": -87.679318,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "633 CLARK STREET, EVANSTON, IL, 60208": {
+      "date": "2026-12-11",
+      "lat": 42.049839,
+      "lon": -87.679318,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "633 CLARK, EVANSTON, IL, 60208": {
+      "date": "2026-12-11",
+      "lat": 42.049839,
+      "lon": -87.679318,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "6406 IVY LN, GREENBELT, MD, 20770": {
+      "date": "2026-12-11",
+      "lat": 39.008272,
+      "lon": -76.896752,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "6415 TURTLEMOUND RD, NEW SMYRNA BEACH, FL, 32169": {
+      "date": "2026-12-11",
+      "lat": 28.955942,
+      "lon": -80.843696,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "660 PARRINGTON OVAL, NORMAN, OK, 73019": {
+      "date": "2026-12-11",
+      "lat": 35.210212,
+      "lon": -97.445422,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "660 S MILL AVE, TEMPE, AZ, 85281": {
+      "date": "2026-12-11",
+      "lat": 33.423671,
+      "lon": -111.940073,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "660 S MILL AVENUE, TEMPE, AZ, 85281": {
+      "date": "2026-12-11",
+      "lat": 33.423671,
+      "lon": -111.940073,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "661 ANDERSEN DR, PITTSBURGH, PA, 15220": {
+      "date": "2026-12-11",
+      "lat": 40.420389,
+      "lon": -80.063866,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "6701 KOLL CENTER PKWY, PLEASANTON, CA, 94566": {
+      "date": "2026-12-11",
+      "lat": 37.65969,
+      "lon": -121.89939,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "6740 CORTONA DR, GOLETA, CA, 93117": {
+      "date": "2026-12-11",
+      "lat": 34.432365,
+      "lon": -119.86283,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "6820 MOQUIN DR NW, HUNTSVILLE, AL, 35806": {
+      "date": "2026-12-11",
+      "lat": 34.725208,
+      "lon": -86.686511,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "7 LEBANON ST, HANOVER, NH, 03755": {
+      "date": "2026-12-11",
+      "lat": 43.700848,
+      "lon": -72.288254,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "70 DISCOVERY, IRVINE, CA, 92618": {
+      "date": "2026-12-11",
+      "lat": 33.661649,
+      "lon": -117.759843,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "70 WASHINGTON SQ S, NEW YORK, NY, 10012": {
+      "date": "2026-12-11",
+      "lat": 40.730114,
+      "lon": -73.997854,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "7000 FANNIN ST, HOUSTON, TX, 77030": {
+      "date": "2026-12-11",
+      "lat": 29.703629,
+      "lon": -95.402895,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "7000 MERCY RD, OMAHA, NE, 68106": {
+      "date": "2026-12-11",
+      "lat": 41.23796,
+      "lon": -96.020231,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "701 S 20TH ST, BIRMINGHAM, AL, 35294": {
+      "date": "2026-12-11",
+      "lat": 33.50562,
+      "lon": -86.799078,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "701 S NEDDERMAN DR, ARLINGTON, TX, 76019": {
+      "date": "2026-12-11",
+      "lat": 32.729159,
+      "lon": -97.115172,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "703 CITY CENTER BLVD, NEWPORT NEWS, VA, 23606": {
+      "date": "2026-12-11",
+      "lat": 37.089885,
+      "lon": -76.480708,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "7065 LONG VIEW RD, COLUMBIA, MD, 21044": {
+      "date": "2026-12-11",
+      "lat": 39.175483,
+      "lon": -76.881272,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "716 SEWELL BRANCH RD, CLAYTON, DE, 19938": {
+      "date": "2026-12-11",
+      "lat": 39.243687,
+      "lon": -75.747003,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "7178 COLUMBIA GATEWAY DR, COLUMBIA, MD, 21046": {
+      "date": "2026-12-11",
+      "lat": 39.181983,
+      "lon": -76.804352,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "7200 HIGHWAY 150, GREENVILLE, IN, 47124": {
+      "date": "2026-12-11",
+      "lat": 38.351675,
+      "lon": -85.941577,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "729 E PRATT ST, BALTIMORE, MD, 21202": {
+      "date": "2026-12-11",
+      "lat": 39.286796,
+      "lon": -76.605067,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "7300 COMMERCE LN NE, MINNEAPOLIS, MN, 55432": {
+      "date": "2026-12-11",
+      "lat": 45.100887,
+      "lon": -93.266619,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "731 KELP RD, VANDENBERG AFB, CA, 93437": {
+      "date": "2026-12-11",
+      "lat": 34.636467,
+      "lon": -120.61722,
+      "method": "impact_cache",
+      "quality": "GEOMETRIC_CENTER",
+      "viewport": {
+        "ne": [
+          34.6382993302915,
+          -120.6133376
+        ],
+        "sw": [
+          34.6356013697085,
+          -120.6214277
+        ]
+      }
+    },
+    "7442 S TUCSON WAY, ENGLEWOOD, CO, 80112": {
+      "date": "2026-12-11",
+      "lat": 39.582361,
+      "lon": -104.837507,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "7472 CYPRESS AVE, ROSAMOND, CA, 93560": {
+      "date": "2026-12-11",
+      "lat": 34.823701,
+      "lon": -118.263495,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "7514 RED OAK DR, PLAINFIELD, IL, 60586": {
+      "date": "2026-12-11",
+      "lat": 41.567294,
+      "lon": -88.269794,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "7515 MISSION DR, LANHAM, MD, 20706": {
+      "date": "2026-12-11",
+      "lat": 38.992128,
+      "lon": -76.827359,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "7575 COLSHIRE DR, MCLEAN, VA, 22102": {
+      "date": "2026-12-11",
+      "lat": 38.923592,
+      "lon": -77.206913,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "7607 EASTMARK DR, COLLEGE STATION, TX, 77840": {
+      "date": "2026-12-11",
+      "lat": 30.618991,
+      "lon": -96.300121,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "7640 S ALKIRE PL, LITTLETON, CO, 80127": {
+      "date": "2026-12-11",
+      "lat": 39.580335,
+      "lon": -105.133667,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "77 MASSACHUSETTS AVE, CAMBRIDGE, MA, 02139": {
+      "date": "2026-12-11",
+      "lat": 42.358958,
+      "lon": -71.093453,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "7811 W STEWART AVE, WAUSAU, WI, 54401": {
+      "date": "2026-12-11",
+      "lat": 44.954476,
+      "lon": -89.73437,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "7830 MY WAY, CLIFTON, VA, 20124": {
+      "date": "2026-12-11",
+      "lat": 38.76304,
+      "lon": -77.390251,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "7940 JONES BRANCH DR, TYSONS CORNER, VA, 22102": {
+      "date": "2026-12-11",
+      "lat": 38.929609,
+      "lon": -77.216565,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "8000 TOWERS CRESCENT DR, VIENNA, VA, 22182": {
+      "date": "2026-12-11",
+      "lat": 38.913429,
+      "lon": -77.22286,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "8051 E MAPLEWOOD AVE, GREENWOOD VILLAGE, CO, 80111": {
+      "date": "2026-12-11",
+      "lat": 39.60503,
+      "lon": -104.895459,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "8082 SPACE COMMERCE WAY, MERRITT ISLAND, FL, 32953": {
+      "date": "2026-12-11",
+      "lat": 28.507658,
+      "lon": -80.675719,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "810 BRICKYARD CIRCLE, GOLDEN, CO, 80403": {
+      "date": "2026-12-11",
+      "lat": 39.780832,
+      "lon": -105.23299,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "8120 MAPLE LAWN BLVD, FULTON, MD, 20759": {
+      "date": "2026-12-11",
+      "lat": 39.149379,
+      "lon": -76.904726,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "8283 GREENSBORO DR, MC LEAN, VA, 22102": {
+      "date": "2026-12-11",
+      "lat": 38.923273,
+      "lon": -77.231063,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "8283 GREENSBORO DR, MCLEAN, VA, 22102": {
+      "date": "2026-12-11",
+      "lat": 38.923273,
+      "lon": -77.231063,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "8323 LINDBERGH CT, SARASOTA, FL, 34243": {
+      "date": "2026-12-11",
+      "lat": 27.391174,
+      "lon": -82.54563,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "8325 OLD MARLBORO PIKE, UPPER MARLBORO, MD, 20772": {
+      "date": "2026-12-11",
+      "lat": 38.835913,
+      "lon": -76.861826,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "8350 BROAD ST, MCLEAN, VA, 22102": {
+      "date": "2026-12-11",
+      "lat": 38.923126,
+      "lon": -77.232817,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "8352 BLUEBONNET BLVD, BATON ROUGE, LA, 70810": {
+      "date": "2026-12-11",
+      "lat": 30.374032,
+      "lon": -91.100163,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "8444 WESTPARK DR, MCLEAN, VA, 22102": {
+      "date": "2026-12-11",
+      "lat": 38.924872,
+      "lon": -77.234729,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "8444 WESTPARK DRIVE, MCLEAN, VA, 22102": {
+      "date": "2026-12-11",
+      "lat": 38.924872,
+      "lon": -77.234729,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "845 N PARK AVE, TUCSON, AZ, 85721": {
+      "date": "2026-12-11",
+      "lat": 32.232733,
+      "lon": -110.957137,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "85 NEW HAMPSHIRE AVE, PORTSMOUTH, NH, 03801": {
+      "date": "2026-12-11",
+      "lat": 43.082528,
+      "lon": -70.809589,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "850 N LAKE SHORE DRIVE, CHICAGO, IL, 60611": {
+      "date": "2026-12-11",
+      "lat": 41.898279,
+      "lon": -87.618138,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "880 N PARK VIEW DR, EL SEGUNDO, CA, 90245": {
+      "date": "2026-12-11",
+      "lat": 33.928288,
+      "lon": -118.385118,
+      "method": "census",
+      "quality": "Non_Exact"
+    },
+    "8862 BLACKBURN ST, FORTVILLE, IN, 46040": {
+      "date": "2026-12-11",
+      "lat": 39.912272,
+      "lon": -85.84192,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "888 N EUCLID AVE, TUCSON, AZ, 85719": {
+      "date": "2026-12-11",
+      "lat": 32.232804,
+      "lon": -110.959399,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "901 NORTH STUART ST, ARLINGTON, VA, 22203": {
+      "date": "2026-12-11",
+      "lat": 38.881115,
+      "lon": -77.111629,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "926 DALNEY ST NW, ATLANTA, GA, 30318": {
+      "date": "2026-12-11",
+      "lat": 33.780362,
+      "lon": -84.399988,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "926 DALNEY ST NW, ATLANTA, GA, 30332": {
+      "date": "2026-12-11",
+      "lat": 33.779851,
+      "lon": -84.400163,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "930 N MULLAN RD, SPOKANE VALLEY, WA, 99206": {
+      "date": "2026-12-11",
+      "lat": 47.665421,
+      "lon": -117.281465,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "9300 LEE HWY, FAIRFAX, VA, 22031": {
+      "date": "2026-12-11",
+      "lat": 38.871998,
+      "lon": -77.264549,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "940 GRACE HALL, NOTRE DAME, IN, 46556": {
+      "date": "2026-12-11",
+      "lat": 41.705056,
+      "lon": -86.234068,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "9500 GILMAN DR, LA JOLLA, CA, 92093": {
+      "date": "2026-12-11",
+      "lat": 32.881699,
+      "lon": -117.235231,
+      "method": "impact_cache",
+      "quality": "ROOFTOP"
+    },
+    "952 GREEN MEADOW RD, BAY SAINT LOUIS, MS, 39520": {
+      "date": "2026-12-11",
+      "method": "unresolved",
+      "quality": "No_Match"
+    },
+    "9520 PATHWAY ST, SANTEE, CA, 92071": {
+      "date": "2026-12-11",
+      "lat": 32.831669,
+      "lon": -116.989145,
+      "method": "census",
+      "quality": "Exact"
+    },
+    "9700 PATUXENT WOODS DR, COLUMBIA, MD, 21046": {
+      "date": "2026-12-11",
+      "lat": 39.17805,
+      "lon": -76.848311,
+      "method": "census",
+      "quality": "Exact"
+    }
+  },
+  "maps": {
+    "119": {
+      "points": {
+        "AK 61.188127 -149.874051": [
+          "AK-00",
+          false
+        ],
+        "AL 32.604705 -85.482804": [
+          "AL-03",
+          false
+        ],
+        "AL 32.605396 -85.481424": [
+          "AL-03",
+          false
+        ],
+        "AL 33.250176 -86.579685": [
+          "AL-06",
+          false
+        ],
+        "AL 33.505620 -86.799078": [
+          "AL-07",
+          false
+        ],
+        "AL 34.646600 -86.674500": [
+          "AL-05",
+          false
+        ],
+        "AL 34.674168 -86.743217": [
+          "AL-05",
+          false
+        ],
+        "AL 34.701161 -86.601450": [
+          "AL-05",
+          false
+        ],
+        "AL 34.712299 -86.684841": [
+          "AL-05",
+          false
+        ],
+        "AL 34.720638 -86.677782": [
+          "AL-05",
+          false
+        ],
+        "AL 34.725161 -86.640471 {\"ne\":[34.7349952,-86.63336869999999],\"sw\":[34.7162434,-86.64835339999999]}": [
+          "AL-05",
+          false
+        ],
+        "AL 34.725208 -86.686511": [
+          "AL-05",
+          false
+        ],
+        "AL 34.735586 -86.685919": [
+          "AL-05",
+          false
+        ],
+        "AL 34.745251 -86.673099": [
+          "AL-05",
+          false
+        ],
+        "AL 34.849709 -87.512679": [
+          "AL-04",
+          false
+        ],
+        "AL 34.980079 -86.807774": [
+          "AL-05",
+          false
+        ],
+        "AR 34.240634 -92.018683": [
+          "AR-04",
+          false
+        ],
+        "AR 34.815310 -92.210895": [
+          "AR-02",
+          false
+        ],
+        "AZ 32.232733 -110.957137": [
+          "AZ-07",
+          false
+        ],
+        "AZ 32.232804 -110.959399": [
+          "AZ-07",
+          false
+        ],
+        "AZ 32.264410 -110.946089": [
+          "AZ-07",
+          true
+        ],
+        "AZ 33.423671 -111.940073": [
+          "AZ-04",
+          false
+        ],
+        "AZ 33.637753 -111.884988": [
+          "AZ-01",
+          false
+        ],
+        "AZ 33.648528 -111.897596": [
+          "AZ-01",
+          false
+        ],
+        "AZ 35.193348 -111.656567": [
+          "AZ-02",
+          false
+        ],
+        "AZ 35.202155 -111.662482": [
+          "AZ-02",
+          false
+        ],
+        "CA 32.818870 -117.183303": [
+          "CA-51",
+          false
+        ],
+        "CA 32.831669 -116.989145": [
+          "CA-48",
+          true
+        ],
+        "CA 32.869133 -117.248920": [
+          "CA-50",
+          false
+        ],
+        "CA 32.881699 -117.235231": [
+          "CA-50",
+          false
+        ],
+        "CA 32.897238 -117.195686": [
+          "CA-51",
+          false
+        ],
+        "CA 32.904539 -117.191792": [
+          "CA-51",
+          false
+        ],
+        "CA 33.020537 -117.104997": [
+          "CA-50",
+          false
+        ],
+        "CA 33.632196 -117.732592": [
+          "CA-47",
+          false
+        ],
+        "CA 33.657142 -117.736207": [
+          "CA-47",
+          false
+        ],
+        "CA 33.657950 -117.738489": [
+          "CA-47",
+          false
+        ],
+        "CA 33.661649 -117.759843": [
+          "CA-47",
+          false
+        ],
+        "CA 33.830818 -118.148973": [
+          "CA-42",
+          true
+        ],
+        "CA 33.895523 -118.410619": [
+          "CA-36",
+          false
+        ],
+        "CA 33.913560 -118.378748": [
+          "CA-36",
+          true
+        ],
+        "CA 33.915646 -118.382382": [
+          "CA-36",
+          false
+        ],
+        "CA 33.918304 -118.402570": [
+          "CA-36",
+          false
+        ],
+        "CA 33.919401 -118.390099": [
+          "CA-36",
+          false
+        ],
+        "CA 33.920859 -118.328001": [
+          "CA-43",
+          false
+        ],
+        "CA 33.928288 -118.385118": [
+          "CA-36",
+          false
+        ],
+        "CA 34.051363 -118.256357": [
+          "CA-34",
+          false
+        ],
+        "CA 34.052942 -118.251191": [
+          "CA-34",
+          false
+        ],
+        "CA 34.059157 -118.442675": [
+          "CA-36",
+          true
+        ],
+        "CA 34.075171 -118.438493": [
+          "CA-36",
+          false
+        ],
+        "CA 34.126158 -118.214139": [
+          "CA-34",
+          false
+        ],
+        "CA 34.127146 -117.923042": [
+          "CA-31",
+          false
+        ],
+        "CA 34.138363 -118.124814": [
+          "CA-28",
+          false
+        ],
+        "CA 34.148865 -118.161746": [
+          "CA-30",
+          true
+        ],
+        "CA 34.152476 -118.079630": [
+          "CA-28",
+          false
+        ],
+        "CA 34.196700 -118.175884": [
+          "CA-28",
+          false
+        ],
+        "CA 34.416282 -119.846415": [
+          "CA-24",
+          false
+        ],
+        "CA 34.418124 -119.692211": [
+          "CA-24",
+          false
+        ],
+        "CA 34.432365 -119.862830": [
+          "CA-24",
+          false
+        ],
+        "CA 34.636467 -120.617220 {\"ne\":[34.6382993302915,-120.6133376],\"sw\":[34.6356013697085,-120.6214277]}": [
+          "CA-24",
+          false
+        ],
+        "CA 34.823701 -118.263495": [
+          "CA-20",
+          false
+        ],
+        "CA 34.951899 -117.887893": [
+          "CA-20",
+          false
+        ],
+        "CA 37.124771 -121.647707": [
+          "CA-18",
+          false
+        ],
+        "CA 37.340260 -121.881806": [
+          "CA-18",
+          false
+        ],
+        "CA 37.340821 -121.889673": [
+          "CA-18",
+          false
+        ],
+        "CA 37.353378 -122.106613": [
+          "CA-16",
+          false
+        ],
+        "CA 37.379701 -121.961596": [
+          "CA-17",
+          false
+        ],
+        "CA 37.386286 -122.051404": [
+          "CA-16",
+          true
+        ],
+        "CA 37.387872 -122.050589": [
+          "CA-16",
+          true
+        ],
+        "CA 37.411511 -122.145040": [
+          "CA-16",
+          false
+        ],
+        "CA 37.412304 -121.949462": [
+          "CA-17",
+          false
+        ],
+        "CA 37.415200 -122.063600": [
+          "CA-16",
+          false
+        ],
+        "CA 37.426784 -122.103876": [
+          "CA-16",
+          false
+        ],
+        "CA 37.428139 -122.170081 {\"ne\":[37.4290869302915,-122.1691092697085],\"sw\":[37.4263889697085,-122.1718072302915]}": [
+          "CA-16",
+          false
+        ],
+        "CA 37.659690 -121.899390": [
+          "CA-14",
+          false
+        ],
+        "CA 37.665402 -121.838383": [
+          "CA-14",
+          false
+        ],
+        "CA 37.761214 -122.416074": [
+          "CA-11",
+          false
+        ],
+        "CA 37.780526 -122.390527": [
+          "CA-11",
+          false
+        ],
+        "CA 37.871886 -122.260350": [
+          "CA-12",
+          false
+        ],
+        "CA 37.873453 -122.301850": [
+          "CA-12",
+          false
+        ],
+        "CA 38.538514 -121.765107": [
+          "CA-04",
+          false
+        ],
+        "CA 38.542927 -121.731111": [
+          "CA-04",
+          false
+        ],
+        "CO 37.938172 -107.821703": [
+          "CO-03",
+          false
+        ],
+        "CO 38.896738 -104.862647": [
+          "CO-05",
+          false
+        ],
+        "CO 39.496420 -105.106650": [
+          "CO-07",
+          false
+        ],
+        "CO 39.565069 -104.857319": [
+          "CO-04",
+          true
+        ],
+        "CO 39.580335 -105.133667": [
+          "CO-06",
+          false
+        ],
+        "CO 39.582361 -104.837507": [
+          "CO-06",
+          false
+        ],
+        "CO 39.605030 -104.895459": [
+          "CO-06",
+          false
+        ],
+        "CO 39.606999 -104.898139": [
+          "CO-06",
+          false
+        ],
+        "CO 39.657387 -104.835338": [
+          "CO-06",
+          false
+        ],
+        "CO 39.710670 -105.120557": [
+          "CO-07",
+          false
+        ],
+        "CO 39.749019 -105.216910": [
+          "CO-07",
+          false
+        ],
+        "CO 39.751138 -105.222282": [
+          "CO-07",
+          false
+        ],
+        "CO 39.780832 -105.232990": [
+          "CO-07",
+          false
+        ],
+        "CO 39.790999 -105.139803": [
+          "CO-07",
+          false
+        ],
+        "CO 39.798733 -105.066077": [
+          "CO-07",
+          false
+        ],
+        "CO 39.970775 -105.112624": [
+          "CO-02",
+          false
+        ],
+        "CO 40.013257 -105.251623": [
+          "CO-02",
+          false
+        ],
+        "CO 40.013544 -105.253651": [
+          "CO-02",
+          false
+        ],
+        "CO 40.016202 -105.231530": [
+          "CO-02",
+          false
+        ],
+        "CO 40.031123 -105.246028": [
+          "CO-02",
+          false
+        ],
+        "CO 40.143381 -105.123695": [
+          "CO-02",
+          false
+        ],
+        "CO 40.446116 -104.996345": [
+          "CO-04",
+          false
+        ],
+        "CT 41.031374 -73.549881": [
+          "CT-04",
+          false
+        ],
+        "CT 41.262048 -73.067489": [
+          "CT-03",
+          false
+        ],
+        "CT 41.321469 -72.929067": [
+          "CT-03",
+          false
+        ],
+        "DC 38.883100 -77.016300": [
+          "DC-98",
+          false
+        ],
+        "DC 38.883635 -77.015259": [
+          "DC-98",
+          false
+        ],
+        "DC 38.888739 -77.000500": [
+          "DC-98",
+          false
+        ],
+        "DC 38.897296 -77.043779": [
+          "DC-98",
+          false
+        ],
+        "DC 38.897394 -77.019002": [
+          "DC-98",
+          false
+        ],
+        "DC 38.897407 -77.032036": [
+          "DC-98",
+          false
+        ],
+        "DC 38.902468 -77.044718": [
+          "DC-98",
+          false
+        ],
+        "DC 38.903795 -77.029967": [
+          "DC-98",
+          false
+        ],
+        "DC 38.903799 -77.038435": [
+          "DC-98",
+          false
+        ],
+        "DC 38.905177 -77.058178": [
+          "DC-98",
+          false
+        ],
+        "DC 38.910169 -77.045149": [
+          "DC-98",
+          false
+        ],
+        "DC 38.915028 -77.044930": [
+          "DC-98",
+          false
+        ],
+        "DC 38.922493 -77.021174": [
+          "DC-98",
+          false
+        ],
+        "DC 38.932943 -76.996861": [
+          "DC-98",
+          false
+        ],
+        "DC 38.939050 -77.087564": [
+          "DC-98",
+          false
+        ],
+        "DE 39.243687 -75.747003": [
+          "DE-00",
+          false
+        ],
+        "FL 27.391174 -82.545630": [
+          "FL-16",
+          true
+        ],
+        "FL 27.891800 -82.721572": [
+          "FL-13",
+          false
+        ],
+        "FL 27.953795 -82.524080": [
+          "FL-14",
+          false
+        ],
+        "FL 28.014096 -80.633102": [
+          "FL-08",
+          false
+        ],
+        "FL 28.290731 -81.371043": [
+          "FL-09",
+          false
+        ],
+        "FL 28.328932 -80.737881": [
+          "FL-08",
+          false
+        ],
+        "FL 28.430798 -80.765565": [
+          "FL-08",
+          false
+        ],
+        "FL 28.507658 -80.675719": [
+          "FL-08",
+          false
+        ],
+        "FL 28.514851 -80.669602": [
+          "FL-08",
+          false
+        ],
+        "FL 28.526082 -80.819850": [
+          "FL-08",
+          false
+        ],
+        "FL 28.572900 -80.649000": [
+          "FL-08",
+          false
+        ],
+        "FL 28.602332 -81.203748": [
+          "FL-10",
+          false
+        ],
+        "FL 28.689333 -81.262173": [
+          "FL-07",
+          false
+        ],
+        "FL 28.955942 -80.843696": [
+          "FL-07",
+          false
+        ],
+        "FL 29.192863 -81.052921": [
+          "FL-06",
+          false
+        ],
+        "FL 29.649225 -82.341993": [
+          "FL-03",
+          false
+        ],
+        "FL 29.717483 -82.357057": [
+          "FL-03",
+          false
+        ],
+        "FL 29.779180 -82.474920": [
+          "FL-03",
+          false
+        ],
+        "FL 29.797307 -81.263444": [
+          "FL-06",
+          false
+        ],
+        "FL 30.404728 -86.607524": [
+          "FL-01",
+          false
+        ],
+        "GA 33.746664 -84.409706": [
+          "GA-05",
+          false
+        ],
+        "GA 33.770574 -84.293824": [
+          "GA-05",
+          false
+        ],
+        "GA 33.779851 -84.400163": [
+          "GA-05",
+          false
+        ],
+        "GA 33.780362 -84.399988": [
+          "GA-05",
+          false
+        ],
+        "GA 33.789706 -84.325489": [
+          "GA-05",
+          false
+        ],
+        "GA 33.886775 -84.257709": [
+          "GA-04",
+          false
+        ],
+        "GA 33.969068 -84.263485": [
+          "GA-07",
+          false
+        ],
+        "IA 41.552296 -90.496823": [
+          "IA-01",
+          false
+        ],
+        "IA 41.593947 -90.575371": [
+          "IA-01",
+          false
+        ],
+        "IA 41.661897 -91.536492": [
+          "IA-01",
+          false
+        ],
+        "ID 43.603023 -116.204666": [
+          "ID-02",
+          false
+        ],
+        "IL 40.093406 -88.325327": [
+          "IL-13",
+          false
+        ],
+        "IL 40.108361 -88.228213": [
+          "IL-13",
+          false
+        ],
+        "IL 40.116925 -88.228720": [
+          "IL-13",
+          false
+        ],
+        "IL 41.567294 -88.269794": [
+          "IL-14",
+          false
+        ],
+        "IL 41.884531 -87.623846": [
+          "IL-07",
+          false
+        ],
+        "IL 41.884933 -87.624553": [
+          "IL-07",
+          false
+        ],
+        "IL 41.898279 -87.618138": [
+          "IL-05",
+          false
+        ],
+        "IL 42.045026 -88.044131": [
+          "IL-08",
+          false
+        ],
+        "IL 42.049839 -87.679318": [
+          "IL-09",
+          false
+        ],
+        "IN 38.351675 -85.941577": [
+          "IN-09",
+          false
+        ],
+        "IN 39.153302 -86.535336": [
+          "IN-09",
+          false
+        ],
+        "IN 39.784991 -86.234908": [
+          "IN-07",
+          false
+        ],
+        "IN 39.867850 -86.265940": [
+          "IN-07",
+          false
+        ],
+        "IN 39.912272 -85.841920": [
+          "IN-06",
+          false
+        ],
+        "IN 40.422814 -86.910672": [
+          "IN-04",
+          false
+        ],
+        "IN 40.458870 -86.931731": [
+          "IN-04",
+          false
+        ],
+        "IN 41.705056 -86.234068": [
+          "IN-02",
+          false
+        ],
+        "IN 41.724467 -85.988528": [
+          "IN-02",
+          false
+        ],
+        "KS 37.715749 -97.296632": [
+          "KS-04",
+          false
+        ],
+        "KS 39.014523 -95.764289": [
+          "KS-02",
+          false
+        ],
+        "LA 30.217181 -92.018979": [
+          "LA-03",
+          false
+        ],
+        "LA 30.374032 -91.100163": [
+          "LA-05",
+          false
+        ],
+        "LA 32.525101 -92.713301 {\"ne\":[32.543469,-92.6819249],\"sw\":[32.506136,-92.738232]}": [
+          "LA-04",
+          false
+        ],
+        "MA 41.541625 -70.646022": [
+          "MA-09",
+          false
+        ],
+        "MA 42.190283 -71.539349": [
+          "MA-02",
+          true
+        ],
+        "MA 42.224131 -70.758466": [
+          "MA-09",
+          false
+        ],
+        "MA 42.320072 -72.639090": [
+          "MA-02",
+          false
+        ],
+        "MA 42.335740 -71.104922": [
+          "MA-07",
+          false
+        ],
+        "MA 42.339083 -71.099096": [
+          "MA-07",
+          false
+        ],
+        "MA 42.339852 -71.089722": [
+          "MA-07",
+          false
+        ],
+        "MA 42.349404 -71.100465": [
+          "MA-07",
+          false
+        ],
+        "MA 42.358958 -71.093453": [
+          "MA-07",
+          false
+        ],
+        "MA 42.362487 -71.069835": [
+          "MA-08",
+          false
+        ],
+        "MA 42.369868 -71.112054": [
+          "MA-05",
+          true
+        ],
+        "MA 42.382052 -71.126809": [
+          "MA-05",
+          false
+        ],
+        "MA 42.399557 -71.124906": [
+          "MA-07",
+          false
+        ],
+        "MA 42.485248 -71.191961": [
+          "MA-06",
+          false
+        ],
+        "MA 42.495076 -71.416417": [
+          "MA-03",
+          false
+        ],
+        "MA 42.527831 -71.265081": [
+          "MA-03",
+          false
+        ],
+        "MA 42.559871 -71.432850": [
+          "MA-03",
+          false
+        ],
+        "MA 42.649163 -71.315940": [
+          "MA-03",
+          false
+        ],
+        "MD 38.835913 -76.861826": [
+          "MD-05",
+          false
+        ],
+        "MD 38.947849 -76.948552": [
+          "MD-04",
+          false
+        ],
+        "MD 38.968837 -76.929998": [
+          "MD-04",
+          false
+        ],
+        "MD 38.974463 -76.554517": [
+          "MD-03",
+          false
+        ],
+        "MD 38.981796 -76.629425": [
+          "MD-05",
+          false
+        ],
+        "MD 38.985394 -76.939504": [
+          "MD-04",
+          false
+        ],
+        "MD 38.991045 -76.828640": [
+          "MD-04",
+          false
+        ],
+        "MD 38.992128 -76.827359": [
+          "MD-04",
+          false
+        ],
+        "MD 38.996900 -76.852200": [
+          "MD-04",
+          false
+        ],
+        "MD 39.008272 -76.896752": [
+          "MD-04",
+          false
+        ],
+        "MD 39.064435 -77.117605": [
+          "MD-08",
+          false
+        ],
+        "MD 39.066772 -77.153869": [
+          "MD-08",
+          false
+        ],
+        "MD 39.069300 -77.049493": [
+          "MD-08",
+          false
+        ],
+        "MD 39.096709 -77.263331": [
+          "MD-08",
+          false
+        ],
+        "MD 39.149379 -76.904726": [
+          "MD-03",
+          false
+        ],
+        "MD 39.150133 -77.208858": [
+          "MD-06",
+          false
+        ],
+        "MD 39.160969 -76.899810": [
+          "MD-03",
+          false
+        ],
+        "MD 39.175483 -76.881272": [
+          "MD-03",
+          false
+        ],
+        "MD 39.178050 -76.848311": [
+          "MD-03",
+          false
+        ],
+        "MD 39.181983 -76.804352": [
+          "MD-03",
+          false
+        ],
+        "MD 39.195454 -77.258665": [
+          "MD-06",
+          false
+        ],
+        "MD 39.201901 -77.260882": [
+          "MD-06",
+          false
+        ],
+        "MD 39.256274 -76.716320": [
+          "MD-07",
+          false
+        ],
+        "MD 39.286796 -76.605067": [
+          "MD-07",
+          false
+        ],
+        "MD 39.329016 -76.618029": [
+          "MD-07",
+          false
+        ],
+        "MD 39.332732 -76.623356": [
+          "MD-07",
+          true
+        ],
+        "MD 39.610062 -75.865020": [
+          "MD-01",
+          false
+        ],
+        "ME 43.821863 -69.953545": [
+          "ME-01",
+          false
+        ],
+        "ME 44.902684 -68.671052": [
+          "ME-02",
+          false
+        ],
+        "MI 42.275639 -83.743097": [
+          "MI-06",
+          false
+        ],
+        "MI 42.277515 -83.734231": [
+          "MI-06",
+          false
+        ],
+        "MI 42.379112 -83.372692": [
+          "MI-12",
+          false
+        ],
+        "MI 42.473232 -83.225332": [
+          "MI-12",
+          false
+        ],
+        "MI 42.527215 -83.181204": [
+          "MI-11",
+          false
+        ],
+        "MI 42.729791 -84.479734": [
+          "MI-07",
+          false
+        ],
+        "MN 44.974637 -93.224258": [
+          "MN-05",
+          false
+        ],
+        "MN 44.975127 -93.226998": [
+          "MN-05",
+          false
+        ],
+        "MN 45.085511 -93.048571": [
+          "MN-04",
+          false
+        ],
+        "MN 45.100887 -93.266619": [
+          "MN-05",
+          false
+        ],
+        "MO 38.648631 -90.313569": [
+          "MO-01",
+          false
+        ],
+        "MS 30.295180 -89.380359": [
+          "MS-04",
+          false
+        ],
+        "MS 30.365200 -89.600300": [
+          "MS-04",
+          false
+        ],
+        "MS 33.458442 -88.794625": [
+          "MS-03",
+          false
+        ],
+        "MT 46.885685 -114.035310": [
+          "MT-01",
+          false
+        ],
+        "MT 47.307879 -114.116021": [
+          "MT-01",
+          false
+        ],
+        "NC 35.478892 -80.890627": [
+          "NC-14",
+          false
+        ],
+        "NC 35.901784 -78.853084": [
+          "NC-04",
+          false
+        ],
+        "NC 36.006797 -78.924616": [
+          "NC-04",
+          false
+        ],
+        "NC 36.087289 -80.239799": [
+          "NC-10",
+          false
+        ],
+        "NE 41.237960 -96.020231": [
+          "NE-02",
+          false
+        ],
+        "NE 42.241186 -96.475697": [
+          "NE-03",
+          false
+        ],
+        "NH 43.082528 -70.809589": [
+          "NH-01",
+          false
+        ],
+        "NH 43.700848 -72.288254": [
+          "NH-02",
+          false
+        ],
+        "NJ 40.348847 -74.663474": [
+          "NJ-12",
+          false
+        ],
+        "NM 32.272732 -106.746937": [
+          "NM-02",
+          false
+        ],
+        "NM 32.278844 -106.753957": [
+          "NM-02",
+          false
+        ],
+        "NM 32.321885 -106.732212": [
+          "NM-02",
+          false
+        ],
+        "NM 35.083385 -106.650888": [
+          "NM-01",
+          false
+        ],
+        "NV 36.117152 -115.157440": [
+          "NV-01",
+          false
+        ],
+        "NV 39.546782 -119.820635": [
+          "NV-02",
+          false
+        ],
+        "NY 40.603827 -73.747760": [
+          "NY-05",
+          false
+        ],
+        "NY 40.707381 -74.011639": [
+          "NY-10",
+          false
+        ],
+        "NY 40.730114 -73.997854": [
+          "NY-10",
+          false
+        ],
+        "NY 40.747834 -73.991104": [
+          "NY-12",
+          false
+        ],
+        "NY 40.749132 -73.993872": [
+          "NY-12",
+          false
+        ],
+        "NY 40.755973 -73.990623": [
+          "NY-12",
+          false
+        ],
+        "NY 40.757583 -73.982199": [
+          "NY-12",
+          false
+        ],
+        "NY 40.793260 -73.951771": [
+          "NY-13",
+          true
+        ],
+        "NY 40.805481 -73.965245": [
+          "NY-13",
+          true
+        ],
+        "NY 40.808091 -73.961949": [
+          "NY-13",
+          false
+        ],
+        "NY 40.817705 -73.957151": [
+          "NY-13",
+          false
+        ],
+        "NY 40.841368 -73.940598": [
+          "NY-13",
+          false
+        ],
+        "NY 42.437689 -76.462899": [
+          "NY-19",
+          false
+        ],
+        "NY 42.640479 -73.860437": [
+          "NY-20",
+          false
+        ],
+        "NY 43.044343 -76.149657": [
+          "NY-22",
+          false
+        ],
+        "NY 43.226989 -77.362065": [
+          "NY-24",
+          false
+        ],
+        "NY 44.692940 -73.466732": [
+          "NY-21",
+          false
+        ],
+        "OH 39.246716 -84.446368": [
+          "OH-01",
+          true
+        ],
+        "OH 39.769968 -84.097402": [
+          "OH-10",
+          false
+        ],
+        "OH 39.999752 -83.034573": [
+          "OH-03",
+          false
+        ],
+        "OH 40.082812 -82.940773": [
+          "OH-03",
+          false
+        ],
+        "OH 41.407397 -81.873901": [
+          "OH-07",
+          false
+        ],
+        "OH 41.412762 -81.868058": [
+          "OH-07",
+          false
+        ],
+        "OH 41.421266 -81.864841": [
+          "OH-07",
+          false
+        ],
+        "OH 41.464420 -81.515749": [
+          "OH-11",
+          false
+        ],
+        "OH 41.501695 -81.675519": [
+          "OH-11",
+          false
+        ],
+        "OH 41.505217 -81.609706": [
+          "OH-11",
+          false
+        ],
+        "OK 35.209209 -97.444008": [
+          "OK-04",
+          false
+        ],
+        "OK 35.210212 -97.445422": [
+          "OK-04",
+          false
+        ],
+        "OK 35.473041 -97.516182": [
+          "OK-05",
+          false
+        ],
+        "OK 36.121965 -97.070683 {\"ne\":[36.1231969302915,-97.0694522197085],\"sw\":[36.1204989697085,-97.0721501802915]}": [
+          "OK-03",
+          false
+        ],
+        "OR 44.045566 -123.069916": [
+          "OR-04",
+          false
+        ],
+        "OR 44.564537 -123.273136": [
+          "OR-04",
+          false
+        ],
+        "OR 45.320952 -122.772919": [
+          "OR-06",
+          false
+        ],
+        "OR 45.426856 -123.806013": [
+          "OR-01",
+          false
+        ],
+        "OR 45.497843 -122.675975": [
+          "OR-01",
+          false
+        ],
+        "PA 39.952954 -75.192801": [
+          "PA-03",
+          false
+        ],
+        "PA 39.953771 -75.186815": [
+          "PA-03",
+          false
+        ],
+        "PA 40.104754 -75.333090": [
+          "PA-05",
+          false
+        ],
+        "PA 40.192540 -75.466685": [
+          "PA-04",
+          false
+        ],
+        "PA 40.420389 -80.063866": [
+          "PA-17",
+          true
+        ],
+        "PA 40.444568 -79.943705": [
+          "PA-12",
+          false
+        ],
+        "PA 40.450621 -80.018807": [
+          "PA-12",
+          false
+        ],
+        "PA 40.508664 -75.783207": [
+          "PA-04",
+          false
+        ],
+        "PA 40.560359 -75.581205": [
+          "PA-07",
+          false
+        ],
+        "PA 40.796548 -77.862757": [
+          "PA-15",
+          false
+        ],
+        "RI 41.587827 -71.428842": [
+          "RI-02",
+          false
+        ],
+        "RI 41.826171 -71.404528": [
+          "RI-01",
+          false
+        ],
+        "SC 34.679374 -82.835127": [
+          "SC-03",
+          false
+        ],
+        "SD 42.529636 -96.491131": [
+          "SD-00",
+          false
+        ],
+        "SD 43.495732 -96.777164": [
+          "SD-00",
+          false
+        ],
+        "SD 44.076435 -103.208257": [
+          "SD-00",
+          false
+        ],
+        "TN 35.379502 -86.236501": [
+          "TN-04",
+          false
+        ],
+        "TN 35.379502 -86.237082": [
+          "TN-04",
+          false
+        ],
+        "TN 35.379502 -86.237122": [
+          "TN-04",
+          false
+        ],
+        "TN 36.149915 -86.800692": [
+          "TN-07",
+          false
+        ],
+        "TX 26.302626 -98.170143": [
+          "TX-15",
+          false
+        ],
+        "TX 27.712751 -97.323388": [
+          "TX-27",
+          false
+        ],
+        "TX 29.388275 -98.404620": [
+          "TX-28",
+          false
+        ],
+        "TX 29.442593 -98.613904": [
+          "TX-20",
+          false
+        ],
+        "TX 29.552900 -95.093400": [
+          "TX-36",
+          false
+        ],
+        "TX 29.574495 -95.109723": [
+          "TX-36",
+          false
+        ],
+        "TX 29.603628 -95.144000": [
+          "TX-36",
+          false
+        ],
+        "TX 29.604145 -95.147224": [
+          "TX-36",
+          false
+        ],
+        "TX 29.626638 -95.610614": [
+          "TX-22",
+          false
+        ],
+        "TX 29.703629 -95.402895": [
+          "TX-09",
+          false
+        ],
+        "TX 29.720622 -95.393747": [
+          "TX-07",
+          true
+        ],
+        "TX 29.733910 -95.476442": [
+          "TX-07",
+          false
+        ],
+        "TX 29.757626 -95.368149": [
+          "TX-18",
+          false
+        ],
+        "TX 29.759758 -95.367620": [
+          "TX-18",
+          false
+        ],
+        "TX 29.768859 -95.854231": [
+          "TX-22",
+          false
+        ],
+        "TX 29.951345 -95.725365": [
+          "TX-08",
+          false
+        ],
+        "TX 29.982070 -95.422399": [
+          "TX-18",
+          false
+        ],
+        "TX 30.015713 -95.587001": [
+          "TX-38",
+          false
+        ],
+        "TX 30.286507 -97.738490": [
+          "TX-37",
+          false
+        ],
+        "TX 30.404256 -97.721086": [
+          "TX-37",
+          false
+        ],
+        "TX 30.534150 -97.801798": [
+          "TX-31",
+          false
+        ],
+        "TX 30.609645 -96.339592 {\"ne\":[30.6109934802915,-96.33824311970848],\"sw\":[30.6082955197085,-96.34094108029149]}": [
+          "TX-10",
+          false
+        ],
+        "TX 30.610265 -96.371882": [
+          "TX-10",
+          false
+        ],
+        "TX 30.618991 -96.300121": [
+          "TX-10",
+          false
+        ],
+        "TX 31.334630 -104.822404": [
+          "TX-23",
+          false
+        ],
+        "TX 32.729159 -97.115172": [
+          "TX-25",
+          false
+        ],
+        "TX 32.861896 -96.851484": [
+          "TX-24",
+          true
+        ],
+        "TX 33.039283 -97.148304": [
+          "TX-26",
+          false
+        ],
+        "TX 33.087747 -96.819644": [
+          "TX-04",
+          false
+        ],
+        "TX 33.210718 -97.147262": [
+          "TX-13",
+          false
+        ],
+        "UT 40.764484 -111.850364": [
+          "UT-01",
+          false
+        ],
+        "UT 40.765010 -111.848030": [
+          "UT-01",
+          false
+        ],
+        "VA 37.011852 -76.407625": [
+          "VA-03",
+          false
+        ],
+        "VA 37.054319 -76.408466": [
+          "VA-03",
+          false
+        ],
+        "VA 37.089885 -76.480708": [
+          "VA-03",
+          false
+        ],
+        "VA 37.091168 -76.380225": [
+          "VA-03",
+          false
+        ],
+        "VA 37.204043 -80.410036": [
+          "VA-09",
+          false
+        ],
+        "VA 37.232777 -80.420721": [
+          "VA-09",
+          false
+        ],
+        "VA 37.235554 -77.417734": [
+          "VA-04",
+          false
+        ],
+        "VA 37.281417 -76.714160": [
+          "VA-01",
+          false
+        ],
+        "VA 37.281996 -79.967613": [
+          "VA-06",
+          false
+        ],
+        "VA 37.572734 -77.539995": [
+          "VA-04",
+          true
+        ],
+        "VA 38.629440 -77.279563": [
+          "VA-07",
+          false
+        ],
+        "VA 38.763040 -77.390251": [
+          "VA-10",
+          false
+        ],
+        "VA 38.806475 -77.057555": [
+          "VA-08",
+          false
+        ],
+        "VA 38.806607 -77.058572": [
+          "VA-08",
+          false
+        ],
+        "VA 38.816929 -77.039803": [
+          "VA-08",
+          true
+        ],
+        "VA 38.834399 -77.304408": [
+          "VA-11",
+          false
+        ],
+        "VA 38.861195 -77.049364": [
+          "VA-08",
+          false
+        ],
+        "VA 38.865734 -77.366522": [
+          "VA-11",
+          false
+        ],
+        "VA 38.866260 -77.094908": [
+          "VA-08",
+          false
+        ],
+        "VA 38.871998 -77.264549": [
+          "VA-11",
+          false
+        ],
+        "VA 38.876178 -77.442226": [
+          "VA-11",
+          false
+        ],
+        "VA 38.881115 -77.111629": [
+          "VA-08",
+          false
+        ],
+        "VA 38.882208 -77.115792": [
+          "VA-08",
+          false
+        ],
+        "VA 38.883657 -77.116664": [
+          "VA-08",
+          false
+        ],
+        "VA 38.886421 -77.440111": [
+          "VA-11",
+          false
+        ],
+        "VA 38.886918 -77.094956": [
+          "VA-08",
+          false
+        ],
+        "VA 38.887600 -77.094895": [
+          "VA-08",
+          false
+        ],
+        "VA 38.890259 -77.446926": [
+          "VA-11",
+          false
+        ],
+        "VA 38.893876 -77.068403": [
+          "VA-08",
+          true
+        ],
+        "VA 38.894501 -77.075589": [
+          "VA-08",
+          false
+        ],
+        "VA 38.894615 -77.074752": [
+          "VA-08",
+          false
+        ],
+        "VA 38.897358 -77.070756": [
+          "VA-08",
+          false
+        ],
+        "VA 38.911118 -77.222417": [
+          "VA-11",
+          false
+        ],
+        "VA 38.913429 -77.222860": [
+          "VA-11",
+          false
+        ],
+        "VA 38.922252 -77.233564": [
+          "VA-11",
+          false
+        ],
+        "VA 38.922681 -77.221859": [
+          "VA-11",
+          false
+        ],
+        "VA 38.923126 -77.232817": [
+          "VA-11",
+          false
+        ],
+        "VA 38.923273 -77.231063": [
+          "VA-11",
+          false
+        ],
+        "VA 38.923592 -77.206913": [
+          "VA-11",
+          false
+        ],
+        "VA 38.924602 -77.227954": [
+          "VA-11",
+          false
+        ],
+        "VA 38.924872 -77.234729": [
+          "VA-11",
+          false
+        ],
+        "VA 38.929609 -77.216565": [
+          "VA-11",
+          false
+        ],
+        "VA 38.942096 -77.332212": [
+          "VA-11",
+          false
+        ],
+        "VA 38.947079 -77.329658": [
+          "VA-11",
+          false
+        ],
+        "VA 38.949245 -77.428280": [
+          "VA-11",
+          false
+        ],
+        "VA 38.953312 -77.403316": [
+          "VA-11",
+          false
+        ],
+        "VA 38.954090 -77.428415": [
+          "VA-11",
+          true
+        ],
+        "VA 38.955087 -77.357267": [
+          "VA-11",
+          false
+        ],
+        "VA 38.955454 -77.356424": [
+          "VA-11",
+          false
+        ],
+        "VA 38.957826 -77.423305": [
+          "VA-11",
+          false
+        ],
+        "VA 38.958646 -77.358688": [
+          "VA-11",
+          false
+        ],
+        "VA 38.958937 -77.355528": [
+          "VA-11",
+          false
+        ],
+        "VA 38.985743 -77.473231": [
+          "VA-10",
+          false
+        ],
+        "VA 39.110619 -77.562932": [
+          "VA-10",
+          false
+        ],
+        "VA 39.113721 -77.563519": [
+          "VA-10",
+          false
+        ],
+        "WA 46.730415 -117.158193 {\"ne\":[46.7320086302915,-117.1568180697085],\"sw\":[46.7293106697085,-117.1595160302915]}": [
+          "WA-05",
+          false
+        ],
+        "WA 47.015537 -122.876965": [
+          "WA-10",
+          false
+        ],
+        "WA 47.552573 -122.326929": [
+          "WA-07",
+          false
+        ],
+        "WA 47.660077 -122.315064": [
+          "WA-07",
+          false
+        ],
+        "WA 47.665421 -117.281465": [
+          "WA-05",
+          false
+        ],
+        "WA 47.800729 -122.316913": [
+          "WA-01",
+          false
+        ],
+        "WA 47.811125 -122.381236": [
+          "WA-02",
+          false
+        ],
+        "WA 47.939031 -122.282130": [
+          "WA-02",
+          false
+        ],
+        "WA 47.939634 -122.278333": [
+          "WA-02",
+          false
+        ],
+        "WI 42.983536 -87.965488": [
+          "WI-04",
+          true
+        ],
+        "WI 43.068691 -89.400867": [
+          "WI-02",
+          false
+        ],
+        "WI 44.954476 -89.734370": [
+          "WI-07",
+          false
+        ],
+        "WV 39.431309 -80.194085": [
+          "WV-02",
+          false
+        ],
+        "WV 39.446957 -80.154092": [
+          "WV-02",
+          false
+        ]
+      },
+      "sha256": "d208eb85382ea93e2ccee7bb6f927729565616cc70e5ed2dd0294f4f1b99fc92"
+    },
+    "120": {
+      "points": {
+        "AK 61.188127 -149.874051": [
+          "AK-00",
+          false
+        ],
+        "AL 32.604705 -85.482804": [
+          "AL-03",
+          false
+        ],
+        "AL 32.605396 -85.481424": [
+          "AL-03",
+          false
+        ],
+        "AL 33.250176 -86.579685": [
+          "AL-06",
+          false
+        ],
+        "AL 33.505620 -86.799078": [
+          "AL-07",
+          false
+        ],
+        "AL 34.646600 -86.674500": [
+          "AL-05",
+          false
+        ],
+        "AL 34.674168 -86.743217": [
+          "AL-05",
+          false
+        ],
+        "AL 34.701161 -86.601450": [
+          "AL-05",
+          false
+        ],
+        "AL 34.712299 -86.684841": [
+          "AL-05",
+          false
+        ],
+        "AL 34.720638 -86.677782": [
+          "AL-05",
+          false
+        ],
+        "AL 34.725161 -86.640471 {\"ne\":[34.7349952,-86.63336869999999],\"sw\":[34.7162434,-86.64835339999999]}": [
+          "AL-05",
+          false
+        ],
+        "AL 34.725208 -86.686511": [
+          "AL-05",
+          false
+        ],
+        "AL 34.735586 -86.685919": [
+          "AL-05",
+          false
+        ],
+        "AL 34.745251 -86.673099": [
+          "AL-05",
+          false
+        ],
+        "AL 34.849709 -87.512679": [
+          "AL-04",
+          false
+        ],
+        "AL 34.980079 -86.807774": [
+          "AL-05",
+          false
+        ],
+        "AR 34.240634 -92.018683": [
+          "AR-04",
+          false
+        ],
+        "AR 34.815310 -92.210895": [
+          "AR-02",
+          false
+        ],
+        "AZ 32.232733 -110.957137": [
+          "AZ-07",
+          false
+        ],
+        "AZ 32.232804 -110.959399": [
+          "AZ-07",
+          false
+        ],
+        "AZ 32.264410 -110.946089": [
+          "AZ-07",
+          true
+        ],
+        "AZ 33.423671 -111.940073": [
+          "AZ-04",
+          false
+        ],
+        "AZ 33.637753 -111.884988": [
+          "AZ-01",
+          false
+        ],
+        "AZ 33.648528 -111.897596": [
+          "AZ-01",
+          false
+        ],
+        "AZ 35.193348 -111.656567": [
+          "AZ-02",
+          false
+        ],
+        "AZ 35.202155 -111.662482": [
+          "AZ-02",
+          false
+        ],
+        "CA 32.818870 -117.183303": [
+          "CA-50",
+          false
+        ],
+        "CA 32.831669 -116.989145": [
+          "CA-50",
+          true
+        ],
+        "CA 32.869133 -117.248920": [
+          "CA-50",
+          false
+        ],
+        "CA 32.881699 -117.235231": [
+          "CA-49",
+          false
+        ],
+        "CA 32.897238 -117.195686": [
+          "CA-50",
+          false
+        ],
+        "CA 32.904539 -117.191792": [
+          "CA-50",
+          false
+        ],
+        "CA 33.020537 -117.104997": [
+          "CA-49",
+          false
+        ],
+        "CA 33.632196 -117.732592": [
+          "CA-47",
+          false
+        ],
+        "CA 33.657142 -117.736207": [
+          "CA-47",
+          false
+        ],
+        "CA 33.657950 -117.738489": [
+          "CA-47",
+          false
+        ],
+        "CA 33.661649 -117.759843": [
+          "CA-47",
+          false
+        ],
+        "CA 33.830818 -118.148973": [
+          "CA-42",
+          true
+        ],
+        "CA 33.895523 -118.410619": [
+          "CA-36",
+          false
+        ],
+        "CA 33.913560 -118.378748": [
+          "CA-36",
+          true
+        ],
+        "CA 33.915646 -118.382382": [
+          "CA-36",
+          false
+        ],
+        "CA 33.918304 -118.402570": [
+          "CA-36",
+          false
+        ],
+        "CA 33.919401 -118.390099": [
+          "CA-36",
+          false
+        ],
+        "CA 33.920859 -118.328001": [
+          "CA-43",
+          false
+        ],
+        "CA 33.928288 -118.385118": [
+          "CA-36",
+          false
+        ],
+        "CA 34.051363 -118.256357": [
+          "CA-34",
+          false
+        ],
+        "CA 34.052942 -118.251191": [
+          "CA-34",
+          false
+        ],
+        "CA 34.059157 -118.442675": [
+          "CA-36",
+          true
+        ],
+        "CA 34.075171 -118.438493": [
+          "CA-36",
+          false
+        ],
+        "CA 34.126158 -118.214139": [
+          "CA-34",
+          false
+        ],
+        "CA 34.127146 -117.923042": [
+          "CA-31",
+          false
+        ],
+        "CA 34.138363 -118.124814": [
+          "CA-28",
+          false
+        ],
+        "CA 34.148865 -118.161746": [
+          "CA-30",
+          true
+        ],
+        "CA 34.152476 -118.079630": [
+          "CA-28",
+          false
+        ],
+        "CA 34.196700 -118.175884": [
+          "CA-28",
+          false
+        ],
+        "CA 34.416282 -119.846415": [
+          "CA-24",
+          false
+        ],
+        "CA 34.418124 -119.692211": [
+          "CA-24",
+          false
+        ],
+        "CA 34.432365 -119.862830": [
+          "CA-24",
+          false
+        ],
+        "CA 34.636467 -120.617220 {\"ne\":[34.6382993302915,-120.6133376],\"sw\":[34.6356013697085,-120.6214277]}": [
+          "CA-24",
+          false
+        ],
+        "CA 34.823701 -118.263495": [
+          "CA-20",
+          false
+        ],
+        "CA 34.951899 -117.887893": [
+          "CA-20",
+          false
+        ],
+        "CA 37.124771 -121.647707": [
+          "CA-18",
+          false
+        ],
+        "CA 37.340260 -121.881806": [
+          "CA-18",
+          false
+        ],
+        "CA 37.340821 -121.889673": [
+          "CA-18",
+          false
+        ],
+        "CA 37.353378 -122.106613": [
+          "CA-16",
+          false
+        ],
+        "CA 37.379701 -121.961596": [
+          "CA-17",
+          false
+        ],
+        "CA 37.386286 -122.051404": [
+          "CA-16",
+          true
+        ],
+        "CA 37.387872 -122.050589": [
+          "CA-16",
+          true
+        ],
+        "CA 37.411511 -122.145040": [
+          "CA-16",
+          false
+        ],
+        "CA 37.412304 -121.949462": [
+          "CA-17",
+          false
+        ],
+        "CA 37.415200 -122.063600": [
+          "CA-16",
+          false
+        ],
+        "CA 37.426784 -122.103876": [
+          "CA-16",
+          false
+        ],
+        "CA 37.428139 -122.170081 {\"ne\":[37.4290869302915,-122.1691092697085],\"sw\":[37.4263889697085,-122.1718072302915]}": [
+          "CA-16",
+          false
+        ],
+        "CA 37.659690 -121.899390": [
+          "CA-14",
+          false
+        ],
+        "CA 37.665402 -121.838383": [
+          "CA-14",
+          false
+        ],
+        "CA 37.761214 -122.416074": [
+          "CA-11",
+          false
+        ],
+        "CA 37.780526 -122.390527": [
+          "CA-11",
+          false
+        ],
+        "CA 37.871886 -122.260350": [
+          "CA-12",
+          false
+        ],
+        "CA 37.873453 -122.301850": [
+          "CA-12",
+          false
+        ],
+        "CA 38.538514 -121.765107": [
+          "CA-04",
+          false
+        ],
+        "CA 38.542927 -121.731111": [
+          "CA-08",
+          true
+        ],
+        "CO 37.938172 -107.821703": [
+          "CO-03",
+          false
+        ],
+        "CO 38.896738 -104.862647": [
+          "CO-05",
+          false
+        ],
+        "CO 39.496420 -105.106650": [
+          "CO-07",
+          false
+        ],
+        "CO 39.565069 -104.857319": [
+          "CO-04",
+          true
+        ],
+        "CO 39.580335 -105.133667": [
+          "CO-06",
+          false
+        ],
+        "CO 39.582361 -104.837507": [
+          "CO-06",
+          false
+        ],
+        "CO 39.605030 -104.895459": [
+          "CO-06",
+          false
+        ],
+        "CO 39.606999 -104.898139": [
+          "CO-06",
+          false
+        ],
+        "CO 39.657387 -104.835338": [
+          "CO-06",
+          false
+        ],
+        "CO 39.710670 -105.120557": [
+          "CO-07",
+          false
+        ],
+        "CO 39.749019 -105.216910": [
+          "CO-07",
+          false
+        ],
+        "CO 39.751138 -105.222282": [
+          "CO-07",
+          false
+        ],
+        "CO 39.780832 -105.232990": [
+          "CO-07",
+          false
+        ],
+        "CO 39.790999 -105.139803": [
+          "CO-07",
+          false
+        ],
+        "CO 39.798733 -105.066077": [
+          "CO-07",
+          false
+        ],
+        "CO 39.970775 -105.112624": [
+          "CO-02",
+          false
+        ],
+        "CO 40.013257 -105.251623": [
+          "CO-02",
+          false
+        ],
+        "CO 40.013544 -105.253651": [
+          "CO-02",
+          false
+        ],
+        "CO 40.016202 -105.231530": [
+          "CO-02",
+          false
+        ],
+        "CO 40.031123 -105.246028": [
+          "CO-02",
+          false
+        ],
+        "CO 40.143381 -105.123695": [
+          "CO-02",
+          false
+        ],
+        "CO 40.446116 -104.996345": [
+          "CO-04",
+          false
+        ],
+        "CT 41.031374 -73.549881": [
+          "CT-04",
+          false
+        ],
+        "CT 41.262048 -73.067489": [
+          "CT-03",
+          false
+        ],
+        "CT 41.321469 -72.929067": [
+          "CT-03",
+          false
+        ],
+        "DC 38.883100 -77.016300": [
+          "DC-98",
+          false
+        ],
+        "DC 38.883635 -77.015259": [
+          "DC-98",
+          false
+        ],
+        "DC 38.888739 -77.000500": [
+          "DC-98",
+          false
+        ],
+        "DC 38.897296 -77.043779": [
+          "DC-98",
+          false
+        ],
+        "DC 38.897394 -77.019002": [
+          "DC-98",
+          false
+        ],
+        "DC 38.897407 -77.032036": [
+          "DC-98",
+          false
+        ],
+        "DC 38.902468 -77.044718": [
+          "DC-98",
+          false
+        ],
+        "DC 38.903795 -77.029967": [
+          "DC-98",
+          false
+        ],
+        "DC 38.903799 -77.038435": [
+          "DC-98",
+          false
+        ],
+        "DC 38.905177 -77.058178": [
+          "DC-98",
+          false
+        ],
+        "DC 38.910169 -77.045149": [
+          "DC-98",
+          false
+        ],
+        "DC 38.915028 -77.044930": [
+          "DC-98",
+          false
+        ],
+        "DC 38.922493 -77.021174": [
+          "DC-98",
+          false
+        ],
+        "DC 38.932943 -76.996861": [
+          "DC-98",
+          false
+        ],
+        "DC 38.939050 -77.087564": [
+          "DC-98",
+          false
+        ],
+        "DE 39.243687 -75.747003": [
+          "DE-00",
+          false
+        ],
+        "FL 27.391174 -82.545630": [
+          "FL-16",
+          true
+        ],
+        "FL 27.891800 -82.721572": [
+          "FL-13",
+          false
+        ],
+        "FL 27.953795 -82.524080": [
+          "FL-14",
+          false
+        ],
+        "FL 28.014096 -80.633102": [
+          "FL-08",
+          false
+        ],
+        "FL 28.290731 -81.371043": [
+          "FL-09",
+          false
+        ],
+        "FL 28.328932 -80.737881": [
+          "FL-08",
+          false
+        ],
+        "FL 28.430798 -80.765565": [
+          "FL-08",
+          false
+        ],
+        "FL 28.507658 -80.675719": [
+          "FL-08",
+          false
+        ],
+        "FL 28.514851 -80.669602": [
+          "FL-08",
+          false
+        ],
+        "FL 28.526082 -80.819850": [
+          "FL-08",
+          false
+        ],
+        "FL 28.572900 -80.649000": [
+          "FL-08",
+          false
+        ],
+        "FL 28.602332 -81.203748": [
+          "FL-08",
+          false
+        ],
+        "FL 28.689333 -81.262173": [
+          "FL-07",
+          false
+        ],
+        "FL 28.955942 -80.843696": [
+          "FL-07",
+          false
+        ],
+        "FL 29.192863 -81.052921": [
+          "FL-06",
+          false
+        ],
+        "FL 29.649225 -82.341993": [
+          "FL-03",
+          false
+        ],
+        "FL 29.717483 -82.357057": [
+          "FL-03",
+          false
+        ],
+        "FL 29.779180 -82.474920": [
+          "FL-03",
+          false
+        ],
+        "FL 29.797307 -81.263444": [
+          "FL-06",
+          false
+        ],
+        "FL 30.404728 -86.607524": [
+          "FL-01",
+          false
+        ],
+        "GA 33.746664 -84.409706": [
+          "GA-05",
+          false
+        ],
+        "GA 33.770574 -84.293824": [
+          "GA-05",
+          false
+        ],
+        "GA 33.779851 -84.400163": [
+          "GA-05",
+          false
+        ],
+        "GA 33.780362 -84.399988": [
+          "GA-05",
+          false
+        ],
+        "GA 33.789706 -84.325489": [
+          "GA-05",
+          false
+        ],
+        "GA 33.886775 -84.257709": [
+          "GA-04",
+          false
+        ],
+        "GA 33.969068 -84.263485": [
+          "GA-07",
+          false
+        ],
+        "IA 41.552296 -90.496823": [
+          "IA-01",
+          false
+        ],
+        "IA 41.593947 -90.575371": [
+          "IA-01",
+          false
+        ],
+        "IA 41.661897 -91.536492": [
+          "IA-01",
+          false
+        ],
+        "ID 43.603023 -116.204666": [
+          "ID-02",
+          false
+        ],
+        "IL 40.093406 -88.325327": [
+          "IL-13",
+          false
+        ],
+        "IL 40.108361 -88.228213": [
+          "IL-13",
+          false
+        ],
+        "IL 40.116925 -88.228720": [
+          "IL-13",
+          false
+        ],
+        "IL 41.567294 -88.269794": [
+          "IL-14",
+          false
+        ],
+        "IL 41.884531 -87.623846": [
+          "IL-07",
+          false
+        ],
+        "IL 41.884933 -87.624553": [
+          "IL-07",
+          false
+        ],
+        "IL 41.898279 -87.618138": [
+          "IL-05",
+          false
+        ],
+        "IL 42.045026 -88.044131": [
+          "IL-08",
+          false
+        ],
+        "IL 42.049839 -87.679318": [
+          "IL-09",
+          false
+        ],
+        "IN 38.351675 -85.941577": [
+          "IN-09",
+          false
+        ],
+        "IN 39.153302 -86.535336": [
+          "IN-09",
+          false
+        ],
+        "IN 39.784991 -86.234908": [
+          "IN-07",
+          false
+        ],
+        "IN 39.867850 -86.265940": [
+          "IN-07",
+          false
+        ],
+        "IN 39.912272 -85.841920": [
+          "IN-06",
+          false
+        ],
+        "IN 40.422814 -86.910672": [
+          "IN-04",
+          false
+        ],
+        "IN 40.458870 -86.931731": [
+          "IN-04",
+          false
+        ],
+        "IN 41.705056 -86.234068": [
+          "IN-02",
+          false
+        ],
+        "IN 41.724467 -85.988528": [
+          "IN-02",
+          false
+        ],
+        "KS 37.715749 -97.296632": [
+          "KS-04",
+          false
+        ],
+        "KS 39.014523 -95.764289": [
+          "KS-02",
+          false
+        ],
+        "LA 30.217181 -92.018979": [
+          "LA-03",
+          false
+        ],
+        "LA 30.374032 -91.100163": [
+          "LA-06",
+          false
+        ],
+        "LA 32.525101 -92.713301 {\"ne\":[32.543469,-92.6819249],\"sw\":[32.506136,-92.738232]}": [
+          "LA-05",
+          false
+        ],
+        "MA 41.541625 -70.646022": [
+          "MA-09",
+          false
+        ],
+        "MA 42.190283 -71.539349": [
+          "MA-02",
+          true
+        ],
+        "MA 42.224131 -70.758466": [
+          "MA-09",
+          false
+        ],
+        "MA 42.320072 -72.639090": [
+          "MA-02",
+          false
+        ],
+        "MA 42.335740 -71.104922": [
+          "MA-07",
+          false
+        ],
+        "MA 42.339083 -71.099096": [
+          "MA-07",
+          false
+        ],
+        "MA 42.339852 -71.089722": [
+          "MA-07",
+          false
+        ],
+        "MA 42.349404 -71.100465": [
+          "MA-07",
+          false
+        ],
+        "MA 42.358958 -71.093453": [
+          "MA-07",
+          false
+        ],
+        "MA 42.362487 -71.069835": [
+          "MA-08",
+          false
+        ],
+        "MA 42.369868 -71.112054": [
+          "MA-05",
+          true
+        ],
+        "MA 42.382052 -71.126809": [
+          "MA-05",
+          false
+        ],
+        "MA 42.399557 -71.124906": [
+          "MA-07",
+          false
+        ],
+        "MA 42.485248 -71.191961": [
+          "MA-06",
+          false
+        ],
+        "MA 42.495076 -71.416417": [
+          "MA-03",
+          false
+        ],
+        "MA 42.527831 -71.265081": [
+          "MA-03",
+          false
+        ],
+        "MA 42.559871 -71.432850": [
+          "MA-03",
+          false
+        ],
+        "MA 42.649163 -71.315940": [
+          "MA-03",
+          false
+        ],
+        "MD 38.835913 -76.861826": [
+          "MD-05",
+          false
+        ],
+        "MD 38.947849 -76.948552": [
+          "MD-04",
+          false
+        ],
+        "MD 38.968837 -76.929998": [
+          "MD-04",
+          false
+        ],
+        "MD 38.974463 -76.554517": [
+          "MD-03",
+          false
+        ],
+        "MD 38.981796 -76.629425": [
+          "MD-05",
+          false
+        ],
+        "MD 38.985394 -76.939504": [
+          "MD-04",
+          false
+        ],
+        "MD 38.991045 -76.828640": [
+          "MD-04",
+          false
+        ],
+        "MD 38.992128 -76.827359": [
+          "MD-04",
+          false
+        ],
+        "MD 38.996900 -76.852200": [
+          "MD-04",
+          false
+        ],
+        "MD 39.008272 -76.896752": [
+          "MD-04",
+          false
+        ],
+        "MD 39.064435 -77.117605": [
+          "MD-08",
+          false
+        ],
+        "MD 39.066772 -77.153869": [
+          "MD-08",
+          false
+        ],
+        "MD 39.069300 -77.049493": [
+          "MD-08",
+          false
+        ],
+        "MD 39.096709 -77.263331": [
+          "MD-08",
+          false
+        ],
+        "MD 39.149379 -76.904726": [
+          "MD-03",
+          false
+        ],
+        "MD 39.150133 -77.208858": [
+          "MD-06",
+          false
+        ],
+        "MD 39.160969 -76.899810": [
+          "MD-03",
+          false
+        ],
+        "MD 39.175483 -76.881272": [
+          "MD-03",
+          false
+        ],
+        "MD 39.178050 -76.848311": [
+          "MD-03",
+          false
+        ],
+        "MD 39.181983 -76.804352": [
+          "MD-03",
+          false
+        ],
+        "MD 39.195454 -77.258665": [
+          "MD-06",
+          false
+        ],
+        "MD 39.201901 -77.260882": [
+          "MD-06",
+          false
+        ],
+        "MD 39.256274 -76.716320": [
+          "MD-07",
+          false
+        ],
+        "MD 39.286796 -76.605067": [
+          "MD-07",
+          false
+        ],
+        "MD 39.329016 -76.618029": [
+          "MD-07",
+          false
+        ],
+        "MD 39.332732 -76.623356": [
+          "MD-07",
+          true
+        ],
+        "MD 39.610062 -75.865020": [
+          "MD-01",
+          false
+        ],
+        "ME 43.821863 -69.953545": [
+          "ME-01",
+          false
+        ],
+        "ME 44.902684 -68.671052": [
+          "ME-02",
+          false
+        ],
+        "MI 42.275639 -83.743097": [
+          "MI-06",
+          false
+        ],
+        "MI 42.277515 -83.734231": [
+          "MI-06",
+          false
+        ],
+        "MI 42.379112 -83.372692": [
+          "MI-12",
+          false
+        ],
+        "MI 42.473232 -83.225332": [
+          "MI-12",
+          false
+        ],
+        "MI 42.527215 -83.181204": [
+          "MI-11",
+          false
+        ],
+        "MI 42.729791 -84.479734": [
+          "MI-07",
+          false
+        ],
+        "MN 44.974637 -93.224258": [
+          "MN-05",
+          false
+        ],
+        "MN 44.975127 -93.226998": [
+          "MN-05",
+          false
+        ],
+        "MN 45.085511 -93.048571": [
+          "MN-04",
+          false
+        ],
+        "MN 45.100887 -93.266619": [
+          "MN-05",
+          false
+        ],
+        "MO 38.648631 -90.313569": [
+          "MO-01",
+          false
+        ],
+        "MS 30.295180 -89.380359": [
+          "MS-04",
+          false
+        ],
+        "MS 30.365200 -89.600300": [
+          "MS-04",
+          false
+        ],
+        "MS 33.458442 -88.794625": [
+          "MS-03",
+          false
+        ],
+        "MT 46.885685 -114.035310": [
+          "MT-01",
+          false
+        ],
+        "MT 47.307879 -114.116021": [
+          "MT-01",
+          false
+        ],
+        "NC 35.478892 -80.890627": [
+          "NC-14",
+          false
+        ],
+        "NC 35.901784 -78.853084": [
+          "NC-04",
+          false
+        ],
+        "NC 36.006797 -78.924616": [
+          "NC-04",
+          false
+        ],
+        "NC 36.087289 -80.239799": [
+          "NC-10",
+          false
+        ],
+        "NE 41.237960 -96.020231": [
+          "NE-02",
+          false
+        ],
+        "NE 42.241186 -96.475697": [
+          "NE-03",
+          false
+        ],
+        "NH 43.082528 -70.809589": [
+          "NH-01",
+          false
+        ],
+        "NH 43.700848 -72.288254": [
+          "NH-02",
+          false
+        ],
+        "NJ 40.348847 -74.663474": [
+          "NJ-12",
+          false
+        ],
+        "NM 32.272732 -106.746937": [
+          "NM-02",
+          false
+        ],
+        "NM 32.278844 -106.753957": [
+          "NM-02",
+          false
+        ],
+        "NM 32.321885 -106.732212": [
+          "NM-02",
+          false
+        ],
+        "NM 35.083385 -106.650888": [
+          "NM-01",
+          false
+        ],
+        "NV 36.117152 -115.157440": [
+          "NV-01",
+          false
+        ],
+        "NV 39.546782 -119.820635": [
+          "NV-02",
+          false
+        ],
+        "NY 40.603827 -73.747760": [
+          "NY-05",
+          false
+        ],
+        "NY 40.707381 -74.011639": [
+          "NY-10",
+          false
+        ],
+        "NY 40.730114 -73.997854": [
+          "NY-10",
+          false
+        ],
+        "NY 40.747834 -73.991104": [
+          "NY-12",
+          false
+        ],
+        "NY 40.749132 -73.993872": [
+          "NY-12",
+          false
+        ],
+        "NY 40.755973 -73.990623": [
+          "NY-12",
+          false
+        ],
+        "NY 40.757583 -73.982199": [
+          "NY-12",
+          false
+        ],
+        "NY 40.793260 -73.951771": [
+          "NY-13",
+          true
+        ],
+        "NY 40.805481 -73.965245": [
+          "NY-13",
+          true
+        ],
+        "NY 40.808091 -73.961949": [
+          "NY-13",
+          false
+        ],
+        "NY 40.817705 -73.957151": [
+          "NY-13",
+          false
+        ],
+        "NY 40.841368 -73.940598": [
+          "NY-13",
+          false
+        ],
+        "NY 42.437689 -76.462899": [
+          "NY-19",
+          false
+        ],
+        "NY 42.640479 -73.860437": [
+          "NY-20",
+          false
+        ],
+        "NY 43.044343 -76.149657": [
+          "NY-22",
+          false
+        ],
+        "NY 43.226989 -77.362065": [
+          "NY-24",
+          false
+        ],
+        "NY 44.692940 -73.466732": [
+          "NY-21",
+          false
+        ],
+        "OH 39.246716 -84.446368": [
+          "OH-08",
+          false
+        ],
+        "OH 39.769968 -84.097402": [
+          "OH-10",
+          false
+        ],
+        "OH 39.999752 -83.034573": [
+          "OH-03",
+          false
+        ],
+        "OH 40.082812 -82.940773": [
+          "OH-03",
+          false
+        ],
+        "OH 41.407397 -81.873901": [
+          "OH-07",
+          false
+        ],
+        "OH 41.412762 -81.868058": [
+          "OH-07",
+          false
+        ],
+        "OH 41.421266 -81.864841": [
+          "OH-07",
+          false
+        ],
+        "OH 41.464420 -81.515749": [
+          "OH-11",
+          false
+        ],
+        "OH 41.501695 -81.675519": [
+          "OH-11",
+          false
+        ],
+        "OH 41.505217 -81.609706": [
+          "OH-11",
+          false
+        ],
+        "OK 35.209209 -97.444008": [
+          "OK-04",
+          false
+        ],
+        "OK 35.210212 -97.445422": [
+          "OK-04",
+          false
+        ],
+        "OK 35.473041 -97.516182": [
+          "OK-05",
+          false
+        ],
+        "OK 36.121965 -97.070683 {\"ne\":[36.1231969302915,-97.0694522197085],\"sw\":[36.1204989697085,-97.0721501802915]}": [
+          "OK-03",
+          false
+        ],
+        "OR 44.045566 -123.069916": [
+          "OR-04",
+          false
+        ],
+        "OR 44.564537 -123.273136": [
+          "OR-04",
+          false
+        ],
+        "OR 45.320952 -122.772919": [
+          "OR-06",
+          false
+        ],
+        "OR 45.426856 -123.806013": [
+          "OR-01",
+          false
+        ],
+        "OR 45.497843 -122.675975": [
+          "OR-01",
+          false
+        ],
+        "PA 39.952954 -75.192801": [
+          "PA-03",
+          false
+        ],
+        "PA 39.953771 -75.186815": [
+          "PA-03",
+          false
+        ],
+        "PA 40.104754 -75.333090": [
+          "PA-05",
+          false
+        ],
+        "PA 40.192540 -75.466685": [
+          "PA-04",
+          false
+        ],
+        "PA 40.420389 -80.063866": [
+          "PA-17",
+          true
+        ],
+        "PA 40.444568 -79.943705": [
+          "PA-12",
+          false
+        ],
+        "PA 40.450621 -80.018807": [
+          "PA-12",
+          false
+        ],
+        "PA 40.508664 -75.783207": [
+          "PA-04",
+          false
+        ],
+        "PA 40.560359 -75.581205": [
+          "PA-07",
+          false
+        ],
+        "PA 40.796548 -77.862757": [
+          "PA-15",
+          false
+        ],
+        "RI 41.587827 -71.428842": [
+          "RI-02",
+          false
+        ],
+        "RI 41.826171 -71.404528": [
+          "RI-01",
+          false
+        ],
+        "SC 34.679374 -82.835127": [
+          "SC-03",
+          false
+        ],
+        "SD 42.529636 -96.491131": [
+          "SD-00",
+          false
+        ],
+        "SD 43.495732 -96.777164": [
+          "SD-00",
+          false
+        ],
+        "SD 44.076435 -103.208257": [
+          "SD-00",
+          false
+        ],
+        "TN 35.379502 -86.236501": [
+          "TN-04",
+          false
+        ],
+        "TN 35.379502 -86.237082": [
+          "TN-04",
+          false
+        ],
+        "TN 35.379502 -86.237122": [
+          "TN-04",
+          false
+        ],
+        "TN 36.149915 -86.800692": [
+          "TN-06",
+          false
+        ],
+        "TX 26.302626 -98.170143": [
+          "TX-15",
+          false
+        ],
+        "TX 27.712751 -97.323388": [
+          "TX-34",
+          false
+        ],
+        "TX 29.388275 -98.404620": [
+          "TX-35",
+          false
+        ],
+        "TX 29.442593 -98.613904": [
+          "TX-23",
+          false
+        ],
+        "TX 29.552900 -95.093400": [
+          "TX-36",
+          false
+        ],
+        "TX 29.574495 -95.109723": [
+          "TX-36",
+          false
+        ],
+        "TX 29.603628 -95.144000": [
+          "TX-36",
+          false
+        ],
+        "TX 29.604145 -95.147224": [
+          "TX-36",
+          false
+        ],
+        "TX 29.626638 -95.610614": [
+          "TX-22",
+          false
+        ],
+        "TX 29.703629 -95.402895": [
+          "TX-18",
+          false
+        ],
+        "TX 29.720622 -95.393747": [
+          "TX-07",
+          true
+        ],
+        "TX 29.733910 -95.476442": [
+          "TX-07",
+          false
+        ],
+        "TX 29.757626 -95.368149": [
+          "TX-18",
+          false
+        ],
+        "TX 29.759758 -95.367620": [
+          "TX-18",
+          false
+        ],
+        "TX 29.768859 -95.854231": [
+          "TX-22",
+          false
+        ],
+        "TX 29.951345 -95.725365": [
+          "TX-38",
+          false
+        ],
+        "TX 29.982070 -95.422399": [
+          "TX-29",
+          false
+        ],
+        "TX 30.015713 -95.587001": [
+          "TX-38",
+          false
+        ],
+        "TX 30.286507 -97.738490": [
+          "TX-37",
+          false
+        ],
+        "TX 30.404256 -97.721086": [
+          "TX-37",
+          false
+        ],
+        "TX 30.534150 -97.801798": [
+          "TX-17",
+          false
+        ],
+        "TX 30.609645 -96.339592 {\"ne\":[30.6109934802915,-96.33824311970848],\"sw\":[30.6082955197085,-96.34094108029149]}": [
+          "TX-10",
+          false
+        ],
+        "TX 30.610265 -96.371882": [
+          "TX-10",
+          false
+        ],
+        "TX 30.618991 -96.300121": [
+          "TX-10",
+          false
+        ],
+        "TX 31.334630 -104.822404": [
+          "TX-23",
+          false
+        ],
+        "TX 32.729159 -97.115172": [
+          "TX-06",
+          false
+        ],
+        "TX 32.861896 -96.851484": [
+          "TX-24",
+          true
+        ],
+        "TX 33.039283 -97.148304": [
+          "TX-26",
+          false
+        ],
+        "TX 33.087747 -96.819644": [
+          "TX-04",
+          false
+        ],
+        "TX 33.210718 -97.147262": [
+          "TX-13",
+          false
+        ],
+        "UT 40.764484 -111.850364": [
+          "UT-01",
+          false
+        ],
+        "UT 40.765010 -111.848030": [
+          "UT-01",
+          false
+        ],
+        "VA 37.011852 -76.407625": [
+          "VA-03",
+          false
+        ],
+        "VA 37.054319 -76.408466": [
+          "VA-03",
+          false
+        ],
+        "VA 37.089885 -76.480708": [
+          "VA-03",
+          false
+        ],
+        "VA 37.091168 -76.380225": [
+          "VA-03",
+          false
+        ],
+        "VA 37.204043 -80.410036": [
+          "VA-09",
+          false
+        ],
+        "VA 37.232777 -80.420721": [
+          "VA-09",
+          false
+        ],
+        "VA 37.235554 -77.417734": [
+          "VA-04",
+          false
+        ],
+        "VA 37.281417 -76.714160": [
+          "VA-01",
+          false
+        ],
+        "VA 37.281996 -79.967613": [
+          "VA-06",
+          false
+        ],
+        "VA 37.572734 -77.539995": [
+          "VA-04",
+          true
+        ],
+        "VA 38.629440 -77.279563": [
+          "VA-07",
+          false
+        ],
+        "VA 38.763040 -77.390251": [
+          "VA-10",
+          false
+        ],
+        "VA 38.806475 -77.057555": [
+          "VA-08",
+          false
+        ],
+        "VA 38.806607 -77.058572": [
+          "VA-08",
+          false
+        ],
+        "VA 38.816929 -77.039803": [
+          "VA-08",
+          true
+        ],
+        "VA 38.834399 -77.304408": [
+          "VA-11",
+          false
+        ],
+        "VA 38.861195 -77.049364": [
+          "VA-08",
+          false
+        ],
+        "VA 38.865734 -77.366522": [
+          "VA-11",
+          false
+        ],
+        "VA 38.866260 -77.094908": [
+          "VA-08",
+          false
+        ],
+        "VA 38.871998 -77.264549": [
+          "VA-11",
+          false
+        ],
+        "VA 38.876178 -77.442226": [
+          "VA-11",
+          false
+        ],
+        "VA 38.881115 -77.111629": [
+          "VA-08",
+          false
+        ],
+        "VA 38.882208 -77.115792": [
+          "VA-08",
+          false
+        ],
+        "VA 38.883657 -77.116664": [
+          "VA-08",
+          false
+        ],
+        "VA 38.886421 -77.440111": [
+          "VA-11",
+          false
+        ],
+        "VA 38.886918 -77.094956": [
+          "VA-08",
+          false
+        ],
+        "VA 38.887600 -77.094895": [
+          "VA-08",
+          false
+        ],
+        "VA 38.890259 -77.446926": [
+          "VA-11",
+          false
+        ],
+        "VA 38.893876 -77.068403": [
+          "VA-08",
+          true
+        ],
+        "VA 38.894501 -77.075589": [
+          "VA-08",
+          false
+        ],
+        "VA 38.894615 -77.074752": [
+          "VA-08",
+          false
+        ],
+        "VA 38.897358 -77.070756": [
+          "VA-08",
+          false
+        ],
+        "VA 38.911118 -77.222417": [
+          "VA-11",
+          false
+        ],
+        "VA 38.913429 -77.222860": [
+          "VA-11",
+          false
+        ],
+        "VA 38.922252 -77.233564": [
+          "VA-11",
+          false
+        ],
+        "VA 38.922681 -77.221859": [
+          "VA-11",
+          false
+        ],
+        "VA 38.923126 -77.232817": [
+          "VA-11",
+          false
+        ],
+        "VA 38.923273 -77.231063": [
+          "VA-11",
+          false
+        ],
+        "VA 38.923592 -77.206913": [
+          "VA-11",
+          false
+        ],
+        "VA 38.924602 -77.227954": [
+          "VA-11",
+          false
+        ],
+        "VA 38.924872 -77.234729": [
+          "VA-11",
+          false
+        ],
+        "VA 38.929609 -77.216565": [
+          "VA-11",
+          false
+        ],
+        "VA 38.942096 -77.332212": [
+          "VA-11",
+          false
+        ],
+        "VA 38.947079 -77.329658": [
+          "VA-11",
+          false
+        ],
+        "VA 38.949245 -77.428280": [
+          "VA-11",
+          false
+        ],
+        "VA 38.953312 -77.403316": [
+          "VA-11",
+          false
+        ],
+        "VA 38.954090 -77.428415": [
+          "VA-11",
+          true
+        ],
+        "VA 38.955087 -77.357267": [
+          "VA-11",
+          false
+        ],
+        "VA 38.955454 -77.356424": [
+          "VA-11",
+          false
+        ],
+        "VA 38.957826 -77.423305": [
+          "VA-11",
+          false
+        ],
+        "VA 38.958646 -77.358688": [
+          "VA-11",
+          false
+        ],
+        "VA 38.958937 -77.355528": [
+          "VA-11",
+          false
+        ],
+        "VA 38.985743 -77.473231": [
+          "VA-10",
+          false
+        ],
+        "VA 39.110619 -77.562932": [
+          "VA-10",
+          false
+        ],
+        "VA 39.113721 -77.563519": [
+          "VA-10",
+          false
+        ],
+        "WA 46.730415 -117.158193 {\"ne\":[46.7320086302915,-117.1568180697085],\"sw\":[46.7293106697085,-117.1595160302915]}": [
+          "WA-05",
+          false
+        ],
+        "WA 47.015537 -122.876965": [
+          "WA-10",
+          false
+        ],
+        "WA 47.552573 -122.326929": [
+          "WA-07",
+          false
+        ],
+        "WA 47.660077 -122.315064": [
+          "WA-07",
+          false
+        ],
+        "WA 47.665421 -117.281465": [
+          "WA-05",
+          false
+        ],
+        "WA 47.800729 -122.316913": [
+          "WA-01",
+          false
+        ],
+        "WA 47.811125 -122.381236": [
+          "WA-02",
+          false
+        ],
+        "WA 47.939031 -122.282130": [
+          "WA-02",
+          false
+        ],
+        "WA 47.939634 -122.278333": [
+          "WA-02",
+          false
+        ],
+        "WI 42.983536 -87.965488": [
+          "WI-04",
+          true
+        ],
+        "WI 43.068691 -89.400867": [
+          "WI-02",
+          false
+        ],
+        "WI 44.954476 -89.734370": [
+          "WI-07",
+          false
+        ],
+        "WV 39.431309 -80.194085": [
+          "WV-02",
+          false
+        ],
+        "WV 39.446957 -80.154092": [
+          "WV-02",
+          false
+        ]
+      },
+      "sha256": "3b6d0d1da0ec9bfc1ea8c53e6b6ce6ba6226365a1a6ff0a788d579b07a53164a"
+    }
+  }
+}

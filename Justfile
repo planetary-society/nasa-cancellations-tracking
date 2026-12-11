@@ -26,5 +26,11 @@ doge:
 merge:
     uv run nasatrack merge
 
+geocode *args:
+    uv run nasatrack geocode {{args}}
+
+import-map file:
+    uv run python -m nasatrack.districts "{{file}}"
+
 # mirror and api each end in their own merge, so api runs last and its merge publishes.
 all: mirror doge api

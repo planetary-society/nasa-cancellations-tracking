@@ -1,0 +1,219 @@
+name,state,zip5,zip4,address,lat,lon
+NASA Ames Research Center,CA,94035,,"Ames Research Center, Moffett Field, CA 94035",37.4152,-122.0636
+NASA Glenn Research Center,OH,44135,,"21000 Brookpark Rd, Cleveland, OH 44135",41.412762,-81.868058
+Aerojet Rocketdyne (Canoga Park),CA,91304,1967,"8900 De Soto Ave, Canoga Park, CA 91304",34.231881,-118.588458
+Lockheed Martin Space (Waterton),CO,80125,8500,"12257 S Wadsworth Blvd, Littleton, CO 80125",39.496420,-105.106650
+Lockheed Martin Space (Waterton),CO,80125,8503,"12257 S Wadsworth Blvd, Littleton, CO 80125",39.496420,-105.106650
+Lockheed Martin Space (Waterton),CO,80125,8504,"12257 S Wadsworth Blvd, Littleton, CO 80125",39.496420,-105.106650
+NASA Michoud Assembly Facility,LA,70129,,"13800 Old Gentilly Rd, New Orleans, LA 70129",30.022337,-89.923731
+NASA Marshall Space Flight Center,AL,35812,,"Marshall Space Flight Center, Redstone Arsenal, AL 35812",34.6466,-86.6745
+Redstone Arsenal,AL,35898,,"Redstone Arsenal, AL 35898",34.6800,-86.6500
+NASA JSC Aircraft Operations (Ellington Field),TX,77034,1000,"11602 Aerospace Ave, Houston, TX 77034",29.603961,-95.176254
+NASA Armstrong Flight Research Center (Edwards AFB),CA,93523,,"4800 Lilly Ave, Edwards, CA 93523",34.951899,-117.887893
+Columbia Scientific Balloon Facility,TX,75803,2169,"1510 FM 3224, Palestine, TX 75803",31.778687,-95.714611
+NASA Goddard Institute for Space Studies,NY,10025,0044,"2880 Broadway, New York, NY 10025 (Armstrong Hall footprint 100% NY-13; NY-12 boundary runs down Broadway)",40.805481,-73.965245
+Malin Space Science Systems,CA,92191,0148,"5880 Pacific Center Blvd, San Diego, CA 92121",32.904539,-117.191792
+NASA Jet Propulsion Laboratory,CA,91109,,"4800 Oak Grove Dr, Pasadena, CA 91109",34.196700,-118.175884
+Center for Astrophysics | Harvard & Smithsonian,MA,02138,1516,"60 Garden St, Cambridge, MA 02138",42.382052,-71.126809
+Northrop Grumman Space Park,CA,90278,1001,"1 Space Park Blvd, Redondo Beach, CA 90278",33.891233,-118.378615
+Nikkiso Cryogenic (Cryoquip) Murrieta plant,CA,92562,6929,"25720 Jefferson Ave, Murrieta, CA 92562",33.543498,-117.191128
+University of California Los Angeles,CA,90024,9740,"405 Hilgard Ave, Los Angeles, CA 90024",34.075171,-118.438493
+University of Texas at San Antonio (Main Campus),TX,78249,1644,"1 UTSA Circle, San Antonio, TX 78249-1644",29.582841,-98.619610
+NASA Wallops Flight Facility,VA,23337,,"Wallops Flight Facility, Wallops Island, VA 23337",37.940200,-75.466400
+NASA Kennedy Space Center,FL,32899,,"Kennedy Space Center, FL 32899",28.572900,-80.649000
+NASA John C. Stennis Space Center,MS,39529,,"Stennis Space Center, MS 39529",30.365200,-89.600300
+NASA John C. Stennis Space Center (39522),MS,39522,0001,"Stennis Space Center, MS 39522",30.365200,-89.600300
+NASA Goddard Space Flight Center,MD,20771,,"8800 Greenbelt Rd, Greenbelt, MD 20771",38.996900,-76.852200
+NASA Headquarters,DC,20546,,"300 E St SW, Washington, DC 20546",38.883100,-77.016300
+magniX USA (Everett plant; POP ZIP+4 is its former Redmond site),WA,98052,6733,"3301 Seaway Blvd Ste 130, Everett, WA 98203 (magniX moved from Redmond in 2021; SAM and every FY2024-26 transaction list this address)",47.939634,-122.278333
+Southwest Research Institute (Main Campus),TX,78238,5166,"6220 Culebra Rd, San Antonio, TX 78238 (SwRI campus centroid)",29.442593,-98.613904
+Southwest Research Institute (Main Campus),TX,78238,5100,"6220 Culebra Rd, San Antonio, TX 78238 (SwRI campus centroid)",29.442593,-98.613904
+Southwest Research Institute (PO Box 28510),TX,78228,8510,"6220 Culebra Rd, San Antonio, TX 78238 (PO Box 28510, 78228; SwRI campus centroid)",29.442593,-98.613904
+Lanteris Space LLC (Palo Alto),CA,94303,4604,"3875 Fabian Way, Palo Alto, CA 94303",37.426784,-122.103876
+Northrop Grumman Space Systems (Gilbert),AZ,85233,1000,"1721 W Elliot Rd, Gilbert, AZ 85233",33.347603,-111.829061
+Leidos (Houston Clear Lake),TX,77058,2639,"2625 Bay Area Blvd, Houston, TX 77058",29.577360,-95.108440
+NASA Johnson Space Center (main ZIP+4; MSOC mission control and HSFTIC),TX,77058,3696,"2101 E NASA Pkwy, Houston, TX 77058-3696 (JSC campus polygon 100% TX-36)",29.552900,-95.093400
+NASA Johnson Space Center (Admin Support),TX,77058,1006,"2101 E NASA Pkwy, Houston, TX 77058",29.552900,-95.093400
+NASA Johnson Space Center (Admin Support),TX,77058,1008,"2101 E NASA Pkwy, Houston, TX 77058",29.552900,-95.093400
+Los Angeles Space Force Base (El Segundo),CA,90245,2808,"483 N Aviation Blvd, El Segundo, CA 90245",33.919170,-118.380560
+Scripps Institution of Oceanography (UCSD),CA,92093,1500,"8622 Discovery Way, La Jolla, CA 92093",32.869133,-117.248920
+University of California San Diego (Main Campus),CA,92093,0021,"9500 Gilman Dr, La Jolla, CA 92093",32.881699,-117.235231
+General Atomics (Torrey Pines),CA,92121,1122,"3550 General Atomics Ct, San Diego, CA 92121",32.894150,-117.234082
+Red Cedar Management Solutions (Moorestown),NJ,08057,0805,"214 W Main St, Moorestown, NJ 08057",39.961868,-74.950511
+Lanham MD default ZIP+4 (reviewed; no site address),MD,20706,0001,"Lanham, MD 20706-0001; default ZIP+4 for VA-HQ IT/HR contracts with no physical site address in split ZIP",,
+UCLA research (OCGA office ZIP+4 10920 Wilshire; research on campus),CA,90024,6541,"405 Hilgard Ave, Los Angeles, CA 90024 (UCLA campus)",34.075171,-118.438493
+UCLA research (default ZIP+4; EPSS awards on campus),CA,90024,0001,"405 Hilgard Ave, Los Angeles, CA 90024 (UCLA campus)",34.075171,-118.438493
+UCLA campus (90095),CA,90095,7388,"405 Hilgard Ave, Los Angeles, CA 90024 (UCLA campus)",34.075171,-118.438493
+Lockheed Martin Aeronautics (Fort Worth),TX,76018,3619,"1 Lockheed Blvd, Fort Worth, TX 76108-3619 (POP ZIP5 76018 is a transposition of recipient 76108-3619)",32.773515,-97.446734
+Southwest Research Institute (campus ZIP+4),TX,78238,2413,"6220 Culebra Rd, San Antonio, TX 78238 (SwRI campus centroid)",29.442593,-98.613904
+Southwest Research Institute (campus ZIP+4),TX,78238,4126,"6220 Culebra Rd, San Antonio, TX 78238 (SwRI campus centroid)",29.442593,-98.613904
+Southwest Research Institute (campus ZIP+4),TX,78227,2742,"6220 Culebra Rd, San Antonio, TX 78238 (SwRI campus centroid)",29.442593,-98.613904
+Southwest Research Institute (PO Drawer 28510),TX,78228,0510,"6220 Culebra Rd, San Antonio, TX 78238 (SwRI campus centroid)",29.442593,-98.613904
+Astronomical Research Institute observatory,IL,61912,9027,"7168 N County Rd 2750E, Ashmore, IL 61912 (MPC H21 Westfield coordinates)",39.483060,-87.968270
+Columbia Scientific Balloon Facility (helium deliveries),TX,75803,8667,"1510 FM 3224, Palestine, TX 75803 (Columbia Scientific Balloon Facility)",31.778687,-95.714611
+Columbia Scientific Balloon Facility (operations),TX,75803,8644,"1510 FM 3224, Palestine, TX 75803 (Columbia Scientific Balloon Facility)",31.778687,-95.714611
+Columbia Scientific Balloon Facility (energy supply),TX,75801,0004,"1510 FM 3224, Palestine, TX 75803 (Columbia Scientific Balloon Facility)",31.778687,-95.714611
+University at Buffalo North Campus (UB Commons),NY,14228,2577,"UB Commons, 520 Lee Entrance, Amherst, NY 14228 (UB North Campus)",43.001848,-78.784913
+University at Buffalo North Campus,NY,14228,2702,"UB Commons, 520 Lee Entrance, Amherst, NY 14228 (UB North Campus)",43.001848,-78.784913
+University at Buffalo North Campus,NY,14228,2567,"UB Commons, 520 Lee Entrance, Amherst, NY 14228 (UB North Campus)",43.001848,-78.784913
+Moog Inc. (Elma),NY,14059,0120,"400 Jamison Rd, Elma, NY 14059 (Moog Inc. Elma campus)",42.803284,-78.646427
+NASA Johnson Space Center (contract support),TX,77058,3600,"2101 E NASA Pkwy, Houston, TX 77058",29.552900,-95.093400
+NASA Johnson Space Center (COMPES II construction management),TX,77058,3639,"2101 E NASA Pkwy, Houston, TX 77058",29.552900,-95.093400
+NASA Johnson Space Center (geospatial support),TX,77058,2101,"2101 E NASA Pkwy, Houston, TX 77058",29.552900,-95.093400
+NASA Johnson Space Center (IT deliveries),TX,77058,3877,"2101 E NASA Pkwy, Houston, TX 77058",29.552900,-95.093400
+NASA Johnson Space Center (potable water A-E),TX,77058,3695,"2101 E NASA Pkwy, Houston, TX 77058",29.552900,-95.093400
+NASA Johnson Space Center (AS9100 audit),TX,77058,2122,"2101 E NASA Pkwy, Houston, TX 77058",29.552900,-95.093400
+NASA Johnson Space Center (demolition mitigation),TX,77058,3796,"2101 E NASA Pkwy, Houston, TX 77058",29.552900,-95.093400
+NASA JSC aircraft operations (Ellington Field),TX,77034,5533,"11602 Aerospace Ave, Houston, TX 77034 (NASA JSC Aircraft Operations, Ellington Field)",29.603961,-95.176254
+"NASA JSC aircraft operations (Ellington Field, SCIFLI)",TX,77034,1575,"11602 Aerospace Ave, Houston, TX 77034 (NASA JSC Aircraft Operations, Ellington Field)",29.603961,-95.176254
+Aerojet Rocketdyne (Canoga Park),CA,91307,1967,"8900 De Soto Ave, Canoga Park, CA 91304-1967 (POP ZIP5 91307 with recipient ZIP+4 1967)",34.231881,-118.588458
+Four Points Technology (Chantilly),VA,20151,3834,"14900 Conference Center Dr, Chantilly, VA 20151 (Four Points former office)",38.873991,-77.462255
+Beth Israel Deaconess Medical Center (East Campus),MA,02215,5400,"330 Brookline Ave, Boston, MA 02215 (BIDMC East Campus)",42.339660,-71.105315
+Space-Eyes Inc. (888 Biscayne),FL,33132,1509,"888 Biscayne Blvd, Miami, FL 33132",25.782799,-80.190165
+San Jose State University (Main Campus),CA,95112,3613,"1 Washington Sq, San Jose, CA 95192 (SJSU Main Campus)",37.335166,-121.881233
+Fayetteville State University,NC,28301,4298,"1200 Murchison Rd, Fayetteville, NC 28301 (Fayetteville State campus)",35.074330,-78.892443
+Fayetteville State University,NC,28301,4252,"1200 Murchison Rd, Fayetteville, NC 28301 (Fayetteville State campus)",35.074330,-78.892443
+Fayetteville State University,NC,28301,5874,"1200 Murchison Rd, Fayetteville, NC 28301 (Fayetteville State campus)",35.074330,-78.892443
+Fayetteville State University,NC,28301,8801,"1200 Murchison Rd, Fayetteville, NC 28301 (Fayetteville State campus)",35.074330,-78.892443
+University of Houston,TX,77004,4142,"4800 Calhoun Rd, Houston, TX 77004 (University of Houston campus)",29.721373,-95.343789
+University of Houston,TX,77004,1004,"4800 Calhoun Rd, Houston, TX 77004 (University of Houston campus)",29.721373,-95.343789
+University of Houston (77204),TX,77204,0001,"4800 Calhoun Rd, Houston, TX 77004 (University of Houston campus)",29.721373,-95.343789
+NASA Armstrong Test Facility (Plum Brook),OH,44870,8912,"Neil A. Armstrong Test Facility (Plum Brook Station), Sandusky, OH 44870",41.359396,-82.642125
+Sacramento State (University Enterprises),CA,95819,2605,"6000 J St, Sacramento, CA 95819 (Sacramento State campus)",38.559776,-121.423855
+Midgard AI (Chicago),IL,60614,5410,"1926 N Sedgwick St, Chicago, IL 60614 (Midgard AI)",41.917344,-87.639082
+"Midgard AI (Chicago, default ZIP+4)",IL,60614,9998,"1926 N Sedgwick St, Chicago, IL 60614 (Midgard AI)",41.917344,-87.639082
+Northrop Grumman Space Park,CA,90278,1078,"1 Space Park Blvd, Redondo Beach, CA 90278",33.891233,-118.378615
+Northrop Grumman Space Park,CA,90278,0002,"1 Space Park Blvd, Redondo Beach, CA 90278",33.891233,-118.378615
+Northrop Grumman Space Park,CA,90278,2752,"1 Space Park Blvd, Redondo Beach, CA 90278",33.891233,-118.378615
+Prince George's Community College,MD,20774,2109,"301 Largo Rd, Largo, MD 20774 (PGCC campus)",38.886602,-76.826773
+Trinity University,TX,78212,4674,"1 Trinity Pl, San Antonio, TX 78212 (Trinity University campus)",29.462197,-98.483364
+University of Texas at San Antonio (Main Campus),TX,78249,1304,"1 UTSA Circle, San Antonio, TX 78249 (UTSA Main Campus)",29.582841,-98.619610
+University of Texas at San Antonio (Main Campus),TX,78249,1000,"1 UTSA Circle, San Antonio, TX 78249 (UTSA Main Campus)",29.582841,-98.619610
+Optical Coating Laboratory (Santa Rosa),CA,95407,7350,"2789 Northpoint Pkwy, Santa Rosa, CA 95407 (Viavi/OCLI)",38.416532,-122.750250
+Medical College of Wisconsin,WI,53226,4535,"8701 W Watertown Plank Rd, Milwaukee, WI 53226 (MCW campus)",43.043923,-88.022162
+Medical College of Wisconsin,WI,53226,3548,"8701 W Watertown Plank Rd, Milwaukee, WI 53226 (MCW campus)",43.043923,-88.022162
+Crane Electronics (Lynnwood),WA,98037,8503,"16700 13th Ave W, Lynnwood, WA 98037",47.846361,-122.254446
+Livermore Valley Joint Unified School District,CA,94551,1855,"685 E Jack London Blvd, Livermore, CA 94551 (LVJUSD office)",37.688893,-121.791748
+Xavier University of Louisiana,LA,70125,1098,"1 Drexel Dr, New Orleans, LA 70125 (Xavier University campus)",29.964128,-90.107611
+Armag Corp (Bardstown),KY,40004,2041,"300 Armag Dr, Bardstown, KY 40004 (Armag plant)",37.817873,-85.424648
+Illumina (San Diego),CA,92122,4616,"5200 Illumina Way, San Diego, CA 92122",32.870802,-117.198991
+Bronx Community College (CUNY),NY,10453,2804,"2155 University Ave, Bronx, NY 10453 (Bronx Community College)",40.857880,-73.912673
+Columbus State University,GA,31907,5645,"4225 University Ave, Columbus, GA 31907 (Columbus State campus)",32.501916,-84.941187
+New Jersey City University,NJ,07305,1596,"2039 John F Kennedy Blvd, Jersey City, NJ 07305 (NJCU)",40.709657,-74.087623
+"California State University, Stanislaus",CA,95382,3200,"1 University Circle, Turlock, CA 95382 (CSU Stanislaus campus)",37.525399,-120.855437
+Clayton State University,GA,30260,1150,"2000 Clayton State Blvd, Morrow, GA 30260 (Clayton State campus)",33.594320,-84.330252
+Newport Corp (Irvine),CA,92606,4814,"1791 Deere Ave, Irvine, CA 92606 (Newport Corp)",33.700702,-117.841202
+StandardAero Business Aviation (Houston),TX,77032,5557,"17250 Chanute Rd, Houston, TX 77032",29.967438,-95.352742
+UMass Amherst research administration (Hadley),MA,01035,9450,"100 Venture Way, Hadley, MA 01035 (UMass Amherst research administration)",42.363631,-72.546313
+UMass Amherst research administration (Hadley),MA,01035,9492,"100 Venture Way, Hadley, MA 01035 (UMass Amherst research administration)",42.363631,-72.546313
+In Orbit Aerospace (El Segundo),CA,90245,3806,"215 Arena St, El Segundo, CA 90245 (ZIP+4 block)",33.918412,-118.412614
+United Semiconductors SBIR site (Huntington Beach),CA,92646,6928,"Huntington Beach, CA 92646-6928 (residential ZIP+4 block; point rounded)",33.685000,-118.000000
+LBL Strategies (Chicago),IL,60631,1960,"6321 N Avondale Ave, Chicago, IL 60631",41.995916,-87.807925
+JDR Industries (Palmdale),CA,93551,7907,"1010 W Avenue S-14, Palmdale, CA 93551",34.557600,-118.145928
+Alverno College,WI,53219,4844,"3400 S 43rd St, Milwaukee, WI 53219 (Alverno College campus)",42.983536,-87.965488
+University of Tampa,FL,33606,1490,"401 W Kennedy Blvd, Tampa, FL 33606 (University of Tampa campus)",27.947060,-82.467017
+University of Tampa,FL,33606,1450,"401 W Kennedy Blvd, Tampa, FL 33606 (University of Tampa campus)",27.947060,-82.467017
+Salem Academy & College,NC,27101,5318,"601 S Church St, Winston-Salem, NC 27101 (Salem Academy & College)",36.087289,-80.239799
+NASA Goddard Institute for Space Studies (Trinnovim support),NY,10025,3893,"2880 Broadway, New York, NY 10025 (NASA GISS, Armstrong Hall)",40.805481,-73.965245
+DeLille Oxygen (Columbus),OH,43207,2595,"772 Marion Rd, Columbus, OH 43207 (DeLille Oxygen)",39.923243,-82.974534
+DeLille Oxygen (Columbus),OH,43207,2553,"772 Marion Rd, Columbus, OH 43207 (DeLille Oxygen)",39.923243,-82.974534
+Hartnell College,CA,93901,1688,"411 Central Ave, Salinas, CA 93901 (Hartnell College)",36.673055,-121.668948
+Individual recipient (Tempe),AZ,85283,4775,"Tempe, AZ 85283-4775 (individual recipient; point rounded)",33.380000,-111.930000
+Alicat Scientific (Tucson),AZ,85743,7796,"7641 N Business Park Dr, Tucson, AZ 85743",32.345179,-111.081249
+Grand Valley State University (Allendale),MI,49401,9401,"1 Campus Dr, Allendale, MI 49401 (GVSU Allendale campus)",42.962977,-85.892112
+Redwire Space (Jacksonville),FL,32256,7477,"8060 Philips Hwy, Jacksonville, FL 32256 (ZIP+4 building)",30.221231,-81.586761
+Delgado Community College,LA,70119,4399,"615 City Park Ave, New Orleans, LA 70119 (Delgado Community College)",29.986849,-90.104516
+North Park University,IL,60625,4823,"3225 W Foster Ave, Chicago, IL 60625 (North Park University campus)",41.974496,-87.709634
+Paragon Micro (Lake Zurich),IL,60047,8924,"4 Corporate Dr, Lake Zurich, IL 60047 (Paragon Micro)",42.203993,-88.036054
+The Aerospace Corporation (PO Box 92957),CA,90009,2957,"2310 E El Segundo Blvd, El Segundo, CA 90245 (The Aerospace Corporation; PO Box 92957)",33.915646,-118.382382
+Montana Technological University,MT,59701,8955,"1300 W Park St, Butte, MT 59701 (Montana Tech)",46.012010,-112.559059
+Villanova University,PA,19085,1533,"800 E Lancaster Ave, Villanova, PA 19085 (Villanova University campus)",40.036937,-75.341999
+Villanova University,PA,19085,1837,"800 E Lancaster Ave, Villanova, PA 19085 (Villanova University campus)",40.036937,-75.341999
+Keck Graduate Institute,CA,91711,4817,"535 Watson Dr, Claremont, CA 91711 (Keck Graduate Institute)",34.093274,-117.723317
+Southern University at New Orleans,LA,70126,1009,"6400 Press Dr, New Orleans, LA 70126 (SUNO campus)",30.032101,-90.044617
+Hardin-Simmons University,TX,79601,2345,"2200 Hickory St, Abilene, TX 79601 (Hardin-Simmons)",32.479792,-99.737243
+NYC College of Technology (CUNY),NY,11201,1909,"300 Jay St, Brooklyn, NY 11201 (NYC College of Technology)",40.696414,-73.987290
+Micro-Epsilon America (Raleigh),NC,27617,7410,"8120 Brownleigh Dr, Raleigh, NC 27617",35.885057,-78.748418
+Performance Review Institute (Warrendale),PA,15086,7527,"161 Thorn Hill Rd, Warrendale, PA 15086",40.669870,-80.105991
+Cerritos College,CA,90650,6203,"11110 Alondra Blvd, Norwalk, CA 90650 (Cerritos College campus)",33.884560,-118.095500
+Mouser Electronics (Mansfield),TX,76063,1514,"1000 N Main St, Mansfield, TX 76063",32.578544,-97.148100
+Frontier Aerospace (Simi Valley),CA,93065,1574,"2655 First St, Simi Valley, CA 93065",34.284046,-118.779601
+Hallmark Fashion Kitchens (Houston),TX,77057,6657,"3413 E Greenridge Dr, Houston, TX 77057",29.727750,-95.487121
+Capital Machine Technologies (Tampa),FL,33619,4338,"911 S US Highway 301, Tampa, FL 33619",27.942345,-82.354187
+ERI Economic Research Institute (Irvine),CA,92617,3049,"111 Academy Way, Irvine, CA 92617",33.648279,-117.854913
+Satcom Direct (Melbourne),FL,32940,1100,"1050 Satcom Ln, Melbourne, FL 32940 (Satcom Direct)",28.260827,-80.694191
+Harvey Mudd College,CA,91711,5901,"301 Platt Blvd, Claremont, CA 91711 (Harvey Mudd College campus)",34.106052,-117.708521
+Boeing Mesa,AZ,85215,9707,"5000 E McDowell Rd, Mesa, AZ 85215 (Boeing Mesa site)",33.468055,-111.726166
+Boeing Mesa,AZ,85215,9123,"5000 E McDowell Rd, Mesa, AZ 85215 (Boeing Mesa site)",33.468055,-111.726166
+General Mechanical Corp (Jacksonville),FL,32256,3585,"10475 Fortune Pkwy, Jacksonville, FL 32256",30.178729,-81.549701
+Select Federal Services (Sweetwater),TN,37874,5733,"995 Highway 11 S, Sweetwater, TN 37874",35.578185,-84.486096
+University of Mississippi Medical Center,MS,39216,4500,"2500 N State St, Jackson, MS 39216 (UMMC campus)",32.330702,-90.172124
+Houston ISD headquarters,TX,77092,8501,"4400 W 18th St, Houston, TX 77092 (HISD Hattie Mae White center)",29.802588,-95.454258
+Optima Stantron (Lawrenceville),GA,30043,5530,"2305 Newpoint Pkwy, Lawrenceville, GA 30043",33.973599,-84.089074
+BRPH Architects-Engineers (Melbourne),FL,32940,7514,"3275 Suntree Blvd, Melbourne, FL 32940",28.227393,-80.676905
+RELX (Miamisburg),OH,45342,4425,"9443 Springboro Pike, Miamisburg, OH 45342",39.613859,-84.229855
+Chicago State University,IL,60628,1332,"9501 S King Dr, Chicago, IL 60628 (Chicago State campus)",41.717995,-87.609432
+Smithsonian Astrophysical Observatory (CfA),MA,02138,1881,"60 Garden St, Cambridge, MA 02138 (Center for Astrophysics)",42.382052,-71.126809
+"University of Maryland, College Park",MD,20740,1102,"College Park, MD 20740/20742 (University of Maryland campus)",38.986900,-76.942600
+"University of Maryland, College Park",MD,20740,1105,"College Park, MD 20740/20742 (University of Maryland campus)",38.986900,-76.942600
+"University of Maryland, College Park",MD,20740,1169,"College Park, MD 20740/20742 (University of Maryland campus)",38.986900,-76.942600
+University of Southern California (University Park),CA,90089,0049,"University Park, Los Angeles, CA 90089 (USC campus)",34.021413,-118.286433
+Beltsville MD post office ZIP+4 (reviewed; no site address),MD,20705,2518,"Beltsville, MD 20705-2518; ZIP+4 is the Beltsville post office (PO boxes), not a work site",,
+Temple University (reviewed; campus split),PA,19122,6003,"1801 N Broad St, Philadelphia, PA 19122; main campus split PA-02/PA-03, research site unknown",,
+SJSU Research Foundation ZIP+4 (reviewed; no site),CA,95112,1008,"San Jose, CA 95112-1008; ZIP+4 is an unrelated office (1711 Junction Ct); SJSURF offices and NASA Ames work are elsewhere",,
+UC San Diego mail code (reviewed; mixed sites),CA,92093,0611,"La Jolla, CA 92093-0611; mixes SIO and main-campus awards on a campus split CA-49/CA-50",,
+UC San Diego mail code (reviewed; mixed sites),CA,92093,2400,"La Jolla, CA 92093-2400; mixes SIO and main-campus awards on a campus split CA-49/CA-50",,
+UC San Diego mail code (reviewed; mixed sites),CA,92093,1350,"La Jolla, CA 92093-1350; mixes SIO and main-campus awards on a campus split CA-49/CA-50",,
+Aurora CO ZIP+4 1000 (reviewed; no site),CO,80012,1000,"Aurora, CO 80012-1000; ZIP+4 shared by unrelated addresses across the ZIP",,
+Littleton CO ZIP+4 1000 (reviewed; no site),CO,80122,1000,"Littleton, CO 80122-1000; ZIP+4 shared by unrelated addresses across the ZIP",,
+Space Telescope Science Institute (Muller Building),MD,21218,2410,"3700 San Martin Dr, Baltimore, MD 21218 (OSM footprint 100% MD-07)",39.332732,-76.623356
+The Aerospace Corporation (El Segundo campus),CA,90245,4609,"2310 E El Segundo Blvd, El Segundo, CA 90245 (OSM footprint 100% CA-36)",33.915646,-118.382382
+The Aerospace Corporation (El Segundo campus),CA,90245,4009,"2310 E El Segundo Blvd, El Segundo, CA 90245 (OSM footprint 100% CA-36)",33.915646,-118.382382
+Rocket Lab USA (Long Beach HQ),CA,90808,1702,"3881 McGowen St, Long Beach, CA 90808 (OSM footprint 100% CA-42)",33.830818,-118.148973
+UCLA research (OCGA office ZIP+4 10889 Wilshire; research on campus),CA,90024,4200,"405 Hilgard Ave, Los Angeles, CA 90024 (UCLA campus)",34.075171,-118.438493
+UCLA research (awards on campus),CA,90024,1406,"405 Hilgard Ave, Los Angeles, CA 90024 (UCLA campus)",34.075171,-118.438493
+UCLA research (awards on campus),CA,90024,4440,"405 Hilgard Ave, Los Angeles, CA 90024 (UCLA campus)",34.075171,-118.438493
+UCLA research (awards on campus),CA,90024,0002,"405 Hilgard Ave, Los Angeles, CA 90024 (UCLA campus)",34.075171,-118.438493
+UCLA campus (90095),CA,90095,1406,"405 Hilgard Ave, Los Angeles, CA 90024 (UCLA campus)",34.075171,-118.438493
+Planetary Science Institute (Tucson),AZ,85719,2395,"1700 E Fort Lowell Rd Ste 106, Tucson, AZ 85719 (south side of Fort Lowell Rd; buildings there 100% AZ-07)",32.264410,-110.946089
+Planetary Science Institute (Tucson),AZ,85719,1032,"1700 E Fort Lowell Rd Ste 106, Tucson, AZ 85719 (south side of Fort Lowell Rd; buildings there 100% AZ-07)",32.264410,-110.946089
+SETI Institute (339 N Bernardo Ave),CA,94043,5232,"339 N Bernardo Ave Ste 200, Mountain View, CA 94043 (OSM footprint 100% CA-16)",37.387872,-122.050589
+SETI Institute (189 N Bernardo Ave),CA,94043,5203,"189 N Bernardo Ave Ste 100, Mountain View, CA 94043 (OSM footprint 100% CA-16)",37.386286,-122.051404
+SETI Institute (awards at its Bernardo Ave offices),CA,94043,0801,"339 N Bernardo Ave Ste 200, Mountain View, CA 94043 (both SETI offices 100% CA-16)",37.387872,-122.050589
+Harvard University (1033 Massachusetts Ave),MA,02138,5366,"1033 Massachusetts Ave, Cambridge, MA 02138 (OSM footprint 100% MA-05)",42.369868,-71.112054
+Harvard University (1033 Massachusetts Ave),MA,02138,5369,"1033 Massachusetts Ave, Cambridge, MA 02138 (OSM footprint 100% MA-05)",42.369868,-71.112054
+Smithsonian Astrophysical Observatory (CfA),MA,02138,0004,"60 Garden St, Cambridge, MA 02138 (Center for Astrophysics; Smithsonian awards)",42.382052,-71.126809
+Impulse Space (Redondo Beach),CA,90278,1604,"2651 Manhattan Beach Blvd, Redondo Beach, CA 90278 (OSM footprint 100% CA-36)",33.887938,-118.363157
+Airborne Systems North America (Santa Ana),CA,92704,5812,"3100 W Segerstrom Ave, Santa Ana, CA 92704 (OSM footprint 100% CA-42)",33.708286,-117.911229
+Icahn School of Medicine at Mount Sinai,NY,10029,6504,"1 Gustave L Levy Pl, New York, NY 10029 (Icahn building footprint 100% NY-13; campus east of the line)",40.789793,-73.953254
+Oxeon Energy (North Salt Lake),UT,84054,2986,"257 River Bend Way, North Salt Lake, UT 84054 (nearby footprints 100% UT-02)",40.837509,-111.943577
+Airbus DS GEO (Herndon),VA,20171,6381,"2550 Wasser Ter, Herndon, VA 20171 (OSM footprint 100% VA-11)",38.954090,-77.428415
+Intellisense Systems (Torrance),CA,90501,1727,"21041 S Western Ave, Torrance, CA 90501 (odd numbers on the west side of Western Ave, the CA-43/CA-44 line)",33.839668,-118.310206
+Atmospheric & Environmental Research (Lexington),MA,02421,3105,"131 Hartwell Ave, Lexington, MA 02421 (OSM footprint 100% MA-05)",42.462524,-71.267874
+Boston College Institute for Scientific Research,MA,02467,3800,"885 Centre St, Newton, MA 02459 (ISR, Kenny Cottle Hall, Newton Campus 100% MA-04; main campus splits MA-04/MA-07)",42.341797,-71.194702
+United Semiconductors (Los Alamitos),CA,90720,2542,"10571 Calle Lee Ste 171C, Los Alamitos, CA 90720 (OSM footprint 100% CA-41)",33.809189,-118.057942
+Cedars-Sinai Medical Center (biomanufacturing research),CA,90048,5332,"8700 Beverly Blvd, Los Angeles, CA 90048 (campus and 8687 Melrose biomanufacturing center both CA-30; ZIP+4 shared with an unrelated W Olympic Blvd registrant)",34.075160,-118.381094
+RC Integrated Systems (Torrance),CA,90501,1307,"20100 S Western Ave, Torrance, CA 90501 (even numbers on the east side of Western Ave, the CA-43/CA-44 line)",33.848275,-118.308624
+Mindrum Precision (Rancho Cucamonga),CA,91730,5723,"10000 4th St, Rancho Cucamonga, CA 91730 (OSM footprint 100% CA-33)",34.077890,-117.586675
+Giner Inc (Newton),MA,02466,1311,"89 Rumford Ave, Newton, MA 02466 (Google rooftop in 87-89 Rumford building, 98% MA-04; numbering and Newton address agree)",42.358506,-71.243668
+Lanteris Space (Pasadena),CA,91103,2466,"1250 Lincoln Ave Ste 100, Pasadena, CA 91103 (OSM footprint 100% CA-30)",34.168023,-118.158580
+Guardion Inc (Burlington/Woburn line),MA,01803,5228,"151 S Bedford St, Burlington, MA 01803 (building at the Woburn line is 99% MA-05; Google point sits in its 1% MA-06 sliver)",42.478033,-71.189772
+Pacific Microchip (Culver City),CA,90230,4650,"3916 Sepulveda Blvd, Culver City, CA 90230 (nearby footprints 100% CA-37)",34.010860,-118.415073
+Talcott Mountain Science Center (reviewed; campus split),CT,06001,3946,"324 Montevideo Rd, Avon, CT 06001; campus footprint splits 52% CT-05 / 48% CT-01 with buildings on both sides",,
+Northrop Grumman (El Segundo),CA,90245,2804,"One Hornet Way, El Segundo, CA 90245 (OSM footprint 100% CA-36)",33.922814,-118.380228
+Sam Houston State University,TX,77341,7031,"1806 Ave J, Huntsville, TX 77341 (campus 91% TX-08; admin building 100% TX-08)",30.713347,-95.544914
+Texas A&M University-Corpus Christi,TX,78412,5739,"6300 Ocean Dr, Corpus Christi, TX 78412 (campus 100% TX-34)",27.712751,-97.323388
+Kay and Associates (Buffalo Grove),IL,60089,1783,"165 N Arlington Heights Rd Ste 150, Buffalo Grove, IL 60089 (OSM footprint 100% IL-09)",42.156019,-87.983186
+FireLake-Arrowhead (Lawrence),KS,66046,5103,"1011 E 31st St, Lawrence, KS 66046 (nearby footprints 100% KS-01)",38.927176,-95.222802
+CyFor Technologies (San Antonio),TX,78232,4464,"13750 San Pedro Ave Ste 635, San Antonio, TX 78232 (OSM footprint 100% TX-21)",29.566844,-98.479845
+Honeybee Robotics (Altadena),CA,91103,2000,"2408 N Lincoln Ave, Altadena, CA 91001 (Honeybee's current California office; the POP ZIP+4 is its former Pasadena office at 398 W Washington Blvd, now another company's)",34.187247,-118.159344
+UC Davis research (Office of Research ZIP+4 1850 Research Park Dr; research on campus),CA,95618,6153,"1 Shields Ave, Davis, CA 95616 (UC Davis campus; buildings 93% CA-04 by floor area)",38.538514,-121.765107
+Rutgers research (ASB III grants office ZIP+4 3 Rutgers Plaza; research on campus),NJ,08901,8559,"Busch Campus, Piscataway, NJ 08854 (Rutgers-New Brunswick campuses 98% NJ-06 by floor area)",40.521545,-74.465079
+Scaled Composites (Mojave Air & Space Port),CA,93501,1663,"1624 Flight Line, Mojave, CA 93501 (OSM; Google ROOFTOP geocode of this address is 2.4 km off the airport)",35.056731,-118.160769
+ASU research (ORSPA grants office ZIP+4 at SkySong; research on Tempe campus),AZ,85257,3538,"1151 S Forest Ave, Tempe, AZ 85281 (ASU Tempe campus buildings 100% AZ-04 by floor area; POP ZIP+4 is ORSPA at 1475 N Scottsdale Rd Ste 200)",33.421317,-111.933163
+PAE Applied Technologies (recipient address 100 Energy Way Ste 1500; tower is now Fort Worth City Hall),TX,76102,2784,"100 Energy Way, Fort Worth, TX 76102 (former Chesapeake Plaza/Pier 1 tower, now 100 Fort Worth Trail; OSM footprint; TX-12 on CD119 and CD120, 568 m from TX-33 on CD119; Google geocode is only APPROXIMATE)",32.752980,-97.343527
+NASA White Sands Test Facility,NM,88012,1000,"12600 NASA Rd, Las Cruces, NM 88012",32.505600,-106.608300
+NASA Langley Research Center,VA,23681,,"1 NASA Dr, Hampton, VA 23681 (NASA-only ZIP; VA-03 on CD119 and CD120)",37.091168,-76.380225
+NASA Safety Center (Ohio Aerospace Institute building),OH,44142,1012,"22800 Cedar Point Rd, Brook Park, OH 44142 (ROOFTOP geocode; OH-07 like Glenn on CD119 and CD120)",41.407397,-81.873901
+NASA Infrared Telescope Facility (UH Institute for Astronomy Hilo office),HI,96720,2700,"640 N A'ohoku Pl, Hilo, HI 96720 (Hilo base for the Maunakea telescope; both HI-02)",19.703626,-155.090136
+NASA Aviation Safety Reporting System office (Booz Allen),CA,94089,1219,"385 Moffett Park Dr, Sunnyvale, CA 94089 (place-of-performance ZIP+4 of the predecessor contract NNA16BD58C; ROOFTOP geocode of this ZIP+4 block; CA-17 on CD119 and CD120)",37.406537,-122.016436

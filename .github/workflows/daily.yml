@@ -9,6 +9,8 @@ on:
 permissions:
   contents: write
 
+concurrency: nasatrack-daily
+
 jobs:
   track:
     runs-on: ubuntu-latest
@@ -30,22 +32,25 @@ jobs:
       # doge + api + merge. The local mirror is never available in CI; its
       # part file (output/parts/mirror_terminations.csv) is committed by
       # local runs and merged here untouched.
-      - name: Fetch and merge
+      - name: Fetch, merge and geocode new award addresses
+        env:
+          NOMINATIM_URL: ${{ vars.NOMINATIM_URL }}
         run: uv run nasatrack daily
+
+      - name: Save geographic audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: geographic-audit
+          path: reports/geography/*.csv
 
       # file_pattern deliberately excludes parts/mirror_terminations.csv and
       # everything under data/, consolidated/, verification/ - CI must never
       # touch the mirror part or the historical tree.
-      #
-      # always(): the DOGE refresh writes doge_claims.csv before the API door
-      # runs, so a failed API sweep must not discard a refresh that already
-      # succeeded on its own. The job still reports failure from the failed
-      # step, and an unchanged terminations.csv produces no diff to commit.
-      - if: always()
-        uses: stefanzweifel/git-auto-commit-action@v5
+      # Publish the marker, enriched CSVs and geocache together only on success.
+      - uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Daily update"
-          file_pattern: "output/*.csv output/parts/api_terminations.csv"
+          file_pattern: "output/*.csv output/parts/api_terminations.csv output/congress.json reference/geocache.json"
           commit_user_name: GitHub Actions Bot
           commit_user_email: github-actions-bot@users.noreply.github.com
           commit_author: GitHub Actions Bot <github-actions-bot@users.noreply.github.com>

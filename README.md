@@ -70,7 +70,7 @@ from January 20, 2025 onward, including the date in effect when the window opene
 ```sh
 uv sync --group dev     # or: just sync
 just --list             # lint / test / api / mirror / doge / merge / all
-uv run nasatrack daily  # what CI runs: doge + api + merge
+uv run nasatrack daily  # CI runs DOGE, API, merge and geographic enrichment
 ```
 
 To connect to the local USAspending mirror, copy `.env.example` to `.env` (or edit your
@@ -78,6 +78,100 @@ existing `.env`). Fill in `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POST
 and `POSTGRES_PASSWORD`, then run `uv run nasatrack mirror`. Existing `DATABASE_URI`
 and `DB_USER`/`DB_PASS`/`DB_HOST` (or `DB_URI`)/`DB_PORT`/`DB_NAME` configurations
 also work. The command prints a skip notice if settings are missing or the connection fails.
+
+## Geography
+
+The final pass enriches terminations, de-scopes, DOGE claims and period-of-performance
+leads. The daily job commits the four exports, the API part, the geocache and
+`output/congress.json` together after a successful run. Standalone fetches also run
+enrichment. The `merge` command works offline. The fiscal-year series is independent.
+
+| Columns | Interpretation |
+| --- | --- |
+| `recipient_zip4`, `pop_zip4` | ZIP extensions, kept as strings alongside the original ZIP5s |
+| `lat`, `lon` | WGS84 decimal degrees for the selected location. Blank when no reliable point exists |
+| `geocode_source` | `pop` for the reported work location or `recipient` for the fallback |
+| `geocode_method` | `facility`, `impact_cache`, `census`, `nominatim`, `at_large` or `unresolved` |
+| `119th_pop_district`, `120th_pop_district` | Place of performance (work site) on each Congress's Census map, e.g. TX-20 and TX-23 |
+| `119th_recipient_district`, `120th_recipient_district` | Award recipient's address on each Congress's Census map |
+| `pop_district`, `recipient_district` | Two-digit codes for the dashboard release in `output/congress.json`. The dashboard prefers the work district and falls back to the recipient |
+| `usaspending_pop_district`, `usaspending_recipient_district` | Original source values for comparison only |
+
+Each Congress has two independent district columns. The highest numbered pair
+gives the latest geography. Adding the next map appends `121st_pop_district`
+and `121st_recipient_district`. A blank means that location could not be resolved
+on that map. The dashboard and map marker can fall back to the recipient without
+copying its district into the work site column.
+
+The tracker retains reported locations. It checks reviewed facilities by state and
+ZIP+4, then by state and ZIP5. A reviewed entry with blank coordinates deliberately
+leaves that site unresolved. USAspending generally omits the work site street address.
+The tracker uses the recipient street for a work site only when both share the
+same state and full, non-default ZIP+4. Otherwise an unresolved work district falls
+back to the recipient. A recipient point may describe an administrative office.
+At-large states use 00 and DC and Puerto Rico use 98, even without a precise point.
+Ambiguous boundary hits and locations outside the expected state remain unassigned.
+The maps cover the 50 states, DC and Puerto Rico.
+
+### Refreshing geography
+
+```sh
+just geocode                          # resolve new addresses without fetching awards
+just geocode --offline                # use only local evidence
+just geocode --retry-unresolved       # retry cached misses
+just geocode --award-id 80GSFC23CA005 # refresh an address by native or generated ID
+just geocode --offline --congress 120 # stage a specific Congress in output/
+just geocode --offline                # restore the sitting Congress
+```
+
+The dashboard release changes at noon Eastern on January 3 of odd-numbered years.
+An override rewrites the local exports and marker. Keep them together when publishing.
+Missing or inconsistent maps stop the release. Coordinate and district caches live
+in `reference/geocache.json`. A corrected street address creates a new lookup key.
+Suite numbers are omitted so tenants of one building can share a match. A forced
+refresh also affects other rows sharing the address. Transient failures can retry
+on the next run. A definitive miss is cached until explicitly retried.
+
+Initial ZIP extensions came from matching award IDs and locations in the local
+mirror. The starting cache includes previously geocoded street matches from
+`nasa-spending-impact-generator` (`impact_cache`). Imported campus centres are
+accepted only when their whole viewport fits within one district on the relevant
+map. No sibling checkout, database connection or paid API key is needed to geocode.
+
+New public street addresses are submitted in a batch to the
+[Census Geocoder](https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html).
+Census points can be interpolated along a street. The optional Nominatim fallback
+uses address search on new Census misses. Set the `NOMINATIM_URL` environment
+variable or GitHub Actions repository variable to the provider's base URL to
+enable it. For recurring tasks use a provider permitting automated lookups.
+Before using the public endpoint, read the
+[Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/).
+It discourages periodic use and requires attribution, an identifying client,
+caching, one machine and one thread. This tracker spaces calls by at least
+16 seconds and defers failures. Never submit personal or confidential addresses.
+Nominatim-derived locations include data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+under the ODbL. Keep that attribution with reused data.
+
+### Reviewing and updating references
+
+Each run writes local reports to `reports/geography/`. CI uploads them as the
+`geographic-audit` artifact. Compare all assignments in `district_changes.csv`,
+check missing evidence and fallbacks in `geocode_review.csv`, and review points
+within about 250 m of another district or outside a unique polygon in
+`boundary_risk.csv`. Counts by dataset, source and method are in `geocode_coverage.csv`.
+
+Refresh `reference/facility_locations.csv` from the generator's file, review the diff
+and run `just geocode --offline`. A blank ZIP extension applies to the entire ZIP5.
+Do not import award-specific work-site substitutions.
+
+To add a Congress, combine the full-resolution [Census TIGER/Line](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html)
+district shapefiles into a national WGS84 GeoJSON retaining Census attributes.
+Use the latest corrections, including the [Missouri correction for Congress 120](https://www.census.gov/programs-surveys/geography/technical-documentation/user-note/120cd.html).
+Run `just import-map /path/to/tl_YYYY_us_cdNNN.geojson`, then `just geocode --offline`.
+The importer validates the session and coverage and writes compressed geometry
+and a manifest with source, year, codes and SHA-256. A new digest invalidates only
+that Congress's spatial cache. Review the reports, run `just test`, and include
+the updated references, cache, exports and marker in the same change.
 
 ## Frozen archive
 

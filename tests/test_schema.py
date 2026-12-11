@@ -43,6 +43,8 @@ TERMINATION_COLUMNS = [
     "detected_by",
     "sources",
     "override_status",
+    "recipient_zip4",
+    "pop_zip4",
 ]
 
 DOGE_COLUMNS = [
@@ -77,6 +79,8 @@ DOGE_COLUMNS = [
     "pop_district",
     "total_potential_value",
     "checked_date",
+    "recipient_zip4",
+    "pop_zip4",
 ]
 
 POP_CHANGE_COLUMNS = [
@@ -106,6 +110,8 @@ POP_CHANGE_COLUMNS = [
     "last_shortened_date",
     "last_action_date",
     "transaction_count",
+    "recipient_zip4",
+    "pop_zip4",
 ]
 
 
